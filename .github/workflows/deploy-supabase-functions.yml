@@ -28,31 +28,47 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
-      - name: Check required secret
+      - name: Check required secret and function files
         shell: bash
         run: |
-          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
-            echo "::error::Add SUPABASE_ACCESS_TOKEN in GitHub Settings > Secrets and variables > Actions."
+          set -euo pipefail
+          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+            echo "::error::Missing SUPABASE_ACCESS_TOKEN in repository Actions secrets."
             exit 1
           fi
+          test -f supabase/config.toml || { echo "::error::Missing supabase/config.toml"; exit 1; }
+          test -f supabase/functions/telegram-auth-start/index.ts || { echo "::error::Missing telegram-auth-start/index.ts"; exit 1; }
+          test -f supabase/functions/telegram-auth/index.ts || { echo "::error::Missing telegram-auth/index.ts"; exit 1; }
+          echo "All required files found."
 
       - name: Set up Supabase CLI
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@3c2f5e2ae34c34e428e8e206e2c4d21fa2d20fbf # v2.1.1
         with:
           version: latest
 
+      - name: Show CLI version
+        run: supabase --version
+
       - name: Deploy telegram-auth-start
-        run: >-
-          supabase functions deploy telegram-auth-start
-          --project-ref "$SUPABASE_PROJECT_ID"
-          --no-verify-jwt
-          --yes
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase functions deploy telegram-auth-start \
+            --project-ref "$SUPABASE_PROJECT_ID" \
+            --no-verify-jwt \
+            --use-api \
+            --yes
 
       - name: Deploy telegram-auth
-        run: >-
-          supabase functions deploy telegram-auth
-          --project-ref "$SUPABASE_PROJECT_ID"
-          --no-verify-jwt
-          --yes
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase functions deploy telegram-auth \
+            --project-ref "$SUPABASE_PROJECT_ID" \
+            --no-verify-jwt \
+            --use-api \
+            --yes
