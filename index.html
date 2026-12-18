@@ -201,8 +201,8 @@
       opacity: 0.85;
     }
 
-    button > span,
-    a.btn > span {
+    button > span:not(.btn-snow-layer),
+    a.btn > span:not(.btn-snow-layer) {
       position: relative;
       z-index: 3;
     }
@@ -252,6 +252,26 @@
       height: 100%;
       pointer-events: none;
       z-index: 15;
+    }
+
+    .btn-snow-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      overflow: hidden;
+      clip-path: inset(0 round inherit);
+      z-index: 5;
+    }
+
+    .btn-flake {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #fff 0%, rgba(240,248,255,.96) 55%, rgba(196,222,255,.68) 100%);
+      box-shadow: 0 1px 2px rgba(10,16,28,.45), 0 0 5px rgba(255,255,255,.72);
+      pointer-events: none;
     }
 
     header {
@@ -2945,7 +2965,7 @@
             <h1>Питбайки, электробайки и стант-проекты с честной ревизией</h1>
             <p>
               В карточке каждого экземпляра указаны известные характеристики, комплектность, состояние и документы.
-              Незаполненные сведения обозначаются как «Не указано». Бронь доступна без регистрации и закрепляется на
+              Незаполненные сведения обозначаются как «Не указано». Для бронирования требуется подтверждённый Telegram-профиль; бронь закрепляется на
               <strong>24 часа</strong> только после подтверждения сервером.
             </p>
           </div>
@@ -3111,7 +3131,7 @@
         <div>
           <h2 style="color:#e9d5ff;">Профиль пользователя</h2>
           <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-            Бронь и заявки доступны без регистрации. Профиль нужен, чтобы видеть свои заявки и историю обращений.
+            Для бронирования байка требуется подтверждённый Telegram-профиль. Вход через Telegram создаёт или восстанавливает ваш профиль автоматически.
           </div>
         </div>
         <button class="close-x" id="closeProfileBtn" type="button" aria-label="Закрыть">&times;</button>
@@ -3120,33 +3140,35 @@
       <div id="profileGuestView">
         <div class="info-box" style="margin-bottom:12px;">
           <strong>Вход в профиль</strong>
-          <p style="margin:6px 0 0;">Войдите через Telegram или используйте email и пароль. Бронь и заявки доступны и без регистрации.</p>
+          <p style="margin:6px 0 0;">Войдите или зарегистрируйтесь через Telegram. Для бронирования требуется подтверждение Telegram. Email-профиль можно привязать к Telegram, чтобы сохранить существующие заявки.</p>
         </div>
         <div id="telegramLoginContainer" style="display:flex;justify-content:center;min-height:44px;margin:12px 0;"></div>
         <div id="telegramLoginStatus" class="ti-hint" role="status" aria-live="polite"></div>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <button class="btn btn-primary" id="profTabRegBtn" type="button">Регистрация</button>
-          <button class="btn" id="profTabLoginBtn" type="button">Вход</button>
+        <div style="display:flex;justify-content:center;gap:8px;margin:10px 0 12px;">
+          <button class="btn" id="legacyEmailLoginToggle" type="button" aria-expanded="false">Уже есть старый профиль? Войти по email</button>
         </div>
-        <form id="profileRegisterForm" class="form-grid" autocomplete="on">
-          <div class="field full"><label for="profRegName">Имя</label><input id="profRegName" maxlength="100" required autocomplete="name" /></div>
-          <div class="field full"><label for="profRegEmail">Email</label><input id="profRegEmail" type="email" required autocomplete="email" /></div>
-          <div class="field full"><label for="profRegPassword">Пароль (не менее 10 символов)</label><input id="profRegPassword" type="password" minlength="10" required autocomplete="new-password" /></div>
-          <div class="field"><label for="profRegPhone">Телефон (необязательно)</label><input id="profRegPhone" type="tel" autocomplete="tel" /></div>
-          <div class="field"><label for="profRegTg">Telegram (необязательно)</label><input id="profRegTg" maxlength="33" placeholder="@username" /></div>
-          <div class="field full"><div id="profRegError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Создать профиль</button></div>
-        </form>
         <form id="profileLoginForm" class="form-grid" autocomplete="on" style="display:none;">
           <div class="field full"><label for="profLoginEmail">Email</label><input id="profLoginEmail" type="email" required autocomplete="username" /></div>
           <div class="field full"><label for="profLoginPassword">Пароль</label><input id="profLoginPassword" type="password" required autocomplete="current-password" /></div>
           <div class="field full"><div id="profLoginError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Войти</button></div>
         </form>
-        <p style="font-size:11px; color:var(--muted); margin-top:10px;">Telegram подтверждается серверной проверкой подписи виджета. Username сам по себе не считается подтверждением личности.</p>
+        <p style="font-size:11px; color:var(--muted); margin-top:10px;">Telegram подтверждает личность. Сессия PITSTOP MX сохраняется в этом браузере отдельно; на другом устройстве достаточно один раз войти через Telegram. Номер телефона передаётся только при отдельном согласии пользователя.</p>
       </div>
 
       <div id="profileActiveView" style="display:none;">
         <div class="prof-card-banner" id="profileSummaryCard"></div>
+        <div class="rev-box" id="profileWelcomeBonusCard" style="margin-top:10px;"></div>
+        <div class="rev-box" style="margin-top:10px;">
+          <div class="rev-title">Контакт для заявок</div>
+          <div class="field">
+            <label for="profilePhoneEdit">Номер телефона (необязательно)</label>
+            <input id="profilePhoneEdit" type="tel" autocomplete="tel" placeholder="Добавьте один раз — будет подставляться в заявки" />
+          </div>
+          <button class="btn btn-primary" id="profileSavePhoneBtn" type="button" style="margin-top:8px;">Сохранить контакт</button>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;">Telegram передаёт номер только если вы отдельно разрешили это при входе. Если вы отказались, номер можно добавить здесь вручную. Сохранённый контакт будет подставляться в формы после входа в профиль.</div>
+        </div>
         <div id="telegramLinkContainer" style="display:flex;justify-content:center;min-height:42px;margin:10px 0;"></div>
+        <div id="telegramLinkStatus" class="ti-hint" role="status" aria-live="polite"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
           <button class="btn" id="profLogoutBtn" type="button" style="color:#fca5a5;">Выйти из профиля</button>
         </div>
@@ -3410,6 +3432,7 @@
         <div>
           <h2 id="bookModalTitle">Бронирование техники</h2>
           <div id="bookModalSub" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+          <div style="font-size:11px;color:#93c5fd;margin-top:4px;">Бронь доступна только пользователям с подтверждённым Telegram-профилем.</div>
         </div>
         <button class="close-x" id="closeBookingBtn" type="button" aria-label="Закрыть">&times;</button>
       </div>
@@ -3445,6 +3468,7 @@
             </select>
           </div>
         </div>
+        <div id="bookingWelcomeBonus" class="rev-box" style="display:none;margin-top:12px;"></div>
 
         <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Итого по брони (срок действия — 24 часа)</div>
@@ -4328,8 +4352,8 @@
        * service_role / sb_secret никогда не помещается в HTML.
        */
       const SUPABASE_CONFIG = Object.freeze({
-        url: 'https://hnxlzlzirexzsmnakeah.supabase.co', // замените на URL своего проекта
-        anonKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3', // только публичный ключ; service_role сюда запрещён
+        url: 'https://hnxlzlzirexzsmnakeah.supabase.co', // PITSTOP MX Supabase project URL
+        anonKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3', // публичный Publishable key; секретные ключи сюда запрещены
         stateTable: 'pitstop_state',
         ordersTable: 'pitstop_orders',
         financeTable: 'pitstop_admin',
@@ -4342,6 +4366,8 @@
         mediaAllowedVideos: ['video/mp4', 'video/webm', 'video/quicktime', 'video/ogg']
       });
       const ADMIN_SESSION_KEY = 'pitstop_mx_admin_session_v2';
+      // Supabase customer session is device/browser-local and must survive app cache cleanup.
+      const PROFILE_AUTH_STORAGE_KEY = 'pitstop_profile_auth_v1';
       const APP_OLD_STORAGE_KEYS = [
         'pitstop_mx_state_v13', 'pitstop_mx_state_v12', 'pitstop_mx_state_v11',
         'pitstop_mx_state_v10', 'pitstop_mx_meta_v13', 'pitstop_mx_cloud_cfg_v4',
@@ -4358,7 +4384,8 @@
       const PENDING_MEDIA_CLEANUP_KEY = 'pitstop_mx_media_cleanup_v1';
       const PRESERVED_LOCAL_STORAGE_KEYS = new Set([
         VISITOR_FAVORITES_KEY, VISITOR_HISTORY_KEY,
-        PENDING_MEDIA_UPLOADS_KEY, PENDING_MEDIA_CLEANUP_KEY
+        PENDING_MEDIA_UPLOADS_KEY, PENDING_MEDIA_CLEANUP_KEY,
+        PROFILE_AUTH_STORAGE_KEY
       ]);
 
       // Удаляем только устаревшие локальные копии PITSTOP, чтобы старый кэш не перезаписывал сервер.
@@ -4459,7 +4486,10 @@
       let lastBookingReleaseAt = 0;
       let serverClockOffsetMs = 0;
       let profileSdk = null;
+      let profileAuthSubscription = null;
+      let profileRestorePromise = null;
       let profileOrders = [];
+      let profileWelcomeBonus = null;
       const pendingUploadedStoragePaths = new Set();
 
       function createSupabaseClients() {
@@ -4486,8 +4516,34 @@
         if (!profileSdk) {
           profileSdk = window.supabase.createClient(url, key, {
             ...common,
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'pitstop_profile_auth_v1' }
+            // Supabase persists/refreshes the profile session in this browser profile.
+            // Phone and Telegram widget assertions are NOT requested again on every visit.
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: PROFILE_AUTH_STORAGE_KEY }
           });
+        }
+        if (profileSdk && !profileAuthSubscription) {
+          const { data } = profileSdk.auth.onAuthStateChange((event, session) => {
+            // Avoid awaiting Supabase calls inside onAuthStateChange (auth lock deadlocks).
+            queueMicrotask(() => {
+              if (event === 'SIGNED_OUT' || !session) {
+                state.profile = defaultProfile();
+                profileOrders = [];
+                renderStatsAndManagers();
+                renderProfileModalContent();
+                return;
+              }
+              if (['INITIAL_SESSION', 'SIGNED_IN', 'TOKEN_REFRESHED', 'USER_UPDATED'].includes(event)) {
+                restoreProfileSession().then(() => {
+                  renderStatsAndManagers();
+                  renderProfileModalContent();
+                  if (document.getElementById('profileModal')?.classList.contains('open')) {
+                    mountTelegramLoginWidget('telegramLinkContainer');
+                  }
+                }).catch((err) => console.warn('PITSTOP auth state restore:', err));
+              }
+            });
+          });
+          profileAuthSubscription = data?.subscription || null;
         }
         return true;
       }
@@ -5274,7 +5330,12 @@
             accessToken: profileSession?.access_token || '',
             body: { p_order: orderObj }
           });
-          if (result?.ok !== true) throw new Error(result?.error || 'Сервер не подтвердил создание заявки.');
+          if (result?.ok !== true) {
+            if (result?.error === 'telegram_registration_required') {
+              throw new Error('Для бронирования войдите через подтверждённый Telegram-профиль.');
+            }
+            throw new Error(result?.error || 'Сервер не подтвердил создание заявки.');
+          }
           if (Number(result.server_now_ms) > 0) serverClockOffsetMs = Number(result.server_now_ms) - Date.now();
           if (adminUnlocked) await pullAdminOrdersAndFinance(true);
           if (profileSdk && (await profileSdk.auth.getSession()).data?.session) {
@@ -5454,29 +5515,66 @@
 
       async function restoreProfileSession() {
         if (!createSupabaseClients()) return false;
-        try {
-          const { data, error } = await profileSdk.auth.getSession();
-          if (error) throw error;
-          if (!data?.session) { state.profile = defaultProfile(); return false; }
-          const user = data.session.user;
-          const { data: profileRow, error: profileError } = await profileSdk
-            .from('pitstop_user_profiles').select('user_id,display_name,phone,telegram_username,avatar_url,telegram_id,telegram_photo_url,created_at,updated_at')
-            .eq('user_id', user.id).maybeSingle();
-          if (profileError) throw profileError;
-          state.profile = {
-            ...defaultProfile(), id: user.id, verified: !!user.email_confirmed_at || user.app_metadata?.auth_provider === 'telegram',
-            profileProvider: profileRow?.telegram_id ? 'telegram' : (user.user_metadata?.auth_provider || 'email'),
-            telegramId: profileRow?.telegram_id || user.user_metadata?.telegram_id || '',
-            email: String(user.email || '').endsWith('@accounts.pitstopmx.invalid') ? 'Вход через Telegram' : (user.email || ''), name: profileRow?.display_name || user.user_metadata?.display_name || '',
-            phone: profileRow?.phone || '', tg: profileRow?.telegram_username || '',
-            avatarUrl: profileRow?.avatar_url || profileRow?.telegram_photo_url || ''
-          };
-          await loadProfileOrders();
-          return true;
-        } catch (err) {
-          console.warn('PITSTOP profile restore:', err);
-          return false;
-        }
+        if (profileRestorePromise) return profileRestorePromise;
+        profileRestorePromise = (async () => {
+          try {
+            const { data, error } = await profileSdk.auth.getSession();
+            if (error) throw error;
+            if (!data?.session) {
+              state.profile = defaultProfile();
+              profileOrders = [];
+              profileWelcomeBonus = null;
+              return false;
+            }
+            const user = data.session.user;
+            const metadata = user.user_metadata || {};
+            // A valid persisted Auth session is enough to keep the user signed in.
+            // Profile/contact and order queries are best-effort so a temporary RLS/network
+            // issue does not incorrectly turn an authenticated visitor into a guest.
+            state.profile = {
+              ...defaultProfile(), id: user.id,
+              verified: !!user.email_confirmed_at || user.app_metadata?.auth_provider === 'telegram',
+              profileProvider: user.app_metadata?.auth_provider === 'telegram' ? 'telegram' : (metadata.auth_provider || 'email'),
+              telegramId: '',
+              telegramVerified: false,
+              email: String(user.email || '').endsWith('@accounts.pitstopmx.invalid') ? 'Вход через Telegram' : (user.email || ''),
+              name: metadata.display_name || '', phone: metadata.phone || '',
+              tg: metadata.telegram_username || '', avatarUrl: metadata.avatar_url || ''
+            };
+            try {
+              const { data: profileRow, error: profileError } = await profileSdk
+                .from('pitstop_user_profiles').select('user_id,display_name,phone,telegram_username,avatar_url,telegram_id,telegram_sub,telegram_photo_url,telegram_verified_at,created_at,updated_at')
+                .eq('user_id', user.id).maybeSingle();
+              if (profileError) throw profileError;
+              if (profileRow) {
+                state.profile = {
+                  ...state.profile,
+                  verified: state.profile.verified || !!(profileRow.telegram_id && profileRow.telegram_verified_at),
+                  profileProvider: profileRow.telegram_id && profileRow.telegram_verified_at ? 'telegram' : state.profile.profileProvider,
+                  telegramId: profileRow.telegram_id || '',
+                  telegramVerified: !!(profileRow.telegram_id && profileRow.telegram_verified_at),
+                  name: profileRow.display_name || state.profile.name,
+                  phone: profileRow.phone || state.profile.phone,
+                  tg: profileRow.telegram_username || state.profile.tg,
+                  avatarUrl: profileRow.avatar_url || profileRow.telegram_photo_url || state.profile.avatarUrl
+                };
+              }
+            } catch (profileError) {
+              console.warn('PITSTOP profile details unavailable; keeping Auth session:', profileError);
+            }
+            try { await loadProfileOrders(); }
+            catch (ordersError) { profileOrders = []; console.warn('PITSTOP profile orders unavailable:', ordersError); }
+            try { await loadMyWelcomeBonus(); }
+            catch (bonusError) { profileWelcomeBonus = null; console.warn('PITSTOP reward status unavailable:', bonusError); }
+            return true;
+          } catch (err) {
+            console.warn('PITSTOP profile restore:', err);
+            return false;
+          } finally {
+            profileRestorePromise = null;
+          }
+        })();
+        return profileRestorePromise;
       }
 
       async function loadProfileOrders() {
@@ -6338,9 +6436,13 @@
             admin: true,
             body: {}
           });
+          const rewardRows = await supabaseRequest('/rest/v1/rpc/export_pitstop_telegram_bonus_claims', {
+            method: 'POST', admin: true, body: {}
+          });
           const exportState = {
             ...state,
-            // Профиль посетителя не экспортируем; закрытый индекс профилей включён для полного восстановления.
+            // Auth users and Storage binaries are backed up separately; Telegram reward claims are included here.
+            welcomeBonusClaims: Array.isArray(rewardRows) ? rewardRows : (rewardRows?.claims || []),
             profileIndex: Array.isArray(profileRows) ? profileRows : [],
             profile: defaultProfile(),
             savedProfilesLocal: [],
@@ -6349,7 +6451,7 @@
           };
           const payload = {
             app: 'PITSTOP_MX',
-            version: 5,
+            version: 6,
             exportedAt: new Date().toISOString(),
             source: 'supabase',
             state: exportState
@@ -6388,6 +6490,8 @@
         try {
           const parsed = JSON.parse(await file.text());
           const restored = normalizeImportedState(parsed);
+          restored.welcomeBonusClaims = Array.isArray(parsed?.state?.welcomeBonusClaims)
+            ? parsed.state.welcomeBonusClaims : [];
 
           // Сбросить пользовательские данные текущего браузера: они не часть общей базы.
           restored.profile = defaultProfile();
@@ -6399,13 +6503,13 @@
 
           // Один серверный RPC заменяет каталог, заявки, финансы и закрытый индекс профилей
           // в одной транзакции. При ошибке откатывается весь импорт, без частичного состояния.
-          const result = await supabaseRequest('/rest/v1/rpc/restore_pitstop_backup', {
+          const result = await supabaseRequest('/rest/v1/rpc/restore_pitstop_backup_with_rewards', {
             method: 'POST',
             admin: true,
             body: {
               p_backup: {
                 app: 'PITSTOP_MX',
-                version: 5,
+                version: 6,
                 exportedAt: new Date().toISOString(),
                 state: restored
               }
@@ -6740,6 +6844,14 @@
         const titleEl = document.getElementById('catalogTitle');
         if (!grid) return;
 
+        // Prevent a routine Realtime/poll refresh from rebuilding an unchanged catalog.
+        // This keeps keyboard focus, image loading and card interactions stable.
+        const commitCatalogHtml = (signature, html) => {
+          if (grid.dataset.renderSignature === signature) return;
+          grid.dataset.renderSignature = signature;
+          grid.innerHTML = html;
+        };
+
         const titleMap = {
           all: 'Каталог техники',
           gas: 'Бензиновые питбайки и мотоциклы',
@@ -6749,32 +6861,42 @@
         if (titleEl) titleEl.textContent = titleMap[activeCategory] || 'Каталог техники';
 
         if (!supabaseIsConfigured()) {
-          grid.innerHTML = `<div class="info-box" style="grid-column:1 / -1;">Каталог временно недоступен: сервер не настроен. Обратитесь к администратору магазина.</div>`;
+          commitCatalogHtml('state:unconfigured', `<div class="info-box" style="grid-column:1 / -1;">Каталог временно недоступен: сервер не настроен. Обратитесь к администратору магазина.</div>`);
           return;
         }
         if (lastCloudError) {
-          grid.innerHTML = `<div class="info-box" role="alert" style="grid-column:1 / -1;">Не удалось получить актуальные данные. Проверьте подключение и нажмите «Обновить».</div>`;
+          commitCatalogHtml(`state:error:${lastCloudError}`, `<div class="info-box" role="alert" style="grid-column:1 / -1;">Не удалось получить актуальные данные. Проверьте подключение и нажмите «Обновить».</div>`);
           return;
         }
         if (!initialCloudLoadComplete) {
-          grid.innerHTML = `<div class="info-box" role="status" aria-live="polite" style="grid-column:1 / -1;">Загружаем каталог…</div>`;
+          commitCatalogHtml('state:loading', `<div class="info-box" role="status" aria-live="polite" style="grid-column:1 / -1;">Загружаем каталог…</div>`);
           return;
         }
         const publicInventory = (state.bikes || []).filter((b) => ['published', 'sold'].includes(b.publicationStatus || (b.status === 'Продан' ? 'sold' : 'published')));
         if (!publicInventory.length) {
-          grid.innerHTML = `<div class="info-box" style="grid-column:1 / -1;">Сейчас нет опубликованных товаров. Загляните позже.</div>`;
+          commitCatalogHtml('state:empty-public', `<div class="info-box" style="grid-column:1 / -1;">Сейчас нет опубликованных товаров. Загляните позже.</div>`);
           return;
         }
 
         const list = getFilteredSortedBikes();
+        const uiState = {
+          category: activeCategory,
+          favorites: (state.favorites || []).map(String).sort(),
+          compare: (compareIds || []).map(String).sort(),
+          slides: slideIdxMap,
+          list
+        };
+        const renderSignature = JSON.stringify(uiState);
         if (!list.length) {
-          grid.innerHTML = `<div class="info-box" style="grid-column:1 / -1;">Товаров по выбранным фильтрам не найдено. Измените условия поиска.</div>`;
+          commitCatalogHtml(`state:filtered-empty:${renderSignature}`, `<div class="info-box" style="grid-column:1 / -1;">Товаров по выбранным фильтрам не найдено. Измените условия поиска.</div>`);
           return;
         }
 
         const nowMs = getServerNowMs();
 
-        grid.innerHTML = list
+        if (grid.dataset.renderSignature !== renderSignature) {
+          grid.dataset.renderSignature = renderSignature;
+          grid.innerHTML = list
           .map((b) => {
             const safePhotos = Array.isArray(b.photos)
               ? b.photos.map((p) => sanitizeImageUrl(p, true)).filter(Boolean)
@@ -6889,6 +7011,7 @@
             `;
           })
           .join('');
+        }
       }
 
       let bookingExpiryRefreshInFlight = false;
@@ -6920,34 +7043,8 @@
       }
 
       function requireProfileForBooking(bikeId) {
-        // Совместимое имя для старых обработчиков кнопок: бронь доступна без аккаунта.
-        // Контакты пользователь вводит непосредственно в форме бронирования.
+        // UX gate only; create_pitstop_order independently enforces Telegram identity in PostgreSQL.
         openBookingModal(bikeId);
-      }
-
-      async function registerOrUpdateUniqueProfile({ name, email, password, phone = '', tg = '' } = {}) {
-        if (!createSupabaseClients()) return { ok: false, error: 'Supabase Auth SDK не загрузился или проект не настроен.' };
-        if (!String(name || '').trim() || !/^\S+@\S+\.\S+$/.test(String(email || '').trim())) return { ok: false, error: 'Укажите имя и корректный email.' };
-        if (String(password || '').length < 10) return { ok: false, error: 'Пароль должен содержать не менее 10 символов.' };
-        const { data, error } = await profileSdk.auth.signUp({
-          email: String(email).trim(), password,
-          options: { data: {
-            display_name: String(name).trim().slice(0, 100),
-            // Это контактные поля профиля, а не подтверждённые способы входа.
-            phone: String(phone || '').trim().slice(0, 40),
-            telegram_username: normalizeTg(tg).slice(0, 33)
-          } }
-        });
-        if (error) return { ok: false, error: error.message };
-        if (!data.session) return { ok: true, confirmationRequired: true, message: 'На email отправлена ссылка подтверждения. Подтвердите адрес и войдите.' };
-        const { error: saveError } = await profileSdk.rpc('save_pitstop_user_profile', {
-          p_display_name: String(name).trim().slice(0, 100),
-          p_phone: String(phone || '').trim().slice(0, 40),
-          p_telegram_username: normalizeTg(tg).slice(0, 33)
-        });
-        if (saveError) return { ok: false, error: saveError.message };
-        await restoreProfileSession();
-        return { ok: true };
       }
 
       async function loginExistingProfile({ email, password } = {}) {
@@ -6963,14 +7060,16 @@
       }
 
       function switchProfileAuthTab(tabName) {
-        const regForm = document.getElementById('profileRegisterForm');
         const loginForm = document.getElementById('profileLoginForm');
-        const regBtn = document.getElementById('profTabRegBtn');
-        const loginBtn = document.getElementById('profTabLoginBtn');
-        if (regBtn) regBtn.classList.toggle('active', tabName === 'register');
-        if (loginBtn) loginBtn.classList.toggle('active', tabName === 'login');
-        if (regForm) regForm.style.display = tabName === 'register' ? '' : 'none';
-        if (loginForm) loginForm.style.display = tabName === 'login' ? '' : 'none';
+        const toggle = document.getElementById('legacyEmailLoginToggle');
+        const showLegacyLogin = tabName === 'login';
+        if (loginForm) loginForm.style.display = showLegacyLogin ? '' : 'none';
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', showLegacyLogin ? 'true' : 'false');
+          toggle.textContent = showLegacyLogin
+            ? 'Скрыть вход по email'
+            : 'Уже есть старый профиль? Войти по email';
+        }
       }
 
       function renderProfileModalContent() {
@@ -6985,12 +7084,14 @@
         guestView.style.display = 'none';
         activeView.style.display = '';
         const p = state.profile;
+        const phoneEdit = document.getElementById('profilePhoneEdit');
+        if (phoneEdit && document.activeElement !== phoneEdit) phoneEdit.value = p.phone || '';
         const card = document.getElementById('profileSummaryCard');
         if (card) {
           card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:15px; color:#f9fafb;">${escapeHtml(p.name || 'Покупатель')}</strong>
-              <span class="status-badge st-avail">${p.profileProvider === 'telegram' ? 'Telegram подтверждён' : 'Email подтверждён'}</span>
+              <span class="status-badge st-avail">${p.telegramVerified ? 'Telegram подтверждён' : (p.profileProvider === 'email' ? 'Email подтверждён • нужен Telegram' : 'Telegram не привязан')}</span>
             </div>
             <div style="font-size:12.5px; color:#e5e7eb;">${escapeHtml(p.email || '')}</div>
             <div style="font-size:12px; color:var(--muted);">Телефон: ${escapeHtml(p.phone || 'не указан')} • Telegram: ${escapeHtml(p.tg || 'не указан')}</div>
@@ -7010,89 +7111,235 @@
             }).join('');
           }
         }
+        renderWelcomeBonusUI();
       }
 
 
+      // Telegram's current OpenID Connect Login library (not the archived iframe widget).
       const TELEGRAM_BOT_USERNAME = 'pitstop_mx_bot';
+      // Paste the numeric Client ID shown by @BotFather -> your bot -> Login Widget.
+      // Client ID is public. Client Secret is not needed by this JS-library/JWKS flow.
+      const TELEGRAM_LOGIN_CLIENT_ID = '9241599111';
+      const TELEGRAM_AUTH_FUNCTION = `${SUPABASE_CONFIG.url}/functions/v1/telegram-auth`;
+      const TELEGRAM_AUTH_START_FUNCTION = `${SUPABASE_CONFIG.url}/functions/v1/telegram-auth-start`;
       let telegramLoginBusy = false;
+      let telegramSdkPromise = null;
+
+      const WELCOME_GIFTS = Object.freeze({
+        grips: { title: 'Комплект грипс', desc: 'Подарочный комплект грипс для руля.', badge: 'Грипсы', cls: 'b-grips' },
+        strap: { title: 'Резинка держателя телефона', desc: 'Резинка для держателя телефона на сиденье.', badge: 'Аксессуар', cls: 'b-strap' },
+        oil: { title: 'Моторное масло', desc: 'Подарок для бензиновой техники; для электробайка не применяется.', badge: 'Расходник', cls: 'b-oil' },
+        chain: { title: 'Приводная цепь', desc: 'Подарочная приводная цепь подходящего размера.', badge: 'Запчасть', cls: 'b-chain' }
+      });
 
       function setTelegramLoginStatus(message, isError = false) {
-        ['telegramLoginStatus'].forEach((id) => {
+        ['telegramLoginStatus', 'telegramLinkStatus'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) { el.textContent = message || ''; el.style.color = isError ? '#fca5a5' : 'var(--muted)'; }
         });
       }
 
-      async function handleTelegramLogin(telegramUser) {
+      function loadTelegramLoginSdk() {
+        if (window.Telegram?.Login?.auth) return Promise.resolve(true);
+        if (telegramSdkPromise) return telegramSdkPromise;
+        telegramSdkPromise = new Promise((resolve) => {
+          const existing = document.querySelector('script[data-pitstop-telegram-login]');
+          if (existing) {
+            existing.addEventListener('load', () => resolve(!!window.Telegram?.Login?.auth), { once: true });
+            existing.addEventListener('error', () => resolve(false), { once: true });
+            return;
+          }
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://oauth.telegram.org/js/telegram-login.js';
+          script.dataset.pitstopTelegramLogin = '1';
+          script.onload = () => resolve(!!window.Telegram?.Login?.auth);
+          script.onerror = () => resolve(false);
+          document.head.appendChild(script);
+        }).then((ok) => {
+          if (!ok) telegramSdkPromise = null;
+          return ok;
+        });
+        return telegramSdkPromise;
+      }
+
+      async function requestTelegramChallenge(container) {
+        if (!container || !createSupabaseClients()) throw new Error('Supabase ещё не настроен.');
+        const clientId = Number(TELEGRAM_LOGIN_CLIENT_ID);
+        if (!Number.isSafeInteger(clientId) || clientId <= 0) {
+          throw new Error('Не указан числовой Telegram Client ID. Вставьте Client ID из BotFather в TELEGRAM_LOGIN_CLIENT_ID.');
+        }
+        const session = (await profileSdk.auth.getSession()).data?.session;
+        const headers = { 'Content-Type': 'application/json', apikey: SUPABASE_CONFIG.anonKey };
+        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+        const response = await fetch(TELEGRAM_AUTH_START_FUNCTION, {
+          method: 'POST', headers, body: JSON.stringify({ purpose: session ? 'link' : 'login' })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data?.ok || !data?.nonce) throw new Error(data?.error || `Не удалось подготовить безопасный вход (${response.status}).`);
+        container._pitstopTelegramChallenge = { nonce: data.nonce, expiresAt: Number(data.expires_at_ms) || Date.now() + 8 * 60 * 1000 };
+        const btn = container.querySelector('[data-pitstop-telegram-open]');
+        if (btn) { btn.disabled = false; btn.textContent = session ? 'Привязать Telegram' : 'Войти / зарегистрироваться через Telegram'; }
+        return container._pitstopTelegramChallenge;
+      }
+
+      async function loadMyWelcomeBonus() {
+        if (!profileSdk) { profileWelcomeBonus = null; return null; }
+        const session = (await profileSdk.auth.getSession()).data?.session;
+        if (!session) { profileWelcomeBonus = null; return null; }
+        const { data, error } = await profileSdk.rpc('get_my_pitstop_welcome_bonus');
+        if (error) throw error;
+        profileWelcomeBonus = data && typeof data === 'object' ? data : null;
+        renderWelcomeBonusUI();
+        return profileWelcomeBonus;
+      }
+
+      function renderWelcomeBonusUI() {
+        const profileEl = document.getElementById('profileWelcomeBonusCard');
+        const bookingEl = document.getElementById('bookingWelcomeBonus');
+        const b = profileWelcomeBonus || {};
+        let profileHtml = '';
+        if (!state.profile?.telegramVerified) {
+          profileHtml = '<div class="rev-title">Подарок за регистрацию</div><div style="font-size:12px;color:var(--muted);">Подтвердите Telegram, чтобы проверить право на одноразовый приветственный подарок.</div>';
+        } else if (b.used) {
+          profileHtml = `<div class="rev-title">Приветственный подарок</div><div style="font-size:12px;color:var(--muted);">Подарок уже закреплён и выдан по заказу${b.used_order_id ? ' № ' + escapeHtml(String(b.used_order_id)) : ''}.</div>`;
+        } else if (b.reserved) {
+          profileHtml = `<div class="rev-title">Приветственный подарок</div><div style="font-size:12px;color:var(--muted);">${escapeHtml(WELCOME_GIFTS[b.gift_code]?.title || 'Подарок')} зарезервирован за вашей бронью. Он будет отмечен использованным после закрытия заказа.</div>`;
+        } else if (b.eligible) {
+          profileHtml = '<div class="rev-title">🎁 Одноразовый приветственный подарок</div><div style="font-size:12px;color:var(--muted);">Вы попали в раннюю Telegram-акцию. Выберите один подарок при оформлении первой брони. Подарок закрепляется за бронью и окончательно расходуется после закрытия заказа.</div>';
+        } else {
+          profileHtml = '<div class="rev-title">Приветственный подарок</div><div style="font-size:12px;color:var(--muted);">Акция рассчитана на первые регистрации через Telegram. На данный момент свободных мест в акции нет.</div>';
+        }
+        if (profileEl) profileEl.innerHTML = profileHtml;
+
+        if (!bookingEl) return;
+        if (!state.profile?.telegramVerified || !b.eligible || b.used || b.reserved) {
+          bookingEl.style.display = 'none';
+          bookingEl.innerHTML = '';
+          return;
+        }
+        const bookingBike = state.bikes.find((bike) => String(bike.id) === String(currentBookingBikeId));
+        const choices = (Array.isArray(b.gift_choices) && b.gift_choices.length ? b.gift_choices : Object.keys(WELCOME_GIFTS))
+          .filter((code) => !(code === 'oil' && bookingBike?.category === 'electric'));
+        bookingEl.style.display = '';
+        bookingEl.innerHTML = `
+          <div class="rev-title">🎁 Ваш одноразовый подарок</div>
+          <p style="font-size:11.5px;color:var(--muted);margin:4px 0 8px;">Выберите один вариант. Подарок будет закреплён за этой бронью и не исчезнет при сетевой ошибке.</p>
+          <div class="field full"><label for="bookingBonusGift">Выбрать подарок (необязательно)</label>
+            <select id="bookingBonusGift"><option value="">Не использовать сейчас</option>
+              ${choices.filter((code) => WELCOME_GIFTS[code]).map((code) => `<option value="${escapeHtml(code)}">${escapeHtml(WELCOME_GIFTS[code].title)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+
+      async function finishTelegramLogin(idToken, container) {
         if (telegramLoginBusy) return;
         telegramLoginBusy = true;
-        setTelegramLoginStatus('Проверяем подпись Telegram…');
+        setTelegramLoginStatus('Проверяем Telegram на сервере…');
         try {
-          if (!createSupabaseClients()) throw new Error('Supabase не настроен.');
           const currentSession = (await profileSdk.auth.getSession()).data?.session;
-          const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/functions/v1/telegram-auth`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: SUPABASE_CONFIG.anonKey,
-              ...(currentSession?.access_token ? { Authorization: `Bearer ${currentSession.access_token}` } : {})
-            },
-            body: JSON.stringify(telegramUser)
+          const headers = { 'Content-Type': 'application/json', apikey: SUPABASE_CONFIG.anonKey };
+          if (currentSession?.access_token) headers.Authorization = `Bearer ${currentSession.access_token}`;
+          const response = await fetch(TELEGRAM_AUTH_FUNCTION, {
+            method: 'POST', headers, body: JSON.stringify({ id_token: idToken })
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok || result?.ok !== true) throw new Error(result?.error || `Telegram login failed (${response.status})`);
           if (result.linked) {
             await restoreProfileSession();
-            setTelegramLoginStatus('Telegram привязан к текущему профилю.');
+            setTelegramLoginStatus('Telegram подтверждён и привязан к текущему профилю.');
           } else {
-            const { error } = await profileSdk.auth.verifyOtp({
-              email: result.email,
-              token_hash: result.token_hash,
-              type: 'email'
-            });
+            if (!result.email || !result.token_hash) throw new Error('Сервер не вернул одноразовый токен Supabase Auth.');
+            const { error } = await profileSdk.auth.verifyOtp({ email: result.email, token_hash: result.token_hash, type: 'email' });
             if (error) throw error;
             await restoreProfileSession();
             setTelegramLoginStatus('Вход через Telegram выполнен.');
           }
+          await loadMyWelcomeBonus().catch((e) => console.warn('PITSTOP welcome bonus refresh:', e));
           renderProfileModalContent();
-          if (state.profile?.verified) mountTelegramLoginWidget('telegramLinkContainer');
-          notify('Профиль через Telegram подтверждён.', 'ok');
+          if (state.profile?.verified && !state.profile?.telegramVerified) mountTelegramLoginWidget('telegramLinkContainer');
+          notify('Telegram подтверждён. Профиль PITSTOP MX готов к использованию.', 'ok');
+          if (pendingBookingBikeId && state.profile?.telegramVerified) {
+            const nextId = pendingBookingBikeId; pendingBookingBikeId = null;
+            closeModal('profileModal');
+            await openBookingModal(nextId);
+          }
         } catch (err) {
           setTelegramLoginStatus(err?.message || 'Не удалось войти через Telegram.', true);
           notify(`Telegram: ${err?.message || 'ошибка входа'}`, 'err');
-        } finally { telegramLoginBusy = false; }
+        } finally {
+          telegramLoginBusy = false;
+          if (container?.isConnected) {
+            container._pitstopTelegramChallenge = null;
+            requestTelegramChallenge(container).catch((err) => setTelegramLoginStatus(err.message, true));
+          }
+        }
       }
-
-      window.onPitstopTelegramAuth = (user) => handleTelegramLogin(user);
 
       function mountTelegramLoginWidget(containerId) {
         const container = document.getElementById(containerId);
         if (!container || container.dataset.widgetMounted === '1') return;
-        if (!TELEGRAM_BOT_USERNAME || TELEGRAM_BOT_USERNAME === 'YOUR_TELEGRAM_BOT_USERNAME') {
-          container.textContent = 'Для входа через Telegram укажите username бота в TELEGRAM_BOT_USERNAME в конфигурации сайта.';
-          return;
-        }
         container.dataset.widgetMounted = '1';
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://telegram.org/js/telegram-widget.js?22';
-        script.setAttribute('data-telegram-login', TELEGRAM_BOT_USERNAME.replace(/^@/, ''));
-        script.setAttribute('data-size', 'large');
-        script.setAttribute('data-userpic', 'true');
-        script.setAttribute('data-onauth', 'onPitstopTelegramAuth(user)');
-        container.appendChild(script);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-primary';
+        btn.disabled = true;
+        btn.dataset.pitstopTelegramOpen = '1';
+        btn.textContent = 'Подключаем Telegram…';
+        container.appendChild(btn);
+        loadTelegramLoginSdk().then((loaded) => {
+          if (!loaded) throw new Error('Официальная библиотека Telegram Login не загрузилась. Проверьте блокировщик и сеть.');
+          requestTelegramChallenge(container).catch((err) => setTelegramLoginStatus(err.message, true));
+        }).catch((err) => setTelegramLoginStatus(err.message, true));
+        btn.addEventListener('click', () => {
+          const challenge = container._pitstopTelegramChallenge;
+          const clientId = Number(TELEGRAM_LOGIN_CLIENT_ID);
+          if (!challenge || challenge.expiresAt <= Date.now()) {
+            btn.disabled = true;
+            btn.textContent = 'Подготавливаем безопасный вход…';
+            requestTelegramChallenge(container).catch((err) => setTelegramLoginStatus(err.message, true));
+            return;
+          }
+          if (!window.Telegram?.Login?.auth || !Number.isSafeInteger(clientId) || clientId <= 0) {
+            setTelegramLoginStatus('Проверьте загрузку Telegram Login и Client ID.', true);
+            return;
+          }
+          // IMPORTANT: call auth synchronously in the click handler so popup blockers allow it.
+          container._pitstopTelegramChallenge = null;
+          btn.disabled = true;
+          btn.textContent = 'Ожидаем подтверждение Telegram…';
+          window.Telegram.Login.auth({
+            client_id: clientId,
+            scope: ['profile', 'phone'],
+            lang: 'ru',
+            nonce: challenge.nonce
+          }, (payload) => {
+            if (!payload || payload.error || !payload.id_token) {
+              setTelegramLoginStatus(payload?.error || 'Telegram не вернул ID token.', true);
+              btn.disabled = true;
+              btn.textContent = 'Готовим повторный вход…';
+              requestTelegramChallenge(container).catch((err) => setTelegramLoginStatus(err.message, true));
+              return;
+            }
+            finishTelegramLogin(payload.id_token, container);
+          });
+        });
       }
 
-      function openProfileModal(defaultTab = 'register') {
+      async function openProfileModal(defaultTab = 'telegram') {
+        // Read the persisted Supabase session before showing the registration screen.
+        // This prevents a just-reloaded page from briefly asking an existing user to sign up again.
+        await restoreProfileSession();
         const regErr = document.getElementById('profRegError');
         const loginErr = document.getElementById('profLoginError');
         if (regErr) regErr.style.display = 'none';
         if (loginErr) loginErr.style.display = 'none';
-        switchProfileAuthTab(defaultTab);
+        switchProfileAuthTab(state.profile?.verified ? 'login' : defaultTab);
         renderProfileModalContent();
         openModal('profileModal');
-        mountTelegramLoginWidget('telegramLoginContainer');
-        if (state.profile?.verified) mountTelegramLoginWidget('telegramLinkContainer');
+        if (!state.profile?.verified) mountTelegramLoginWidget('telegramLoginContainer');
+        else mountTelegramLoginWidget('telegramLinkContainer');
       }
 
       function recordBikeView(bikeId) {
@@ -7575,6 +7822,14 @@
       }
 
       async function openBookingModal(bikeId) {
+        const sessionRestored = await restoreProfileSession();
+        if (!sessionRestored || !state.profile?.telegramVerified) {
+          pendingBookingBikeId = bikeId;
+          await openProfileModal('telegram');
+          notify('Для бронирования сначала войдите или зарегистрируйтесь через Telegram.', 'info');
+          return;
+        }
+        await loadMyWelcomeBonus().catch((err) => console.warn('PITSTOP welcome bonus:', err));
         let b = state.bikes.find((x) => x.id === bikeId);
         if (!b) return;
         if (b.status === 'Забронирован' && getBookingExpiresAt(b) > 0 && getBookingExpiresAt(b) <= getServerNowMs()) {
@@ -7594,6 +7849,7 @@
           return;
         }
         currentBookingBikeId = b.id;
+        renderWelcomeBonusUI();
         const deal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(b.id) : null;
         const effectivePrice = deal ? deal.dealPrice : b.price;
 
@@ -7817,6 +8073,7 @@
         el.classList.add('open');
         el.setAttribute('aria-hidden', 'false');
         ensureModalGarland(el);
+        window.requestAnimationFrame(() => window.refreshSnowCapsNow?.());
       }
 
       function closeModal(id) {
@@ -7860,53 +8117,42 @@
       });
 
       // Профиль пользователя
-      document.getElementById('openProfileNavBtn')?.addEventListener('click', () => openProfileModal('register'));
+      document.getElementById('openProfileNavBtn')?.addEventListener('click', () => openProfileModal('telegram'));
       document.getElementById('openBikePassportBtn')?.addEventListener('click', () => {
         if (currentDetailId) openBikePassport(currentDetailId);
       });
       document.getElementById('closeProfileBtn')?.addEventListener('click', () => closeModal('profileModal'));
-      document.getElementById('profTabRegBtn')?.addEventListener('click', () => switchProfileAuthTab('register'));
-      document.getElementById('profTabLoginBtn')?.addEventListener('click', () => switchProfileAuthTab('login'));
+      document.getElementById('legacyEmailLoginToggle')?.addEventListener('click', () => {
+        const loginForm = document.getElementById('profileLoginForm');
+        switchProfileAuthTab(loginForm?.style.display === 'none' ? 'login' : 'telegram');
+      });
+
+      async function saveProfileContact() {
+        if (!createSupabaseClients()) { notify('Supabase не настроен.', 'err'); return; }
+        const session = (await profileSdk.auth.getSession()).data?.session;
+        if (!session) { notify('Сначала войдите в профиль.', 'err'); return; }
+        const phone = String(document.getElementById('profilePhoneEdit')?.value || '').trim();
+        if (phone && !isValidPhone(phone)) { notify('Проверьте номер телефона.', 'err'); return; }
+        const { data, error } = await profileSdk.rpc('save_pitstop_user_profile', {
+          p_display_name: String(state.profile?.name || '').trim() || 'Покупатель',
+          p_phone: phone,
+          p_telegram_username: String(state.profile?.tg || '')
+        });
+        if (error) { notify(`Не удалось сохранить контакт: ${error.message}`, 'err'); return; }
+        state.profile.phone = data?.phone ?? phone;
+        renderProfileModalContent();
+        notify('Контакт сохранён в профиле. Он будет подставляться в заявки на всех устройствах после входа.', 'ok');
+      }
+      document.getElementById('profileSavePhoneBtn')?.addEventListener('click', saveProfileContact);
 
       document.getElementById('profLogoutBtn')?.addEventListener('click', async () => {
         if (profileSdk) await profileSdk.auth.signOut().catch(() => {});
         profileOrders = [];
         state.profile = defaultProfile();
+        switchProfileAuthTab('telegram');
         renderStatsAndManagers();
         renderProfileModalContent();
         notify('Вы вышли из профиля.', 'info');
-      });
-
-      document.getElementById('profileRegisterForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const errBox = document.getElementById('profRegError');
-        const button = e.currentTarget.querySelector('button[type="submit"]');
-        if (errBox) errBox.style.display = 'none';
-        if (button) button.disabled = true;
-        const res = await registerOrUpdateUniqueProfile({
-          name: document.getElementById('profRegName')?.value || '',
-          email: document.getElementById('profRegEmail')?.value || '',
-          password: document.getElementById('profRegPassword')?.value || '',
-          phone: document.getElementById('profRegPhone')?.value || '',
-          tg: document.getElementById('profRegTg')?.value || ''
-        }).catch((err) => ({ ok: false, error: err.message }));
-        if (button) button.disabled = false;
-        if (!res.ok) {
-          if (errBox) { errBox.textContent = res.error; errBox.style.display = 'block'; }
-          notify(res.error, 'err');
-          return;
-        }
-        if (res.confirmationRequired) {
-          if (errBox) { errBox.textContent = res.message; errBox.style.display = 'block'; }
-          notify(res.message, 'info');
-          return;
-        }
-        renderStatsAndManagers(); renderProfileModalContent();
-        notify('Профиль создан и сохранён. Email подтверждён.', 'ok');
-        if (pendingBookingBikeId) {
-          const nextId = pendingBookingBikeId; pendingBookingBikeId = null;
-          closeModal('profileModal'); openBookingModal(nextId);
-        }
       });
 
       document.getElementById('profileLoginForm')?.addEventListener('submit', async (e) => {
@@ -8605,6 +8851,14 @@
       // Подтверждение брони
       document.getElementById('bookingForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const sessionRestored = await restoreProfileSession();
+        if (!sessionRestored || !state.profile?.telegramVerified) {
+          pendingBookingBikeId = currentBookingBikeId;
+          closeModal('bookingModal');
+          await openProfileModal('telegram');
+          notify('Бронь доступна только после подтверждения Telegram.', 'err');
+          return;
+        }
         let bike = state.bikes.find((x) => x.id === currentBookingBikeId);
         if (!bike) return;
         if (bike.status === 'Забронирован' && getBookingExpiresAt(bike) > 0 && getBookingExpiresAt(bike) <= getServerNowMs()) {
@@ -8651,6 +8905,7 @@
           tg,
           payment: deal ? `${payment} (Байк недели -${deal.pct}%)` : payment,
           delivery,
+          bonusGift: document.getElementById('bookingBonusGift')?.value || '',
           orderStatus: 'Новая',
           managerComment: ''
         };
@@ -8658,6 +8913,7 @@
         const saved = await submitOrderFromForm(e.currentTarget, orderObj);
         if (!saved) return;
         await pullStateFromCloud(true, true);
+        await loadMyWelcomeBonus().catch((err) => console.warn('PITSTOP reward refresh:', err));
         renderAll();
         closeModal('bookingModal');
         notify(`Заявка на бронь «${bike.title}» сохранена сервером. Срок и статус подтверждены базой.`, 'ok');
@@ -10561,25 +10817,18 @@
 
       function initSnowfall() {
         const canvas = document.getElementById('snowfallCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        const ctx = canvas?.getContext('2d');
+        if (!canvas || !ctx) return;
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isMobileViewport = () => window.innerWidth <= 768;
         let width = (canvas.width = window.innerWidth);
         let height = (canvas.height = window.innerHeight);
-
-        const targetFlakeCount = reducedMotion
-          ? 20
-          : isMobileViewport()
-            ? 28
-            : Math.min(80, Math.max(40, Math.floor(width / 20)));
-
+        const targetFlakeCount = reducedMotion ? 20 : (isMobileViewport() ? 28 : Math.min(80, Math.max(40, Math.floor(width / 20))));
         const flakes = [];
-        for (let i = 0; i < targetFlakeCount; i++) {
-          flakes.push(createFlake(true));
-        }
+        const buttonFlakeMap = new WeakMap();
+        const activeButtons = new Set();
+        const refillScheduled = new WeakSet();
 
         function createFlake(randomY = true) {
           const r = 1.4 + Math.random() * 2.2;
@@ -10595,22 +10844,189 @@
             bucket: Math.floor(Math.random() * 3)
           };
         }
+        for (let i = 0; i < targetFlakeCount; i++) flakes.push(createFlake(true));
 
-        // Snow is a lightweight canvas effect only; buttons are never scanned or modified.
+        function isBtnInOpenTree(btn) {
+          return !!btn && btn.isConnected && !btn.closest('.modal:not(.open)');
+        }
+
+        function ensureButtonLayer(btn) {
+          let layer = btn.querySelector(':scope > .btn-snow-layer');
+          if (!layer) {
+            layer = document.createElement('span');
+            layer.className = 'btn-snow-layer';
+            layer.setAttribute('aria-hidden', 'true');
+            btn.appendChild(layer);
+          }
+          return layer;
+        }
+
+        function clearButtonSnow(btn) {
+          const list = buttonFlakeMap.get(btn) || [];
+          list.forEach((f) => f.el?.remove());
+          buttonFlakeMap.delete(btn);
+          btn.querySelector(':scope > .btn-snow-layer')?.remove();
+        }
+
+        function attachSnowToButton(btn, xRatio, size = 3, alpha = 0.95) {
+          if (!isBtnInOpenTree(btn)) return;
+          const innerW = Number(btn._snowW) || btn.clientWidth;
+          const innerH = Number(btn._snowH) || btn.clientHeight;
+          if (innerW < 12 || innerH < 12) return;
+          let list = buttonFlakeMap.get(btn);
+          if (!list) { list = []; buttonFlakeMap.set(btn, list); }
+          const maxCap = isMobileViewport() ? 7 : 14;
+          if (list.filter((f) => !f.falling).length >= maxCap) return;
+          const layer = ensureButtonLayer(btn);
+          const el = document.createElement('span');
+          el.className = 'btn-flake';
+          const flakeSize = Math.max(2.4, Math.min(4.2, size * 1.12));
+          el.style.width = `${flakeSize.toFixed(1)}px`;
+          el.style.height = `${flakeSize.toFixed(1)}px`;
+          el.style.opacity = String(Math.min(0.96, alpha + 0.15));
+          const padX = Math.max(2, Math.min(8, innerW * 0.08));
+          const minX = padX;
+          const maxX = Math.max(minX + 1, innerW - flakeSize - padX);
+          const startX = Math.max(minX, Math.min(maxX, innerW * Math.max(.05, Math.min(.95, xRatio)) - flakeSize * .5));
+          const maxCapY = Math.max(1.5, Math.min(6, innerH * .24 - flakeSize));
+          const topCapY = 1.5 + Math.random() * Math.max(.5, maxCapY - 1.5);
+          const bottomY = Math.max(topCapY + 2, innerH - flakeSize - 1.5);
+          el.style.transform = `translate3d(${startX.toFixed(1)}px,${topCapY.toFixed(1)}px,0)`;
+          layer.appendChild(el);
+          list.push({ el, x: startX, y: topCapY, topCapY, bottomY, minX, maxX,
+            vx: (Math.random() - .5) * .45, vy: 1.3 + Math.random() * 1.4,
+            falling: false, life: 0, maxLife: 60 });
+        }
+
+        function fillButtonSnow(btn) {
+          if (!isBtnInOpenTree(btn)) return;
+          const w = Number(btn._snowW) || btn.clientWidth;
+          if (w < 12 || btn.clientHeight < 12) return;
+          const list = buttonFlakeMap.get(btn) || [];
+          const standing = list.filter((f) => !f.falling).length;
+          const maxCap = isMobileViewport() ? 7 : 14;
+          const target = Math.max(1, Math.min(maxCap, Math.floor(w / (isMobileViewport() ? 22 : 15))));
+          const missing = Math.max(0, target - standing);
+          for (let i = 0; i < missing; i++) attachSnowToButton(btn, (i + .5) / Math.max(1, missing), 2.6 + Math.random() * 1.2, .95);
+        }
+
+        function scheduleButtonRefill(btn) {
+          if (refillScheduled.has(btn)) return;
+          refillScheduled.add(btn);
+          window.setTimeout(() => {
+            refillScheduled.delete(btn);
+            if (btn.isConnected && !document.hidden) fillButtonSnow(btn);
+          }, reducedMotion ? 100 : 1400);
+        }
+
+        function triggerButtonSnowDrop(btn) {
+          const target = btn?.closest?.('button, a.btn') || btn;
+          if (!isBtnInOpenTree(target)) return;
+          if (!buttonFlakeMap.get(target)?.length) fillButtonSnow(target);
+          const list = buttonFlakeMap.get(target) || [];
+          if (reducedMotion) return; // respect the operating-system motion preference
+          list.forEach((item) => {
+            item.falling = true;
+            item.y = Math.max(item.topCapY, item.y);
+            item.vx = (Math.random() - .5) * .5;
+            item.vy = 1.2 + Math.random() * 1.4;
+            item.life = 0;
+            item.maxLife = 50 + Math.floor(Math.random() * 25);
+          });
+          if (list.length) activeButtons.add(target);
+          scheduleButtonRefill(target);
+        }
+
+        function updateFallingButtonSnow() {
+          activeButtons.forEach((btn) => {
+            const list = buttonFlakeMap.get(btn);
+            if (!list || !btn.isConnected) { activeButtons.delete(btn); return; }
+            for (let i = list.length - 1; i >= 0; i--) {
+              const item = list[i];
+              if (!item.falling) continue;
+              item.life++;
+              item.x += item.vx;
+              if (item.x < item.minX) { item.x = item.minX; item.vx = Math.abs(item.vx); }
+              else if (item.x > item.maxX) { item.x = item.maxX; item.vx = -Math.abs(item.vx); }
+              item.y += item.vy;
+              item.vy += .06;
+              const progress = Math.min(1, item.life / Math.max(1, item.maxLife));
+              item.el.style.transform = `translate3d(${item.x.toFixed(1)}px,${item.y.toFixed(1)}px,0)`;
+              item.el.style.opacity = Math.max(0, .96 * (1 - progress)).toFixed(2);
+              if (item.y >= item.bottomY || item.life >= item.maxLife) {
+                item.el.remove();
+                list.splice(i, 1);
+              }
+            }
+            if (!list.some((f) => f.falling)) activeButtons.delete(btn);
+          });
+        }
+
+        // Observe once, then react only to buttons that enter the viewport or are inserted later.
+        // No periodic document-wide querySelectorAll / layout measurement loop.
+        const intersectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) fillButtonSnow(entry.target);
+          });
+        }, { rootMargin: '40px' }) : null;
+
+        const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver((entries) => {
+          entries.forEach((entry) => {
+            const btn = entry.target;
+            const w = entry.contentRect.width;
+            const h = entry.contentRect.height;
+            if (btn._snowW && (Math.abs(btn._snowW - w) > 12 || Math.abs(btn._snowH - h) > 12)) clearButtonSnow(btn);
+            btn._snowW = w;
+            btn._snowH = h;
+            if (!intersectionObserver) fillButtonSnow(btn);
+          });
+        }) : null;
+
+        function observeButton(btn) {
+          if (!(btn instanceof Element) || !btn.matches('button, a.btn')) return;
+          if (btn.classList.contains('btn-snow-layer') || btn.closest('.btn-snow-layer')) return;
+          intersectionObserver?.observe(btn);
+          resizeObserver?.observe(btn);
+          if (!intersectionObserver && !resizeObserver) {
+            btn._snowW = btn.clientWidth;
+            btn._snowH = btn.clientHeight;
+            fillButtonSnow(btn);
+          }
+        }
+
+        function observeAddedNode(node) {
+          if (!(node instanceof Element) || node.classList.contains('btn-snow-layer') || node.closest('.btn-snow-layer')) return;
+          if (node.matches('button, a.btn')) observeButton(node);
+          node.querySelectorAll?.('button, a.btn').forEach(observeButton);
+        }
+
+        document.querySelectorAll('button, a.btn').forEach(observeButton);
+        if ('MutationObserver' in window && document.body) {
+          const mutationObserver = new MutationObserver((records) => {
+            records.forEach((record) => record.addedNodes.forEach(observeAddedNode));
+          });
+          mutationObserver.observe(document.body, { childList: true, subtree: true });
+        }
+
+        document.addEventListener('pointerdown', (event) => {
+          if (!(event.target instanceof Element)) return;
+          const btn = event.target.closest('button, a.btn');
+          if (btn) triggerButtonSnowDrop(btn);
+        }, { passive: true });
+
+        window.refreshSnowCapsNow = () => {
+          document.querySelectorAll('.modal.open button, .modal.open a.btn').forEach(observeButton);
+        };
 
         window.addEventListener('resize', () => {
           width = canvas.width = window.innerWidth;
           height = canvas.height = window.innerHeight;
         }, { passive: true });
 
-        // No button scans: keep the lightweight page-level canvas snowfall only.
-
-        const bucketAlphas = ['rgba(240, 248, 255, 0.48)', 'rgba(240, 248, 255, 0.68)', 'rgba(240, 248, 255, 0.88)'];
-
+        const bucketAlphas = ['rgba(240,248,255,.48)', 'rgba(240,248,255,.68)', 'rgba(240,248,255,.88)'];
         function step() {
           if (!document.hidden) {
             ctx.clearRect(0, 0, width, height);
-
             for (let b = 0; b < 3; b++) {
               ctx.beginPath();
               ctx.fillStyle = bucketAlphas[b];
@@ -10618,27 +11034,20 @@
                 const f = flakes[i];
                 if (f.bucket !== b) continue;
                 f.phase += f.swaySpeed;
-                f.x += f.vx + Math.sin(f.phase) * f.swayAmp * 0.35;
+                f.x += f.vx + Math.sin(f.phase) * f.swayAmp * .35;
                 f.y += f.vy;
-
                 if (f.x < -10) f.x = width + 10;
                 if (f.x > width + 10) f.x = -10;
-
-                if (f.y > height + 12) {
-                  flakes[i] = createFlake(false);
-                  continue;
-                }
-
+                if (f.y > height + 12) { flakes[i] = createFlake(false); continue; }
                 ctx.moveTo(f.x + f.r, f.y);
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
               }
               ctx.fill();
             }
-
+            updateFallingButtonSnow();
           }
           requestAnimationFrame(step);
         }
-
         requestAnimationFrame(step);
       }
 
