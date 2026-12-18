@@ -1,5 +1,9 @@
-[functions.telegram-auth-start]
+# These functions verify their own secret/JWT headers in the handler.
+[functions.pitstop-telegram-bot]
 verify_jwt = false
 
-[functions.telegram-auth]
+[functions.pitstop-telegram-notify]
+verify_jwt = false
+
+[functions.purchase-email]
 verify_jwt = false
