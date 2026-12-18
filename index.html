@@ -3664,21 +3664,6 @@
           <button class="btn" id="cancelPinBtn" type="button">Отмена</button>
         </div>
       </form>
-      <div id="adminMfaStep" style="display:none;">
-        <h3 id="adminMfaTitle">Подтверждение второго фактора</h3>
-        <div id="adminMfaQrBox" style="display:none; text-align:center; margin:12px 0;">
-          <img id="adminMfaQr" alt="QR-код для приложения-аутентификатора" style="width:220px; max-width:100%; background:#fff; border-radius:12px; padding:8px;" />
-          <div style="font-size:11px; color:var(--muted); margin-top:8px;">Секрет для ручного ввода: <code id="adminMfaSecret" style="word-break:break-all;"></code></div>
-        </div>
-        <p id="adminMfaMessage" style="font-size:12px; color:var(--muted);"></p>
-        <form id="adminMfaForm" autocomplete="one-time-code">
-          <div class="field full"><label for="adminMfaCode">Одноразовый код</label><input id="adminMfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" minlength="6" maxlength="8" required /></div>
-          <div style="display:flex; gap:10px; margin-top:12px;">
-            <button class="btn btn-primary" type="submit" style="flex:1;">Подтвердить 2FA</button>
-            <button class="btn" id="adminMfaCancelBtn" type="button">Отмена</button>
-          </div>
-        </form>
-      </div>
     </div>
   </div>
 
@@ -4564,10 +4549,7 @@
       let realtimeChannel = null;
       let realtimeSubscribed = false;
       let lastBookingReleaseAt = 0;
-      let adminSdk = null;
       let profileSdk = null;
-      let adminMfaEnrollment = null;
-      let adminMfaFactorId = '';
       let profileOrders = [];
       const pendingUploadedStoragePaths = new Set();
       const PENDING_MEDIA_UPLOADS_KEY = 'pitstop_mx_media_uploads_pending_v1';
@@ -4584,204 +4566,12 @@
             auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
           });
         }
-        if (!adminSdk) {
-          adminSdk = window.supabase.createClient(url, key, {
-            ...common,
-            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'pitstop_admin_mfa_session_v1' }
-          });
-        }
         if (!profileSdk) {
           profileSdk = window.supabase.createClient(url, key, {
             ...common,
             auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'pitstop_profile_auth_v1' }
           });
         }
-        return true;
-      }
-
-      function decodeJwtPayload(token) {
-        try {
-          const part = String(token || '').split('.')[1];
-          if (!part) return {};
-          const normalized = part.replace(/-/g, '+').replace(/_/g, '/');
-          return JSON.parse(atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')));
-        } catch (_) { return {}; }
-      }
-
-      function isAdminAal2(token = adminSession?.access_token) {
-        return decodeJwtPayload(token).aal === 'aal2';
-      }
-
-      function setAdminMfaMessage(message, isError = false) {
-        const el = document.getElementById('adminMfaMessage');
-        if (el) {
-          el.textContent = message;
-          el.style.color = isError ? '#fca5a5' : 'var(--muted)';
-        }
-      }
-
-      function showAdminMfaStep({ qr = '', secret = '', mode = 'challenge' } = {}) {
-        const form = document.getElementById('pinForm');
-        const panel = document.getElementById('adminMfaStep');
-        const qrBox = document.getElementById('adminMfaQrBox');
-        const qrImage = document.getElementById('adminMfaQr');
-        const secretEl = document.getElementById('adminMfaSecret');
-        const title = document.getElementById('adminMfaTitle');
-        if (form) form.style.display = 'none';
-        if (panel) panel.style.display = '';
-        if (title) title.textContent = mode === 'enroll' ? 'Подключение двухфакторной защиты' : 'Подтверждение входа';
-        if (qrBox) qrBox.style.display = qr ? '' : 'none';
-        if (qrImage && qr) qrImage.src = qr.startsWith('data:') ? qr : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`;
-        if (secretEl) secretEl.textContent = secret || '';
-        setAdminMfaMessage(mode === 'enroll'
-          ? 'Отсканируйте QR-код приложением-аутентификатором и введите текущий шестизначный код.'
-          : 'Введите одноразовый код из приложения-аутентификатора.');
-        const input = document.getElementById('adminMfaCode');
-        if (input) { input.value = ''; input.focus(); }
-      }
-
-      async function setAdminSdkSession(session) {
-        if (!createSupabaseClients() || !session?.access_token || !session?.refresh_token) {
-          throw new Error('SDK Supabase не загрузился или сессия неполная.');
-        }
-        const { data, error } = await adminSdk.auth.setSession({
-          access_token: session.access_token,
-          refresh_token: session.refresh_token
-        });
-        if (error) throw error;
-        return data.session;
-      }
-
-      function getAdminTotpFactors(factorData) {
-        // Supabase returns both `all` and type-specific arrays. Use both so that
-        // an existing verified factor is never mistaken for a missing factor.
-        const typed = Array.isArray(factorData?.totp) ? factorData.totp : [];
-        const all = Array.isArray(factorData?.all) ? factorData.all : [];
-        const combined = [...all, ...typed].filter((factor) =>
-          factor && factor.id && (factor.factor_type === 'totp' || typed.some((item) => item?.id === factor.id))
-        );
-        return [...new Map(combined.map((factor) => [factor.id, factor])).values()];
-      }
-
-      function isAdminFactorNameConflict(error) {
-        const code = String(error?.code || error?.error_code || '').toLowerCase();
-        const message = String(error?.message || error || '').toLowerCase();
-        return code === 'mfa_factor_name_conflict' ||
-          (message.includes('friendly name') && (message.includes('already exists') || message.includes('already used')));
-      }
-
-      function uniqueAdminMfaFactorName(existingFactors = []) {
-        const base = 'PITSTOP MX Admin';
-        const names = new Set(existingFactors.map((factor) => String(factor?.friendly_name || '').trim().toLowerCase()));
-        if (!names.has(base.toLowerCase())) return base;
-        const suffix = (window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`).slice(0, 18);
-        return `${base} (${suffix})`;
-      }
-
-      async function prepareAdminMfaStep() {
-        const session = await setAdminSdkSession(adminSession);
-        const assurance = await adminSdk.auth.mfa.getAuthenticatorAssuranceLevel();
-        if (assurance.data?.currentLevel === 'aal2') return { ok: true, aal2: true };
-
-        let { data, error } = await adminSdk.auth.mfa.listFactors();
-        if (error) throw error;
-        let factors = getAdminTotpFactors(data);
-        let verified = factors.find((factor) => factor.status === 'verified');
-        if (verified) {
-          adminMfaFactorId = verified.id;
-          adminMfaEnrollment = null;
-          showAdminMfaStep({ mode: 'challenge' });
-          return { ok: true, aal2: false, mode: 'challenge' };
-        }
-
-        // A previous interrupted setup can leave an unverified factor behind.
-        // Try to remove it, but never silently assume that deletion succeeded.
-        const unverified = factors.filter((factor) => factor.status === 'unverified');
-        const cleanupErrors = [];
-        for (const factor of unverified) {
-          const { error: cleanupError } = await adminSdk.auth.mfa.unenroll({ factorId: factor.id });
-          if (cleanupError) cleanupErrors.push(cleanupError);
-        }
-
-        // Refresh the list after cleanup; another tab may have completed MFA meanwhile.
-        const refreshed = await adminSdk.auth.mfa.listFactors();
-        if (refreshed.error) throw refreshed.error;
-        factors = getAdminTotpFactors(refreshed.data);
-        verified = factors.find((factor) => factor.status === 'verified');
-        if (verified) {
-          adminMfaFactorId = verified.id;
-          adminMfaEnrollment = null;
-          showAdminMfaStep({ mode: 'challenge' });
-          return { ok: true, aal2: false, mode: 'challenge' };
-        }
-
-        // Never re-use a friendly name that may still belong to a dangling factor.
-        // Supabase enforces friendly_name uniqueness per user.
-        let friendlyName = uniqueAdminMfaFactorName(factors);
-        let enrollment = await adminSdk.auth.mfa.enroll({ factorType: 'totp', friendlyName });
-
-        // Handle a concurrent enrollment race: re-read factors and try one unique name.
-        if (enrollment.error && isAdminFactorNameConflict(enrollment.error)) {
-          const latest = await adminSdk.auth.mfa.listFactors();
-          if (latest.error) throw latest.error;
-          const latestFactors = getAdminTotpFactors(latest.data);
-          const latestVerified = latestFactors.find((factor) => factor.status === 'verified');
-          if (latestVerified) {
-            adminMfaFactorId = latestVerified.id;
-            adminMfaEnrollment = null;
-            showAdminMfaStep({ mode: 'challenge' });
-            return { ok: true, aal2: false, mode: 'challenge' };
-          }
-          friendlyName = uniqueAdminMfaFactorName(latestFactors.concat([{ friendly_name: friendlyName }]));
-          enrollment = await adminSdk.auth.mfa.enroll({ factorType: 'totp', friendlyName });
-        }
-
-        if (enrollment.error) {
-          const cleanupHint = cleanupErrors.length
-            ? ' Также Supabase не разрешил удалить незавершённый фактор; проверьте список MFA факторов пользователя в Supabase Auth.'
-            : '';
-          throw new Error(`${enrollment.error.message || 'Не удалось создать фактор 2FA.'}${cleanupHint}`);
-        }
-
-        const enrolled = enrollment.data;
-        adminMfaEnrollment = enrolled;
-        adminMfaFactorId = enrolled.id;
-        showAdminMfaStep({ qr: enrolled.totp?.qr_code || '', secret: enrolled.totp?.secret || '', mode: 'enroll' });
-        return { ok: true, aal2: false, mode: 'enroll' };
-      }
-
-      async function verifyAdminMfaCode(code) {
-        const clean = String(code || '').replace(/\D/g, '');
-        if (!/^\d{6,8}$/.test(clean)) throw new Error('Введите корректный одноразовый код из приложения-аутентификатора.');
-        if (!adminSdk || !adminMfaFactorId) throw new Error('Сначала выполните вход по паролю.');
-        const { data: challenge, error: challengeError } = await adminSdk.auth.mfa.challenge({ factorId: adminMfaFactorId });
-        if (challengeError) throw challengeError;
-        const { error: verifyError } = await adminSdk.auth.mfa.verify({
-          factorId: adminMfaFactorId,
-          challengeId: challenge.id,
-          code: clean
-        });
-        if (verifyError) throw verifyError;
-        const { data: sessionData, error: sessionError } = await adminSdk.auth.getSession();
-        if (sessionError || !sessionData?.session) throw sessionError || new Error('Сессия Supabase не получена после 2FA.');
-        const next = sessionData.session;
-        adminSession = {
-          access_token: next.access_token,
-          refresh_token: next.refresh_token,
-          expires_at: next.expires_at || (Math.floor(Date.now() / 1000) + 3600),
-          user: next.user || adminSession?.user || null
-        };
-        writeAdminSession(adminSession);
-        const aal = await adminSdk.auth.mfa.getAuthenticatorAssuranceLevel();
-        if (aal.data?.currentLevel !== 'aal2' || !isAdminAal2()) {
-          throw new Error('Supabase не выдал уровень aal2. Проверьте MFA в настройках проекта.');
-        }
-        if (!await isCurrentUserPitstopAdmin(adminSession.access_token)) {
-          throw new Error('Вход подтверждён, но аккаунт не имеет роли администратора PITSTOP.');
-        }
-        adminMfaEnrollment = null;
-        adminMfaFactorId = '';
-        adminUnlocked = true;
         return true;
       }
 
@@ -4921,22 +4711,22 @@
           };
           adminSession = nextSession;
           writeAdminSession(nextSession);
-          const isAdmin = await isCurrentUserPitstopAdmin(data.access_token).catch(() => false);
+
+          // Authorization is not inferred from the email or from browser state.
+          // Supabase validates the JWT and PostgreSQL checks membership in pitstop_admins.
+          const isAdmin = await isCurrentUserPitstopAdmin(data.access_token);
           if (!isAdmin) {
             adminSession = null;
             writeAdminSession(null);
-            return { ok: false, error: 'У этого аккаунта нет роли администратора PITSTOP. Добавьте UUID пользователя в public.pitstop_admins.' };
+            adminUnlocked = false;
+            return { ok: false, error: 'Вход в Supabase выполнен, но база не подтвердила роль администратора. Добавьте UUID пользователя в public.pitstop_admins.' };
           }
-          if (!createSupabaseClients()) return { ok: false, error: 'Не загрузился Supabase JS SDK для обязательной 2FA.' };
-          const mfa = await prepareAdminMfaStep();
-          if (mfa.aal2) {
-            adminUnlocked = true;
-            return { ok: true, aal2: true };
-          }
-          return { ok: true, mfaRequired: true, mode: mfa.mode };
+          adminUnlocked = true;
+          return { ok: true, user: data.user || null };
         } catch (err) {
           adminSession = null;
           writeAdminSession(null);
+          adminUnlocked = false;
           return { ok: false, error: err?.message || 'Ошибка авторизации Supabase.' };
         }
       }
@@ -4947,21 +4737,21 @@
           const token = await getAdminAccessToken();
           if (!token) return false;
           const isAdmin = await isCurrentUserPitstopAdmin(token);
-          adminUnlocked = !!isAdmin && isAdminAal2(token);
+          adminUnlocked = !!isAdmin;
           if (!isAdmin) {
             adminSession = null;
             writeAdminSession(null);
             clearAdminPrivateData(true);
           }
           return adminUnlocked;
-        } catch (e) {
+        } catch (err) {
+          adminUnlocked = false;
           clearAdminPrivateData(true);
           return false;
         }
       }
 
       async function logoutSupabaseAdmin() {
-        if (adminSdk) await adminSdk.auth.signOut({ scope: 'local' }).catch(() => {});
         const token = await getAdminAccessToken().catch(() => '');
         if (token && supabaseIsConfigured()) {
           try {
@@ -5256,7 +5046,7 @@
       }
 
       async function uploadMediaFile(file, kind) {
-        if (!adminUnlocked) throw new Error('Загружать медиа может только администратор после 2FA.');
+        if (!adminUnlocked) throw new Error('Загружать медиа может только администратор с действующей сессией Supabase.');
         if (!supabaseIsConfigured()) throw new Error('Supabase не настроен.');
         if (!file || !(file instanceof Blob)) throw new Error('Не выбран корректный файл.');
         const allowed = kind === 'image' ? SUPABASE_CONFIG.mediaAllowedImages : SUPABASE_CONFIG.mediaAllowedVideos;
@@ -5266,13 +5056,13 @@
           throw new Error(`Файл должен быть не больше ${Math.round(SUPABASE_CONFIG.mediaMaxBytes / 1024 / 1024)} МБ.`);
         }
         const token = await getAdminAccessToken();
-        if (!token || !isAdminAal2(token)) throw new Error('Истёк сеанс 2FA. Выполните повторный вход администратора.');
+        if (!token) throw new Error('Сеанс администратора завершился. Выполните повторный вход.');
         const extensionByMime = {
           'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
           'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'video/ogg': 'ogv'
         };
         const ext = extensionByMime[mime] || 'bin';
-        const userId = String(adminSession?.user?.id || decodeJwtPayload(token).sub || 'admin');
+        const userId = String(adminSession?.user?.id || 'admin');
         const objectPath = `${userId}/${kind}/${generateUniqueId('media')}.${ext}`;
         const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
         const projectHost = new URL(SUPABASE_CONFIG.url).hostname;
@@ -5443,7 +5233,7 @@
 
       async function pushStateToCloud(quiet = true) {
         if (!adminUnlocked) {
-          if (!quiet) notify('Изменять общую базу может только администратор после 2FA.', 'err');
+          if (!quiet) notify('Изменять общую базу может только администратор после проверки серверной роли.', 'err');
           return false;
         }
         if (!supabaseIsConfigured()) {
@@ -9099,7 +8889,7 @@
         );
       });
 
-      // Админ-панель
+      // Админ-панель: email + пароль Supabase, затем обязательная проверка роли в БД.
       document.getElementById('openAdminBtn')?.addEventListener('click', async () => {
         if (adminUnlocked) {
           renderAdmin();
@@ -9107,22 +8897,23 @@
           pullAdminOrdersAndFinance(true);
           return;
         }
-        if (adminSession?.access_token && await isCurrentUserPitstopAdmin().catch(() => false)) {
-          try {
-            const mfa = await prepareAdminMfaStep();
-            if (mfa.aal2) {
-              adminUnlocked = true; renderAdmin(); openModal('adminModal'); return;
-            }
-            openModal('pinModal'); return;
-          } catch (err) { setAdminMfaMessage(err.message, true); }
+        if (adminSession?.access_token || adminSession?.refresh_token) {
+          const token = await getAdminAccessToken().catch(() => '');
+          const isAdmin = token ? await isCurrentUserPitstopAdmin(token).catch(() => false) : false;
+          if (isAdmin) {
+            adminUnlocked = true;
+            renderAdmin();
+            openModal('adminModal');
+            await pullAdminOrdersAndFinance(true);
+            return;
+          }
+          adminUnlocked = false;
         }
-        const mfaPanel = document.getElementById('adminMfaStep');
         const pinForm = document.getElementById('pinForm');
-        if (mfaPanel) mfaPanel.style.display = 'none';
-        if (pinForm) pinForm.style.display = '';
         const emailInput = document.getElementById('adminSupabaseEmailInput');
         const passwordInput = document.getElementById('adminSupabasePassInput');
         const message = document.getElementById('pinLockoutMsg');
+        if (pinForm) pinForm.style.display = '';
         if (emailInput) emailInput.value = '';
         if (passwordInput) passwordInput.value = '';
         if (message) {
@@ -9159,54 +8950,15 @@
           notify(result.error, 'err');
           return;
         }
-        if (result.mfaRequired) {
-          setAdminMfaMessage(result.mode === 'enroll'
-            ? 'Первый вход: необходимо привязать приложение-аутентификатор.'
-            : 'Введите одноразовый код для завершения входа.');
-          return;
-        }
-        if (!result.aal2 || !isAdminAal2()) {
-          setAdminMfaMessage('Доступ к панели требует aal2. Завершите проверку второго фактора.', true);
-          return;
-        }
         adminUnlocked = true;
         closeModal('pinModal');
         renderAdmin();
         openModal('adminModal');
         await pullAdminOrdersAndFinance(false);
         await migrateLegacyEmbeddedMediaToStorage();
+        await flushPendingMediaUploads();
         if (cloudDirty) scheduleCloudPush(250);
-        notify('Вход подтверждён паролем, TOTP и серверной ролью администратора.', 'ok');
-      });
-
-      document.getElementById('adminMfaForm')?.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const button = event.currentTarget.querySelector('button[type="submit"]');
-        if (button) button.disabled = true;
-        try {
-          await verifyAdminMfaCode(document.getElementById('adminMfaCode')?.value || '');
-          closeModal('pinModal');
-          renderAdmin();
-          openModal('adminModal');
-          await pullAdminOrdersAndFinance(false);
-          await migrateLegacyEmbeddedMediaToStorage();
-          await flushPendingMediaUploads();
-          if (cloudDirty) scheduleCloudPush(250);
-          notify('Двухфакторная защита подтверждена. Панель администратора открыта.', 'ok');
-        } catch (err) {
-          setAdminMfaMessage(err?.message || 'Ошибка проверки кода.', true);
-        } finally { if (button) button.disabled = false; }
-      });
-
-      document.getElementById('adminMfaCancelBtn')?.addEventListener('click', async () => {
-        adminMfaEnrollment = null;
-        adminMfaFactorId = '';
-        if (adminSdk) await adminSdk.auth.signOut({ scope: 'local' }).catch(() => {});
-        adminSession = null; writeAdminSession(null); clearAdminPrivateData(false);
-        const panel = document.getElementById('adminMfaStep');
-        const form = document.getElementById('pinForm');
-        if (panel) panel.style.display = 'none';
-        if (form) form.style.display = '';
+        notify('Вход подтверждён Supabase: email, пароль и серверная роль администратора.', 'ok');
       });
 
       document.getElementById('adminLogoutBtn')?.addEventListener('click', logoutSupabaseAdmin);
