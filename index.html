@@ -3158,34 +3158,33 @@
       </div>
 
       <div id="profileGuestView">
-        <div class="info-box" style="margin-bottom:12px; border-color:rgba(250,204,21,.45);">
-          <strong>Профили временно отключены.</strong>
-          <p style="margin:6px 0 0;">Для защиты аккаунтов нужен настоящий серверный код подтверждения SMS или Telegram. Имя, телефон и ник сами по себе не подтверждают владение аккаунтом. Заявку на покупку или бронирование можно оставить без регистрации.</p>
+        <div class="info-box" style="margin-bottom:12px;">
+          <strong>Регистрация и вход PITSTOP</strong>
+          <p style="margin:6px 0 0;">Сейчас доступна регистрация по email и паролю с подтверждением email через Supabase Auth. Телефон и Telegram можно указать в профиле как контактные данные; они не считаются подтверждёнными способами входа.</p>
         </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" id="profTabRegBtn" type="button">Регистрация</button>
+          <button class="btn" id="profTabLoginBtn" type="button">Вход</button>
+        </div>
+        <form id="profileRegisterForm" class="form-grid" autocomplete="on">
+          <div class="field full"><label for="profRegName">Имя</label><input id="profRegName" maxlength="100" required autocomplete="name" /></div>
+          <div class="field full"><label for="profRegEmail">Email</label><input id="profRegEmail" type="email" required autocomplete="email" /></div>
+          <div class="field full"><label for="profRegPassword">Пароль (не менее 10 символов)</label><input id="profRegPassword" type="password" minlength="10" required autocomplete="new-password" /></div>
+          <div class="field"><label for="profRegPhone">Телефон (необязательно)</label><input id="profRegPhone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="profRegTg">Telegram (необязательно)</label><input id="profRegTg" maxlength="33" placeholder="@username" /></div>
+          <div class="field full"><div id="profRegError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Создать профиль</button></div>
+        </form>
+        <form id="profileLoginForm" class="form-grid" autocomplete="on" style="display:none;">
+          <div class="field full"><label for="profLoginEmail">Email</label><input id="profLoginEmail" type="email" required autocomplete="username" /></div>
+          <div class="field full"><label for="profLoginPassword">Пароль</label><input id="profLoginPassword" type="password" required autocomplete="current-password" /></div>
+          <div class="field full"><div id="profLoginError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Войти</button></div>
+        </form>
+        <p style="font-size:11px; color:var(--muted); margin-top:10px;">В будущем вход через телефон, Telegram и VK подключается через подтверждённые провайдеры Supabase Auth/OAuth; одних username или номера без OTP недостаточно.</p>
       </div>
 
       <div id="profileActiveView" style="display:none;">
         <div class="prof-card-banner" id="profileSummaryCard"></div>
-
-        <!-- Выбор бонуса для зарегистрированного пользователя, который ещё не оформил заказ -->
-        <div id="profileBonusPickerBox" class="info-box" style="margin-bottom:12px; padding:12px;">
-          <div style="font-size:12.5px; font-weight:700; color:#93c5fd; margin-bottom:6px;">
-            Выбор подарка к первому заказу (пока заказ не оформлен)
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="profActiveGiftSelect" style="flex:1; min-width:190px;">
-              <option value="grips">Грипсы в комплекте</option>
-              <option value="strap">Резинка для держателя телефона на сидушку</option>
-              <option value="oil_10w40">Литр масла 10W-40</option>
-              <option value="chain_lube">Смазка цепи</option>
-            </select>
-            <button class="btn btn-primary" id="profSaveBonusChoiceBtn" type="button" style="padding:8px 12px; font-size:12px;">Сохранить бонус</button>
-          </div>
-          <div id="profBonus2faHint" style="margin-top:6px; font-size:11.5px; color:var(--muted);"></div>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button class="btn btn-blue" id="profManageBonusBtn" type="button" style="flex:1;">Подтвердить / 2FA бонус</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
           <button class="btn" id="profLogoutBtn" type="button" style="color:#fca5a5;">Выйти из профиля</button>
         </div>
         <div class="rev-box">
@@ -3665,6 +3664,21 @@
           <button class="btn" id="cancelPinBtn" type="button">Отмена</button>
         </div>
       </form>
+      <div id="adminMfaStep" style="display:none;">
+        <h3 id="adminMfaTitle">Подтверждение второго фактора</h3>
+        <div id="adminMfaQrBox" style="display:none; text-align:center; margin:12px 0;">
+          <img id="adminMfaQr" alt="QR-код для приложения-аутентификатора" style="width:220px; max-width:100%; background:#fff; border-radius:12px; padding:8px;" />
+          <div style="font-size:11px; color:var(--muted); margin-top:8px;">Секрет для ручного ввода: <code id="adminMfaSecret" style="word-break:break-all;"></code></div>
+        </div>
+        <p id="adminMfaMessage" style="font-size:12px; color:var(--muted);"></p>
+        <form id="adminMfaForm" autocomplete="one-time-code">
+          <div class="field full"><label for="adminMfaCode">Одноразовый код</label><input id="adminMfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" minlength="6" maxlength="8" required /></div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn btn-primary" type="submit" style="flex:1;">Подтвердить 2FA</button>
+            <button class="btn" id="adminMfaCancelBtn" type="button">Отмена</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -4256,6 +4270,8 @@
 
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
   <script>
     (function () {
       function escapeHtml(value) {
@@ -4428,14 +4444,18 @@
        * service_role / sb_secret никогда не помещается в HTML.
        */
       const SUPABASE_CONFIG = Object.freeze({
-        url: 'https://hnxlzlzirexzsmnakeah.supabase.co',
-        anonKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3',
+        url: 'https://hnxlzlzirexzsmnakeah.supabase.co', // замените на URL своего проекта
+        anonKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3', // только публичный ключ; service_role сюда запрещён
         stateTable: 'pitstop_state',
         ordersTable: 'pitstop_orders',
         financeTable: 'pitstop_admin',
         stateId: 'main',
         financeId: 'main',
-        pollMs: 5000
+        pollMs: 1000,
+        mediaBucket: 'pitstop-media',
+        mediaMaxBytes: 100 * 1024 * 1024,
+        mediaAllowedImages: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+        mediaAllowedVideos: ['video/mp4', 'video/webm', 'video/quicktime', 'video/ogg']
       });
       const ADMIN_SESSION_KEY = 'pitstop_mx_admin_session_v2';
       const PENDING_2FA_KEY = 'pitstop_mx_pending_2fa_v2';
@@ -4537,6 +4557,163 @@
       let lastCloudError = '';
       let lastCloudSyncAt = 0;
       let initialCloudLoadComplete = false;
+      let cloudPushTimer = null;
+      let cloudMutationVersion = 0;
+      let cloudRetryAttempt = 0;
+      let realtimeClient = null;
+      let realtimeChannel = null;
+      let realtimeSubscribed = false;
+      let lastBookingReleaseAt = 0;
+      let adminSdk = null;
+      let profileSdk = null;
+      let adminMfaEnrollment = null;
+      let adminMfaFactorId = '';
+      let profileOrders = [];
+      const pendingUploadedStoragePaths = new Set();
+      const PENDING_MEDIA_UPLOADS_KEY = 'pitstop_mx_media_uploads_pending_v1';
+
+      function createSupabaseClients() {
+        if (!supabaseIsConfigured()) return false;
+        if (!window.supabase?.createClient) return false;
+        const url = SUPABASE_CONFIG.url.replace(/\/+$/, '');
+        const key = SUPABASE_CONFIG.anonKey;
+        const common = { global: { headers: { 'X-Client-Info': 'pitstop-mx-web/2.0' } } };
+        if (!realtimeClient) {
+          realtimeClient = window.supabase.createClient(url, key, {
+            ...common,
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+          });
+        }
+        if (!adminSdk) {
+          adminSdk = window.supabase.createClient(url, key, {
+            ...common,
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'pitstop_admin_mfa_session_v1' }
+          });
+        }
+        if (!profileSdk) {
+          profileSdk = window.supabase.createClient(url, key, {
+            ...common,
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'pitstop_profile_auth_v1' }
+          });
+        }
+        return true;
+      }
+
+      function decodeJwtPayload(token) {
+        try {
+          const part = String(token || '').split('.')[1];
+          if (!part) return {};
+          const normalized = part.replace(/-/g, '+').replace(/_/g, '/');
+          return JSON.parse(atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')));
+        } catch (_) { return {}; }
+      }
+
+      function isAdminAal2(token = adminSession?.access_token) {
+        return decodeJwtPayload(token).aal === 'aal2';
+      }
+
+      function setAdminMfaMessage(message, isError = false) {
+        const el = document.getElementById('adminMfaMessage');
+        if (el) {
+          el.textContent = message;
+          el.style.color = isError ? '#fca5a5' : 'var(--muted)';
+        }
+      }
+
+      function showAdminMfaStep({ qr = '', secret = '', mode = 'challenge' } = {}) {
+        const form = document.getElementById('pinForm');
+        const panel = document.getElementById('adminMfaStep');
+        const qrBox = document.getElementById('adminMfaQrBox');
+        const qrImage = document.getElementById('adminMfaQr');
+        const secretEl = document.getElementById('adminMfaSecret');
+        const title = document.getElementById('adminMfaTitle');
+        if (form) form.style.display = 'none';
+        if (panel) panel.style.display = '';
+        if (title) title.textContent = mode === 'enroll' ? 'Подключение двухфакторной защиты' : 'Подтверждение входа';
+        if (qrBox) qrBox.style.display = qr ? '' : 'none';
+        if (qrImage && qr) qrImage.src = qr.startsWith('data:') ? qr : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`;
+        if (secretEl) secretEl.textContent = secret || '';
+        setAdminMfaMessage(mode === 'enroll'
+          ? 'Отсканируйте QR-код приложением-аутентификатором и введите текущий шестизначный код.'
+          : 'Введите одноразовый код из приложения-аутентификатора.');
+        const input = document.getElementById('adminMfaCode');
+        if (input) { input.value = ''; input.focus(); }
+      }
+
+      async function setAdminSdkSession(session) {
+        if (!createSupabaseClients() || !session?.access_token || !session?.refresh_token) {
+          throw new Error('SDK Supabase не загрузился или сессия неполная.');
+        }
+        const { data, error } = await adminSdk.auth.setSession({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token
+        });
+        if (error) throw error;
+        return data.session;
+      }
+
+      async function prepareAdminMfaStep() {
+        const session = await setAdminSdkSession(adminSession);
+        const assurance = await adminSdk.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assurance.data?.currentLevel === 'aal2') return { ok: true, aal2: true };
+        const { data, error } = await adminSdk.auth.mfa.listFactors();
+        if (error) throw error;
+        const verified = (data?.totp || []).find((factor) => factor.status === 'verified');
+        if (verified) {
+          adminMfaFactorId = verified.id;
+          adminMfaEnrollment = null;
+          showAdminMfaStep({ mode: 'challenge' });
+          return { ok: true, aal2: false, mode: 'challenge' };
+        }
+        const unverified = (data?.totp || []).filter((factor) => factor.status === 'unverified');
+        for (const factor of unverified) {
+          await adminSdk.auth.mfa.unenroll({ factorId: factor.id }).catch(() => {});
+        }
+        const { data: enrolled, error: enrollError } = await adminSdk.auth.mfa.enroll({
+          factorType: 'totp',
+          friendlyName: 'PITSTOP MX Admin'
+        });
+        if (enrollError) throw enrollError;
+        adminMfaEnrollment = enrolled;
+        adminMfaFactorId = enrolled.id;
+        showAdminMfaStep({ qr: enrolled.totp?.qr_code || '', secret: enrolled.totp?.secret || '', mode: 'enroll' });
+        return { ok: true, aal2: false, mode: 'enroll' };
+      }
+
+      async function verifyAdminMfaCode(code) {
+        const clean = String(code || '').replace(/\D/g, '');
+        if (!/^\d{6,8}$/.test(clean)) throw new Error('Введите корректный одноразовый код из приложения-аутентификатора.');
+        if (!adminSdk || !adminMfaFactorId) throw new Error('Сначала выполните вход по паролю.');
+        const { data: challenge, error: challengeError } = await adminSdk.auth.mfa.challenge({ factorId: adminMfaFactorId });
+        if (challengeError) throw challengeError;
+        const { error: verifyError } = await adminSdk.auth.mfa.verify({
+          factorId: adminMfaFactorId,
+          challengeId: challenge.id,
+          code: clean
+        });
+        if (verifyError) throw verifyError;
+        const { data: sessionData, error: sessionError } = await adminSdk.auth.getSession();
+        if (sessionError || !sessionData?.session) throw sessionError || new Error('Сессия Supabase не получена после 2FA.');
+        const next = sessionData.session;
+        adminSession = {
+          access_token: next.access_token,
+          refresh_token: next.refresh_token,
+          expires_at: next.expires_at || (Math.floor(Date.now() / 1000) + 3600),
+          user: next.user || adminSession?.user || null
+        };
+        writeAdminSession(adminSession);
+        const aal = await adminSdk.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aal.data?.currentLevel !== 'aal2' || !isAdminAal2()) {
+          throw new Error('Supabase не выдал уровень aal2. Проверьте MFA в настройках проекта.');
+        }
+        if (!await isCurrentUserPitstopAdmin(adminSession.access_token)) {
+          throw new Error('Вход подтверждён, но аккаунт не имеет роли администратора PITSTOP.');
+        }
+        adminMfaEnrollment = null;
+        adminMfaFactorId = '';
+        adminUnlocked = true;
+        return true;
+      }
 
       function supabaseErrorMessage(data, status) {
         return String(data?.message || data?.msg || data?.error_description || data?.error || `HTTP ${status}`);
@@ -4628,7 +4805,12 @@
           try { data = JSON.parse(raw); }
           catch (e) { data = raw; }
         }
-        if (!response.ok) throw new Error(supabaseErrorMessage(data, response.status));
+        if (!response.ok) {
+          const error = new Error(supabaseErrorMessage(data, response.status));
+          error.status = response.status;
+          error.code = data?.code || data?.error_code || '';
+          throw error;
+        }
         return data;
       }
 
@@ -4669,18 +4851,19 @@
           };
           adminSession = nextSession;
           writeAdminSession(nextSession);
-          let isAdmin = false;
-          try {
-            isAdmin = await isCurrentUserPitstopAdmin(data.access_token);
-          } catch (e) {
-            isAdmin = false;
-          }
+          const isAdmin = await isCurrentUserPitstopAdmin(data.access_token).catch(() => false);
           if (!isAdmin) {
             adminSession = null;
             writeAdminSession(null);
-            return { ok: false, error: 'У этого аккаунта нет роли администратора PITSTOP. Добавьте его UUID в public.pitstop_admins.' };
+            return { ok: false, error: 'У этого аккаунта нет роли администратора PITSTOP. Добавьте UUID пользователя в public.pitstop_admins.' };
           }
-          return { ok: true };
+          if (!createSupabaseClients()) return { ok: false, error: 'Не загрузился Supabase JS SDK для обязательной 2FA.' };
+          const mfa = await prepareAdminMfaStep();
+          if (mfa.aal2) {
+            adminUnlocked = true;
+            return { ok: true, aal2: true };
+          }
+          return { ok: true, mfaRequired: true, mode: mfa.mode };
         } catch (err) {
           adminSession = null;
           writeAdminSession(null);
@@ -4694,7 +4877,7 @@
           const token = await getAdminAccessToken();
           if (!token) return false;
           const isAdmin = await isCurrentUserPitstopAdmin(token);
-          adminUnlocked = !!isAdmin;
+          adminUnlocked = !!isAdmin && isAdminAal2(token);
           if (!isAdmin) {
             adminSession = null;
             writeAdminSession(null);
@@ -4708,6 +4891,7 @@
       }
 
       async function logoutSupabaseAdmin() {
+        if (adminSdk) await adminSdk.auth.signOut({ scope: 'local' }).catch(() => {});
         const token = await getAdminAccessToken().catch(() => '');
         if (token && supabaseIsConfigured()) {
           try {
@@ -4757,10 +4941,10 @@
         }
         const time = lastCloudSyncAt ? new Date(lastCloudSyncAt).toLocaleTimeString('ru-RU') : 'проверка…';
         if (statusEl) {
-          statusEl.textContent = `Supabase подключён • серверная синхронизация • ${time}`;
+          statusEl.textContent = `Supabase подключён • Realtime / резервная проверка 1 с • ${time}`;
           statusEl.style.color = '#86efac';
         }
-        setSyncStatusLabel(`Единая база Supabase • ${time}`, '#86efac');
+        setSyncStatusLabel(`Единая база Supabase • Realtime / 1 с fallback • ${time}`, '#86efac');
       }
 
       function parseTableAndDoc(rawPath, defaultTable, defaultId) {
@@ -4889,22 +5073,247 @@
         state.orders = adminUnlocked ? (state.orders || []) : [];
       }
 
+      function isStorageMediaUrl(url) {
+        try {
+          const parsed = new URL(String(url || ''), location.href);
+          return parsed.pathname.includes(`/storage/v1/object/public/${SUPABASE_CONFIG.mediaBucket}/`);
+        } catch (_) { return false; }
+      }
+
+      function storageObjectPathFromUrl(url) {
+        try {
+          const parsed = new URL(String(url || ''), location.href);
+          const marker = `/storage/v1/object/public/${SUPABASE_CONFIG.mediaBucket}/`;
+          const at = parsed.pathname.indexOf(marker);
+          if (at < 0) return '';
+          return decodeURIComponent(parsed.pathname.slice(at + marker.length)).replace(/^\/+/, '');
+        } catch (_) { return ''; }
+      }
+
+      function collectStorageObjectPaths(snapshot) {
+        const candidate = snapshot?.state && typeof snapshot.state === 'object' ? snapshot.state : snapshot || {};
+        const paths = new Set();
+        (Array.isArray(candidate.bikes) ? candidate.bikes : []).forEach((bike) => {
+          (Array.isArray(bike?.photos) ? bike.photos : []).forEach((url) => {
+            const path = storageObjectPathFromUrl(url);
+            if (path) paths.add(path);
+          });
+        });
+        (Array.isArray(candidate.demoVideos) ? candidate.demoVideos : []).forEach((video) => {
+          const path = storageObjectPathFromUrl(video?.url);
+          if (path) paths.add(path);
+        });
+        return paths;
+      }
+
+      function rememberPendingMediaCleanup(paths) {
+        if (!paths?.length) return;
+        try {
+          const key = 'pitstop_mx_media_cleanup_v1';
+          const prev = JSON.parse(localStorage.getItem(key) || '[]');
+          const merged = [...new Set([...(Array.isArray(prev) ? prev : []), ...paths])].slice(0, 10000);
+          localStorage.setItem(key, JSON.stringify(merged));
+        } catch (_) { /* best effort; server state remains authoritative */ }
+      }
+
+      function rememberPendingMediaUploads(paths) {
+        if (!paths?.length) return;
+        try {
+          const previous = JSON.parse(localStorage.getItem(PENDING_MEDIA_UPLOADS_KEY) || '[]');
+          const merged = [...new Set([...(Array.isArray(previous) ? previous : []), ...paths])].slice(0, 10000);
+          localStorage.setItem(PENDING_MEDIA_UPLOADS_KEY, JSON.stringify(merged));
+        } catch (_) { /* orphan cleanup is best effort; catalog references remain authoritative */ }
+      }
+
+      function forgetPendingMediaUploads(paths) {
+        if (!paths?.length) return;
+        try {
+          const remove = new Set(paths);
+          const previous = JSON.parse(localStorage.getItem(PENDING_MEDIA_UPLOADS_KEY) || '[]');
+          const next = (Array.isArray(previous) ? previous : []).filter((path) => !remove.has(path));
+          if (next.length) localStorage.setItem(PENDING_MEDIA_UPLOADS_KEY, JSON.stringify(next));
+          else localStorage.removeItem(PENDING_MEDIA_UPLOADS_KEY);
+        } catch (_) { /* best effort */ }
+      }
+
+      async function flushPendingMediaUploads() {
+        if (!adminUnlocked) return;
+        try {
+          const queued = JSON.parse(localStorage.getItem(PENDING_MEDIA_UPLOADS_KEY) || '[]');
+          if (!Array.isArray(queued) || !queued.length) return;
+          const current = collectStorageObjectPaths(lastCommittedServerPayload || {});
+          const committed = queued.filter((path) => current.has(path));
+          const orphaned = queued.filter((path) => !current.has(path));
+          if (committed.length) forgetPendingMediaUploads(committed);
+          if (orphaned.length && await removeStorageObjects(orphaned)) {
+            orphaned.forEach((path) => pendingUploadedStoragePaths.delete(path));
+            forgetPendingMediaUploads(orphaned);
+          }
+        } catch (_) { /* retry at the next admin session or successful save */ }
+      }
+
+      async function removeStorageObjects(paths) {
+        const clean = [...new Set((paths || []).map((p) => String(p || '').replace(/^\/+/, '')).filter(Boolean))];
+        if (!clean.length) return true;
+        if (!adminUnlocked) { rememberPendingMediaCleanup(clean); return false; }
+        try {
+          await supabaseRequest(`/storage/v1/object/${encodeURIComponent(SUPABASE_CONFIG.mediaBucket)}`, {
+            method: 'DELETE', admin: true, body: { prefixes: clean }
+          });
+          return true;
+        } catch (err) {
+          rememberPendingMediaCleanup(clean);
+          lastCloudError = `удаление медиа: ${err.message}`;
+          updateCloudStatusBadge();
+          return false;
+        }
+      }
+
+      async function flushPendingMediaCleanup() {
+        if (!adminUnlocked) return;
+        try {
+          const key = 'pitstop_mx_media_cleanup_v1';
+          const queued = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(queued) || !queued.length) return;
+          // Do not remove any object still referenced by the authoritative catalog.
+          const current = collectStorageObjectPaths(lastCommittedServerPayload || {});
+          const removable = queued.filter((path) => !current.has(path));
+          const kept = queued.filter((path) => current.has(path));
+          if (removable.length && await removeStorageObjects(removable)) {
+            localStorage.setItem(key, JSON.stringify(kept));
+          }
+        } catch (_) { /* next admin session or save retries it */ }
+      }
+
+      async function uploadMediaFile(file, kind) {
+        if (!adminUnlocked) throw new Error('Загружать медиа может только администратор после 2FA.');
+        if (!supabaseIsConfigured()) throw new Error('Supabase не настроен.');
+        if (!file || !(file instanceof Blob)) throw new Error('Не выбран корректный файл.');
+        const allowed = kind === 'image' ? SUPABASE_CONFIG.mediaAllowedImages : SUPABASE_CONFIG.mediaAllowedVideos;
+        const mime = String(file.type || '').toLowerCase();
+        if (!allowed.includes(mime)) throw new Error(`Формат ${mime || 'неизвестен'} не разрешён для загрузки.`);
+        if (file.size <= 0 || file.size > SUPABASE_CONFIG.mediaMaxBytes) {
+          throw new Error(`Файл должен быть не больше ${Math.round(SUPABASE_CONFIG.mediaMaxBytes / 1024 / 1024)} МБ.`);
+        }
+        const token = await getAdminAccessToken();
+        if (!token || !isAdminAal2(token)) throw new Error('Истёк сеанс 2FA. Выполните повторный вход администратора.');
+        const extensionByMime = {
+          'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
+          'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'video/ogg': 'ogv'
+        };
+        const ext = extensionByMime[mime] || 'bin';
+        const userId = String(adminSession?.user?.id || decodeJwtPayload(token).sub || 'admin');
+        const objectPath = `${userId}/${kind}/${generateUniqueId('media')}.${ext}`;
+        const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
+        const projectHost = new URL(SUPABASE_CONFIG.url).hostname;
+        const storageBase = `https://${projectHost.replace(/\.supabase\.co$/i, '')}.storage.supabase.co`;
+        if (file.size > 6 * 1024 * 1024) {
+          if (!window.tus?.Upload) throw new Error('Для больших файлов не загрузился TUS-клиент. Обновите страницу или используйте файл до 6 МБ.');
+          await new Promise((resolve, reject) => {
+            const upload = new window.tus.Upload(file, {
+              endpoint: `${storageBase}/storage/v1/upload/resumable`,
+              chunkSize: 6 * 1024 * 1024,
+              retryDelays: [0, 3000, 5000, 10000, 20000, 30000],
+              headers: { authorization: `Bearer ${token}`, apikey: SUPABASE_CONFIG.anonKey, 'x-upsert': 'false' },
+              metadata: {
+                bucketName: SUPABASE_CONFIG.mediaBucket,
+                objectName: objectPath,
+                contentType: mime,
+                cacheControl: '31536000'
+              },
+              removeFingerprintOnSuccess: true,
+              onError: reject,
+              onSuccess: resolve
+            });
+            upload.start();
+          });
+        } else {
+          const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/storage/v1/object/${encodeURIComponent(SUPABASE_CONFIG.mediaBucket)}/${encodedPath}`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_CONFIG.anonKey,
+              Authorization: `Bearer ${token}`,
+              'Content-Type': mime,
+              'Cache-Control': '31536000',
+              'x-upsert': 'false'
+            },
+            body: file,
+            cache: 'no-store'
+          });
+          if (!response.ok) {
+            const body = await response.json().catch(() => ({}));
+            const err = new Error(supabaseErrorMessage(body, response.status));
+            err.status = response.status;
+            throw err;
+          }
+        }
+        pendingUploadedStoragePaths.add(objectPath);
+        rememberPendingMediaUploads([objectPath]);
+        return `${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/storage/v1/object/public/${encodeURIComponent(SUPABASE_CONFIG.mediaBucket)}/${encodedPath}`;
+      }
+
+      async function migrateLegacyEmbeddedMediaToStorage() {
+        if (!adminUnlocked || !supabaseIsConfigured()) return;
+        let migrated = 0;
+        let failed = 0;
+        const convert = async (dataUrl, kind, name) => {
+          try {
+            const response = await fetch(dataUrl);
+            const blob = await response.blob();
+            const file = new File([blob], name, { type: blob.type });
+            return await uploadMediaFile(file, kind);
+          } catch (_) { failed++; return dataUrl; }
+        };
+        for (const bike of (state.bikes || [])) {
+          if (!Array.isArray(bike.photos)) continue;
+          for (let i = 0; i < bike.photos.length; i++) {
+            const url = bike.photos[i];
+            if (typeof url === 'string' && /^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(url)) {
+              const next = await convert(url, 'image', `legacy-${bike.id}-${i}.jpg`);
+              if (next !== url) { bike.photos[i] = next; migrated++; }
+            }
+          }
+        }
+        for (const video of (state.demoVideos || [])) {
+          if (typeof video.url === 'string' && /^data:video\/(?:mp4|webm|quicktime|ogg);base64,/i.test(video.url)) {
+            const next = await convert(video.url, 'video', `legacy-${video.id || generateUniqueId('video')}.mp4`);
+            if (next !== video.url) { video.url = next; migrated++; }
+          }
+        }
+        if (migrated) {
+          state.sharedUpdatedAt = Date.now();
+          cloudDirty = true;
+          cloudMutationVersion++;
+          const saved = await pushStateToCloud(true);
+          if (!saved) notify('Часть старых Data URL преобразована, но запись каталога не подтверждена. Исходные данные сохранены в текущем состоянии; проверьте соединение.', 'err');
+          else notify(`Медиа перенесено в Supabase Storage: ${migrated}.`, 'ok');
+        }
+        if (failed) notify(`Не удалось перенести старые медиафайлы: ${failed}. Они оставлены без изменений.`, 'err');
+      }
+
       async function pullStateFromCloud(quiet = true, force = false) {
         if (!supabaseIsConfigured()) {
           updateCloudStatusBadge();
           return null;
         }
+        if (force && cloudDirty && adminUnlocked) {
+          const savedDraft = await pushStateToCloud(true);
+          if (!savedDraft) {
+            if (!quiet) notify('Сначала необходимо отправить ожидающие изменения; принудительное чтение не перезаписало черновик.', 'err');
+            return null;
+          }
+        }
         if (cloudSyncInFlight || (cloudDirty && !force)) return null;
         cloudSyncInFlight = true;
         try {
-          // Expiration is authoritative on the server, not per-browser memory.
-          try {
-            await supabaseRequest('/rest/v1/rpc/release_expired_pitstop_bookings', {
-              method: 'POST',
-              body: {}
-            });
-          } catch (releaseError) {
-            // A transient release error must not prevent reading the catalog.
+          // Keep the housekeeping RPC bounded; normal sync polling must remain read-only.
+          if (Date.now() - lastBookingReleaseAt >= 60000) {
+            lastBookingReleaseAt = Date.now();
+            try {
+              await supabaseRequest('/rest/v1/rpc/release_expired_pitstop_bookings', {
+                method: 'POST', body: {}
+              });
+            } catch (_) { /* a transient cleanup failure must not block reading */ }
           }
           const row = await readServerStateRow();
           if (!row) {
@@ -4933,6 +5342,10 @@
           if (force || !initialCloudLoadComplete || remoteRevision !== stateRevision) {
             applyAuthoritativeServerSnapshot(row.payload || {}, remoteRevision);
             if (adminUnlocked) await pullAdminOrdersAndFinance(true);
+            if (state.profile?.verified) {
+              try { await loadProfileOrders(); }
+              catch (profileOrdersError) { console.warn('PITSTOP profile order refresh:', profileOrdersError); }
+            }
           }
           lastCloudError = '';
           lastCloudSyncAt = Date.now();
@@ -4949,39 +5362,83 @@
         }
       }
 
+      function scheduleCloudPush(delay = 1000) {
+        if (!adminUnlocked || !cloudDirty) return;
+        if (cloudPushTimer) clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => {
+          cloudPushTimer = null;
+          pushStateToCloud(true);
+        }, Math.max(100, delay));
+      }
+
       async function pushStateToCloud(quiet = true) {
         if (!adminUnlocked) {
-          if (!quiet) notify('Изменять общую базу может только авторизованный администратор.', 'err');
+          if (!quiet) notify('Изменять общую базу может только администратор после 2FA.', 'err');
           return false;
         }
         if (!supabaseIsConfigured()) {
           if (!quiet) notify('Supabase не настроен. Заполните SUPABASE_CONFIG в HTML.', 'err');
           return false;
         }
+        if (cloudPushTimer) { clearTimeout(cloudPushTimer); cloudPushTimer = null; }
 
         const operation = async () => {
+          let committed = false;
+          const versionAtStart = cloudMutationVersion;
           cloudDirty = true;
           try {
-            for (let attempt = 0; attempt < 4; attempt++) {
+            for (let attempt = 0; attempt < 10; attempt++) {
               const payload = buildPublicCloudPayload();
-              const result = await supabaseRequest('/rest/v1/rpc/save_pitstop_state', {
-                method: 'POST',
-                admin: true,
-                body: {
-                  p_payload: payload,
-                  p_expected_revision: stateRevision,
-                  p_finance: buildAdminPrivatePayload()
+              let result;
+              try {
+                result = await supabaseRequest('/rest/v1/rpc/save_pitstop_state', {
+                  method: 'POST', admin: true,
+                  body: {
+                    p_payload: payload,
+                    p_expected_revision: stateRevision,
+                    p_finance: buildAdminPrivatePayload()
+                  }
+                });
+              } catch (err) {
+                const transient = !err.status || err.status === 408 || err.status === 425 || err.status === 429 || err.status >= 500;
+                if (transient && attempt < 9) {
+                  await new Promise((resolve) => setTimeout(resolve, Math.min(8000, 250 * (2 ** attempt))));
+                  continue;
                 }
-              });
+                throw err;
+              }
+
               if (result?.ok === true) {
+                const previous = lastCommittedServerPayload || {};
                 stateRevision = Number(result.revision) || (stateRevision + 1);
                 lastCommittedServerPayload = JSON.parse(JSON.stringify(payload.state));
-                cloudDirty = false;
+                committed = true;
+                cloudRetryAttempt = 0;
                 lastCloudError = '';
                 lastCloudSyncAt = Date.now();
+                // Only mark clean if no newer local mutation happened while this request was in flight.
+                cloudDirty = cloudMutationVersion !== versionAtStart;
+                const newPaths = collectStorageObjectPaths(payload.state);
+                const oldPaths = collectStorageObjectPaths(previous);
+                const removed = [...oldPaths].filter((path) => !newPaths.has(path));
+                if (removed.length) await removeStorageObjects(removed);
+                const unusedNewUploads = [...pendingUploadedStoragePaths].filter((path) => !newPaths.has(path));
+                const usedNewUploads = [...pendingUploadedStoragePaths].filter((path) => newPaths.has(path));
+                usedNewUploads.forEach((path) => pendingUploadedStoragePaths.delete(path));
+                if (usedNewUploads.length) forgetPendingMediaUploads(usedNewUploads);
+                if (unusedNewUploads.length) {
+                  const cleaned = await removeStorageObjects(unusedNewUploads);
+                  if (cleaned) {
+                    unusedNewUploads.forEach((path) => pendingUploadedStoragePaths.delete(path));
+                    forgetPendingMediaUploads(unusedNewUploads);
+                  }
+                }
+                await flushPendingMediaCleanup();
+                await flushPendingMediaUploads();
                 updateCloudStatusBadge();
                 if (adminUnlocked) await pullAdminOrdersAndFinance(true);
-                if (!quiet) notify('Общая база успешно сохранена в Supabase.', 'ok');
+                if (!quiet) notify('Изменения подтверждены сервером Supabase.', 'ok');
+                if (cloudDirty) scheduleCloudPush(150);
                 return true;
               }
 
@@ -4990,22 +5447,25 @@
                 stateRevision = Number(result.revision) || 0;
                 continue;
               }
-              throw new Error(result?.error || 'Конфликт версии серверной базы.');
+              throw new Error(result?.error || 'Сервер вернул неизвестный ответ сохранения.');
             }
-            throw new Error('Не удалось согласовать одновременные изменения. Повторите сохранение.');
+            throw new Error('После 10 попыток не удалось согласовать конкурирующие изменения. Изменения сохранены в памяти и будут повторены.');
           } catch (err) {
-            cloudDirty = false;
-            lastCloudError = err?.message || 'ошибка записи';
-            // Не оставляем неподтверждённое состояние в интерфейсе. Возвращаем последний снимок сервера.
-            if (lastCommittedServerPayload) {
-              try {
-                applyAuthoritativeServerSnapshot({ state: lastCommittedServerPayload }, stateRevision);
-              } catch (rollbackError) {
-                // Статус ошибки ниже сохранит диагностику, а следующий server pull восстановит базу.
-              }
+            const errorText = err?.message || 'ошибка записи';
+            lastCloudError = errorText;
+            // Crucially, do not roll local edits back on transient/network/provider errors.
+            cloudDirty = true;
+            if (err.status === 401 || err.status === 403) {
+              adminUnlocked = false;
+              clearAdminPrivateData(true);
             }
             updateCloudStatusBadge();
-            if (!quiet) notify(`Ошибка сохранения в Supabase: ${lastCloudError}`, 'err');
+            if (!quiet) notify(`Сервер пока не подтвердил запись: ${errorText}. Изменения не удалены из текущей вкладки.`, 'err');
+            const transient = !err.status || err.status === 408 || err.status === 425 || err.status === 429 || err.status >= 500;
+            if (transient && adminUnlocked) {
+              cloudRetryAttempt = Math.min(cloudRetryAttempt + 1, 8);
+              scheduleCloudPush(Math.min(30000, 1000 * (2 ** cloudRetryAttempt)));
+            }
             return false;
           } finally {
             renderAll();
@@ -5023,12 +5483,18 @@
           return false;
         }
         try {
+          const profileSession = profileSdk ? (await profileSdk.auth.getSession()).data?.session : null;
           const result = await supabaseRequest('/rest/v1/rpc/create_pitstop_order', {
             method: 'POST',
+            accessToken: profileSession?.access_token || '',
             body: { p_order: orderObj }
           });
           if (result?.ok !== true) throw new Error(result?.error || 'Сервер не подтвердил создание заявки.');
           if (adminUnlocked) await pullAdminOrdersAndFinance(true);
+          if (profileSdk && (await profileSdk.auth.getSession()).data?.session) {
+            await loadProfileOrders().catch((err) => console.warn('PITSTOP profile orders refresh:', err));
+            renderProfileModalContent();
+          }
           // Бронь меняет статус позиции на сервере внутри транзакции RPC.
           if (orderObj.type === 'booking') await pullStateFromCloud(true, true);
           return true;
@@ -5089,7 +5555,7 @@
           const pageSize = 1000;
           for (let offset = 0; offset < 10000; offset += pageSize) {
             const page = await supabaseRequest(
-              `/rest/v1/${encodeURIComponent(SUPABASE_CONFIG.ordersTable)}?select=id,order_type,payload,created_at,updated_at&order=created_at.desc&limit=${pageSize}&offset=${offset}`,
+              `/rest/v1/${encodeURIComponent(SUPABASE_CONFIG.ordersTable)}?select=id,order_type,payload,created_at,updated_at,owner_user_id&order=created_at.desc&limit=${pageSize}&offset=${offset}`,
               { admin: true }
             );
             const rows = Array.isArray(page) ? page : [];
@@ -5099,7 +5565,7 @@
           }
           const remoteOrders = orderRows
             .map((row) => row?.payload && typeof row.payload === 'object'
-              ? { ...row.payload, id: String(row.id), type: row.order_type || row.payload.type || 'booking' }
+              ? { ...row.payload, id: String(row.id), type: row.order_type || row.payload.type || 'booking', ownerUserId: row.owner_user_id || null }
               : row)
             .filter((order) => order && order.id)
             .map((order) => ({
@@ -5162,6 +5628,86 @@
         updateCloudStatusBadge();
       }
 
+      function startCloudFallbackPolling() {
+        if (cloudPollTimer) clearInterval(cloudPollTimer);
+        cloudPollTimer = setInterval(async () => {
+          if (document.hidden) return;
+          await pullStateFromCloud(true);
+        }, 1000);
+      }
+
+      async function setupRealtimeSubscription() {
+        if (!createSupabaseClients()) { startCloudFallbackPolling(); return; }
+        try {
+          if (realtimeChannel) await realtimeClient.removeChannel(realtimeChannel);
+          realtimeChannel = realtimeClient
+            .channel('pitstop-public-state-v1')
+            .on('postgres_changes', {
+              event: '*', schema: 'public', table: SUPABASE_CONFIG.stateTable,
+              filter: `id=eq.${SUPABASE_CONFIG.stateId}`
+            }, async () => {
+              if (document.hidden || cloudDirty) return;
+              await pullStateFromCloud(true);
+            })
+            .subscribe((status) => {
+              realtimeSubscribed = status === 'SUBSCRIBED';
+              if (realtimeSubscribed) {
+                if (cloudPollTimer) { clearInterval(cloudPollTimer); cloudPollTimer = null; }
+                pullStateFromCloud(true);
+              } else {
+                startCloudFallbackPolling();
+              }
+            });
+          // Realtime can take a moment to subscribe; keep a temporary 1-second watchdog.
+          startCloudFallbackPolling();
+        } catch (_) {
+          realtimeSubscribed = false;
+          startCloudFallbackPolling();
+        }
+      }
+
+      async function restoreProfileSession() {
+        if (!createSupabaseClients()) return false;
+        try {
+          const { data, error } = await profileSdk.auth.getSession();
+          if (error) throw error;
+          if (!data?.session) { state.profile = defaultProfile(); return false; }
+          const user = data.session.user;
+          const { data: profileRow, error: profileError } = await profileSdk
+            .from('pitstop_user_profiles').select('user_id,display_name,phone,telegram_username,avatar_url,created_at,updated_at')
+            .eq('user_id', user.id).maybeSingle();
+          if (profileError) throw profileError;
+          state.profile = {
+            ...defaultProfile(), id: user.id, verified: !!user.email_confirmed_at,
+            email: user.email || '', name: profileRow?.display_name || user.user_metadata?.display_name || '',
+            phone: profileRow?.phone || '', tg: profileRow?.telegram_username || '',
+            avatarUrl: profileRow?.avatar_url || ''
+          };
+          await loadProfileOrders();
+          return true;
+        } catch (err) {
+          console.warn('PITSTOP profile restore:', err);
+          return false;
+        }
+      }
+
+      async function loadProfileOrders() {
+        if (!profileSdk) return [];
+        const { data: sessionData } = await profileSdk.auth.getSession();
+        if (!sessionData?.session) { profileOrders = []; return profileOrders; }
+        const { data, error } = await profileSdk.from('pitstop_orders')
+          .select('id,order_type,payload,created_at,updated_at')
+          .eq('owner_user_id', sessionData.session.user.id)
+          .order('created_at', { ascending: false }).limit(100);
+        if (error) throw error;
+        profileOrders = (data || []).map((row) => ({
+          ...(row.payload || {}), id: row.id, type: row.order_type,
+          createdAt: row.payload?.createdAt || new Date(row.created_at).toLocaleString('ru-RU'),
+          orderStatus: row.payload?.orderStatus || 'Новая'
+        }));
+        return profileOrders;
+      }
+
       async function setupCloudConnection() {
         if (cloudPollTimer) clearInterval(cloudPollTimer);
         if (!supabaseIsConfigured()) {
@@ -5170,11 +5716,15 @@
         }
         await restoreAdminSession();
         await pullStateFromCloud(true, true);
-        cloudPollTimer = setInterval(async () => {
-          if (document.hidden) return;
-          // Заявки перечитываются внутри pullStateFromCloud только при изменении серверной ревизии.
-          await pullStateFromCloud(true);
-        }, Math.max(3000, Number(SUPABASE_CONFIG.pollMs) || 5000));
+        await restoreProfileSession();
+        await setupRealtimeSubscription();
+        if (adminUnlocked) {
+          await pullAdminOrdersAndFinance(true);
+          await migrateLegacyEmbeddedMediaToStorage();
+          await flushPendingMediaCleanup();
+          await flushPendingMediaUploads();
+        }
+        renderProfileModalContent();
         updateCloudStatusBadge();
       }
 
@@ -6152,6 +6702,7 @@
 
         const upload = document.getElementById('uploadBackupJsonInput');
         if (upload) upload.disabled = true;
+        const previousMediaPaths = collectStorageObjectPaths(lastCommittedServerPayload || {});
         try {
           const parsed = JSON.parse(await file.text());
           const restored = normalizeImportedState(parsed);
@@ -6189,6 +6740,14 @@
           const adminDataLoaded = await pullAdminOrdersAndFinance(true);
           if (!adminDataLoaded) throw new Error('Каталог восстановлен, но заявки/финансы не перечитались.');
 
+          // Удаляем объекты, которые больше не используются, только после успешной
+          // транзакции восстановления и контрольного чтения нового снимка.
+          const restoredMediaPaths = collectStorageObjectPaths(lastCommittedServerPayload || {});
+          const orphanedMediaPaths = [...previousMediaPaths].filter((path) => !restoredMediaPaths.has(path));
+          if (orphanedMediaPaths.length) await removeStorageObjects(orphanedMediaPaths);
+          await flushPendingMediaCleanup();
+          await migrateLegacyEmbeddedMediaToStorage();
+
           Object.keys(slideIdxMap).forEach((key) => delete slideIdxMap[key]);
           editingBikeId = null;
           fillBikeEditor(null);
@@ -6215,11 +6774,9 @@
         updateBackupMetaInfo();
         if (adminUnlocked && broadcast) {
           cloudDirty = true;
-          return pushStateToCloud(true).then((saved) => {
-            if (saved) notify('Supabase подтвердил сохранение общей базы.', 'ok');
-            else notify('Сервер не подтвердил сохранение. Интерфейс возвращён к последнему серверному снимку.', 'err');
-            return saved;
-          });
+          cloudMutationVersion++;
+          scheduleCloudPush(850);
+          return Promise.resolve(true); // queued; actual confirmation is reflected by sync status
         }
         return Promise.resolve(false);
       }
@@ -6321,7 +6878,7 @@
         if (!btn) return;
         if (state.profile?.verified) {
           btn.classList.add('is-verified');
-          const shortName = String(state.profile.name || 'Профиль').trim().split(/\s+/)[0].slice(0, 11);
+          const shortName = String(state.profile.name || state.profile.email || 'Профиль').trim().split(/\s+/)[0].slice(0, 11);
           btn.textContent = `Профиль: ${shortName} ✓`;
         } else {
           btn.classList.remove('is-verified');
@@ -6671,18 +7228,41 @@
         openBookingModal(bikeId);
       }
 
-      async function registerOrUpdateUniqueProfile() {
-        return {
-          ok: false,
-          error: 'Регистрация профилей временно отключена: для проверки владения телефоном и Telegram требуется настоящий серверный OTP-провайдер.'
-        };
+      async function registerOrUpdateUniqueProfile({ name, email, password, phone = '', tg = '' } = {}) {
+        if (!createSupabaseClients()) return { ok: false, error: 'Supabase Auth SDK не загрузился или проект не настроен.' };
+        if (!String(name || '').trim() || !/^\S+@\S+\.\S+$/.test(String(email || '').trim())) return { ok: false, error: 'Укажите имя и корректный email.' };
+        if (String(password || '').length < 10) return { ok: false, error: 'Пароль должен содержать не менее 10 символов.' };
+        const { data, error } = await profileSdk.auth.signUp({
+          email: String(email).trim(), password,
+          options: { data: {
+            display_name: String(name).trim().slice(0, 100),
+            // Это контактные поля профиля, а не подтверждённые способы входа.
+            phone: String(phone || '').trim().slice(0, 40),
+            telegram_username: normalizeTg(tg).slice(0, 33)
+          } }
+        });
+        if (error) return { ok: false, error: error.message };
+        if (!data.session) return { ok: true, confirmationRequired: true, message: 'На email отправлена ссылка подтверждения. Подтвердите адрес и войдите.' };
+        const { error: saveError } = await profileSdk.rpc('save_pitstop_user_profile', {
+          p_display_name: String(name).trim().slice(0, 100),
+          p_phone: String(phone || '').trim().slice(0, 40),
+          p_telegram_username: normalizeTg(tg).slice(0, 33)
+        });
+        if (saveError) return { ok: false, error: saveError.message };
+        await restoreProfileSession();
+        return { ok: true };
       }
 
-      async function loginExistingProfile() {
-        return {
-          ok: false,
-          error: 'Вход по телефону и Telegram отключён до подключения настоящего SMS/Telegram OTP.'
-        };
+      async function loginExistingProfile({ email, password } = {}) {
+        if (!createSupabaseClients()) return { ok: false, error: 'Supabase Auth SDK не загрузился или проект не настроен.' };
+        const { data, error } = await profileSdk.auth.signInWithPassword({ email: String(email || '').trim(), password: String(password || '') });
+        if (error) return { ok: false, error: error.message };
+        if (!data.user?.email_confirmed_at) {
+          await profileSdk.auth.signOut();
+          return { ok: false, error: 'Сначала подтвердите email по ссылке из письма.' };
+        }
+        await restoreProfileSession();
+        return { ok: true };
       }
 
       function switchProfileAuthTab(tabName) {
@@ -6700,93 +7280,37 @@
         const guestView = document.getElementById('profileGuestView');
         const activeView = document.getElementById('profileActiveView');
         if (!guestView || !activeView) return;
-
         if (!state.profile?.verified) {
           guestView.style.display = '';
           activeView.style.display = 'none';
           return;
         }
-
         guestView.style.display = 'none';
         activeView.style.display = '';
-
         const p = state.profile;
-        const rec = findProfileIndexRecord(p.phoneHash, p.tgHash);
-        const isClaimed = !!p.bonusClaimed || !!rec?.bonusClaimed;
-        const isUsed = !!p.bonusUsed || !!rec?.bonusUsed;
-        const giftLabel = getSelected2faGiftLabel() || 'Грипсы в комплекте';
-
-        let bonusLine = `Выбран подарок: ${giftLabel} (подтвердите 2FA перед заказом)`;
-        if (isClaimed) {
-          bonusLine = isUsed
-            ? `2FA-бонус (${giftLabel}) — уже использован в заказе (повторно не применяется)`
-            : `2FA-бонус (${giftLabel}) — активен для 1 заказа (можно изменить до оформления)`;
-        }
-
         const card = document.getElementById('profileSummaryCard');
         if (card) {
           card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:15px; color:#f9fafb;">${escapeHtml(p.name || 'Покупатель')}</strong>
-              <span class="status-badge st-avail">Профиль активен</span>
+              <span class="status-badge st-avail">Email подтверждён</span>
             </div>
-            <div style="font-size:12.5px; color:#e5e7eb;">Телефон: <strong>${escapeHtml(p.phone)}</strong> • Telegram: <strong>${escapeHtml(p.tg)}</strong></div>
-            <div style="font-size:12px; color:${isUsed ? '#fca5a5' : '#93c5fd'};"><strong>${escapeHtml(bonusLine)}</strong></div>
-            <div style="font-size:11px; color:var(--muted);">ID: ${escapeHtml(p.id || '—')} • На один телефон и Telegram закрепляется один профиль</div>
+            <div style="font-size:12.5px; color:#e5e7eb;">${escapeHtml(p.email || '')}</div>
+            <div style="font-size:12px; color:var(--muted);">Телефон: ${escapeHtml(p.phone || 'не указан')} • Telegram: ${escapeHtml(p.tg || 'не указан')}</div>
+            <div style="font-size:11px; color:var(--muted);">Профиль привязан к защищённому Supabase Auth user ID.</div>
           `;
         }
-
-        // Пока пользователь НЕ оформил заказ с бонусом, в профиле доступен выбор бонуса!
-        const pickerBox = document.getElementById('profileBonusPickerBox');
-        const giftSel = document.getElementById('profActiveGiftSelect');
-        const hintEl = document.getElementById('profBonus2faHint');
-        const manageBtn = document.getElementById('profManageBonusBtn');
-        if (pickerBox && giftSel) {
-          if (isUsed) {
-            pickerBox.style.display = 'none';
-          } else {
-            pickerBox.style.display = '';
-            giftSel.value = BONUS_GIFT_LABELS[p.bonus] ? p.bonus : 'grips';
-            if (hintEl) {
-              hintEl.textContent = isClaimed
-                ? '2FA подтверждён — выбранный бонус автоматически применится при следующем заказе (1 раз).'
-                : 'Вы можете выбрать желаемый бонус сейчас и подтвердить 2FA кнопкой «Подтвердить / 2FA бонус» перед заказом.';
-            }
-          }
-        }
-        if (manageBtn) {
-          manageBtn.style.display = isUsed ? 'none' : '';
-        }
-
         const myOrdersEl = document.getElementById('profileOrdersList');
         if (myOrdersEl) {
-          const myPhone = canonicalPhone(p.phone);
-          const myTg = canonicalTg(p.tg);
-          const myOrders = (state.orders || []).filter((o) => {
-            if (p.idHash && o.ownerHash && o.ownerHash === p.idHash) return true;
-            if (myPhone && canonicalPhone(o.phone) === myPhone) return true;
-            if (myTg && canonicalTg(o.tg) === myTg) return true;
-            return false;
-          });
-
-          if (!myOrders.length) {
-            myOrdersEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">У вас пока нет оформленных броней или заявок.</div>`;
+          const rows = Array.isArray(profileOrders) ? profileOrders : [];
+          if (!rows.length) {
+            myOrdersEl.innerHTML = '<div style="font-size:12px; color:var(--muted);">У вас пока нет заявок и броней.</div>';
           } else {
-            myOrdersEl.innerHTML = myOrders
-              .map((o) => {
-                const st = ORDER_STATUSES.includes(o.orderStatus) ? o.orderStatus : 'Новая';
-                const kind = o.type === 'buyout' ? 'Выкуп' : o.type === 'tradein' ? 'Трейд-ин' : 'Бронь';
-                return `
-                  <div class="order-card" style="margin-bottom:0;">
-                    <div class="order-card-head">
-                      <strong>${kind}: ${escapeHtml(o.bikeTitle)}</strong>
-                      <span class="${orderStatusBadgeClass(st)}">${escapeHtml(st)}</span>
-                    </div>
-                    <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(o.createdAt)}${o.price ? ' • ' + formatRub(o.price) : ''}${o.bonusGift ? ' • Бонус: ' + escapeHtml(o.bonusGift) : ''}</div>
-                  </div>
-                `;
-              })
-              .join('');
+            myOrdersEl.innerHTML = rows.map((o) => {
+              const st = ORDER_STATUSES.includes(o.orderStatus) ? o.orderStatus : 'Новая';
+              const kind = o.type === 'buyout' ? 'Выкуп' : o.type === 'tradein' ? 'Трейд-ин' : 'Бронь';
+              return `<div class="order-card" style="margin-bottom:8px;"><div class="order-card-head"><strong>${kind}: ${escapeHtml(o.bikeTitle || 'Заявка')}</strong><span class="${orderStatusBadgeClass(st)}">${escapeHtml(st)}</span></div><div style="font-size:11.5px;color:var(--muted);">${escapeHtml(o.createdAt || '')}${o.price ? ' • ' + formatRub(o.price) : ''}</div></div>`;
+            }).join('');
           }
         }
       }
@@ -7487,103 +8011,68 @@
         openBonusModal();
       });
 
-      document.getElementById('profSaveBonusChoiceBtn')?.addEventListener('click', async () => {
-        if (!state.profile?.verified) return;
-        const rec = findProfileIndexRecord(state.profile.phoneHash, state.profile.tgHash);
-        if (state.profile.bonusUsed || rec?.bonusUsed) {
-          notify('Бонус уже использован в заказе — изменить его нельзя.', 'err');
-          renderProfileModalContent();
-          return;
-        }
-        const chosen = document.getElementById('profActiveGiftSelect')?.value || 'grips';
-        if (!BONUS_GIFT_LABELS[chosen]) return;
-        state.profile.bonus = chosen;
-        if (rec) {
-          rec.bonusGift = chosen;
-          const saved = await persistProfileIndexRecord(rec);
-          if (!saved) {
-            notify('Не удалось сохранить бонус на сервере. Повторите попытку.', 'err');
-            return;
-          }
-        }
-        if (Array.isArray(state.savedProfilesLocal)) {
-          state.savedProfilesLocal = state.savedProfilesLocal.map((lp) =>
-            lp.idHash === state.profile.idHash ? { ...lp, bonus: chosen } : lp
-          );
-        }
-        renderStatsAndManagers();
-        renderProfileModalContent();
-        notify(`Выбор бонуса обновлён: ${BONUS_GIFT_LABELS[chosen]}`, 'ok');
-      });
-
-      document.getElementById('profLogoutBtn')?.addEventListener('click', () => {
+      document.getElementById('profLogoutBtn')?.addEventListener('click', async () => {
+        if (profileSdk) await profileSdk.auth.signOut().catch(() => {});
+        profileOrders = [];
         state.profile = defaultProfile();
-        saveLocalOnlyState();
         renderStatsAndManagers();
         renderProfileModalContent();
-        notify('Вы вышли из профиля. Данные профиля сохранены в системе.', 'info');
+        notify('Вы вышли из профиля.', 'info');
       });
 
       document.getElementById('profileRegisterForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('profRegError');
+        const button = e.currentTarget.querySelector('button[type="submit"]');
         if (errBox) errBox.style.display = 'none';
-
-        const name = (document.getElementById('profRegName')?.value || '').trim();
-        const phone = (document.getElementById('profRegPhone')?.value || '').trim();
-        const tg = (document.getElementById('profRegTg')?.value || '').trim();
-        const bonus = document.getElementById('profRegGift')?.value || 'grips';
-
-        const res = await registerOrUpdateUniqueProfile({ name, phone, tg, bonus, via2fa: false });
+        if (button) button.disabled = true;
+        const res = await registerOrUpdateUniqueProfile({
+          name: document.getElementById('profRegName')?.value || '',
+          email: document.getElementById('profRegEmail')?.value || '',
+          password: document.getElementById('profRegPassword')?.value || '',
+          phone: document.getElementById('profRegPhone')?.value || '',
+          tg: document.getElementById('profRegTg')?.value || ''
+        }).catch((err) => ({ ok: false, error: err.message }));
+        if (button) button.disabled = false;
         if (!res.ok) {
-          if (errBox) {
-            errBox.textContent = res.error;
-            errBox.style.display = 'block';
-          }
+          if (errBox) { errBox.textContent = res.error; errBox.style.display = 'block'; }
           notify(res.error, 'err');
           return;
         }
-
-        renderStatsAndManagers();
-        renderProfileModalContent();
-        notify('Профиль создан! Пока вы не оформили заказ, можете выбрать/изменить бонус и подтвердить 2FA.', 'ok');
-
+        if (res.confirmationRequired) {
+          if (errBox) { errBox.textContent = res.message; errBox.style.display = 'block'; }
+          notify(res.message, 'info');
+          return;
+        }
+        renderStatsAndManagers(); renderProfileModalContent();
+        notify('Профиль создан и сохранён. Email подтверждён.', 'ok');
         if (pendingBookingBikeId) {
-          const nextId = pendingBookingBikeId;
-          pendingBookingBikeId = null;
-          closeModal('profileModal');
-          openBookingModal(nextId);
+          const nextId = pendingBookingBikeId; pendingBookingBikeId = null;
+          closeModal('profileModal'); openBookingModal(nextId);
         }
       });
 
       document.getElementById('profileLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('profLoginError');
+        const button = e.currentTarget.querySelector('button[type="submit"]');
         if (errBox) errBox.style.display = 'none';
-
-        const name = (document.getElementById('profLoginName')?.value || '').trim();
-        const phone = (document.getElementById('profLoginPhone')?.value || '').trim();
-        const tg = (document.getElementById('profLoginTg')?.value || '').trim();
-
-        const res = await loginExistingProfile({ name, phone, tg });
+        if (button) button.disabled = true;
+        const res = await loginExistingProfile({
+          email: document.getElementById('profLoginEmail')?.value || '',
+          password: document.getElementById('profLoginPassword')?.value || ''
+        }).catch((err) => ({ ok: false, error: err.message }));
+        if (button) button.disabled = false;
         if (!res.ok) {
-          if (errBox) {
-            errBox.textContent = res.error;
-            errBox.style.display = 'block';
-          }
+          if (errBox) { errBox.textContent = res.error; errBox.style.display = 'block'; }
           notify(res.error, 'err');
           return;
         }
-
-        renderStatsAndManagers();
-        renderProfileModalContent();
-        notify(`Вход выполнен: ${state.profile.name} (${state.profile.tg})`, 'ok');
-
+        renderStatsAndManagers(); renderProfileModalContent();
+        notify(`Вход выполнен: ${state.profile.name || state.profile.email}`, 'ok');
         if (pendingBookingBikeId) {
-          const nextId = pendingBookingBikeId;
-          pendingBookingBikeId = null;
-          closeModal('profileModal');
-          openBookingModal(nextId);
+          const nextId = pendingBookingBikeId; pendingBookingBikeId = null;
+          closeModal('profileModal'); openBookingModal(nextId);
         }
       });
 
@@ -8541,13 +9030,26 @@
       });
 
       // Админ-панель
-      document.getElementById('openAdminBtn')?.addEventListener('click', () => {
+      document.getElementById('openAdminBtn')?.addEventListener('click', async () => {
         if (adminUnlocked) {
           renderAdmin();
           openModal('adminModal');
           pullAdminOrdersAndFinance(true);
           return;
         }
+        if (adminSession?.access_token && await isCurrentUserPitstopAdmin().catch(() => false)) {
+          try {
+            const mfa = await prepareAdminMfaStep();
+            if (mfa.aal2) {
+              adminUnlocked = true; renderAdmin(); openModal('adminModal'); return;
+            }
+            openModal('pinModal'); return;
+          } catch (err) { setAdminMfaMessage(err.message, true); }
+        }
+        const mfaPanel = document.getElementById('adminMfaStep');
+        const pinForm = document.getElementById('pinForm');
+        if (mfaPanel) mfaPanel.style.display = 'none';
+        if (pinForm) pinForm.style.display = '';
         const emailInput = document.getElementById('adminSupabaseEmailInput');
         const passwordInput = document.getElementById('adminSupabasePassInput');
         const message = document.getElementById('pinLockoutMsg');
@@ -8587,12 +9089,54 @@
           notify(result.error, 'err');
           return;
         }
+        if (result.mfaRequired) {
+          setAdminMfaMessage(result.mode === 'enroll'
+            ? 'Первый вход: необходимо привязать приложение-аутентификатор.'
+            : 'Введите одноразовый код для завершения входа.');
+          return;
+        }
+        if (!result.aal2 || !isAdminAal2()) {
+          setAdminMfaMessage('Доступ к панели требует aal2. Завершите проверку второго фактора.', true);
+          return;
+        }
         adminUnlocked = true;
         closeModal('pinModal');
         renderAdmin();
         openModal('adminModal');
         await pullAdminOrdersAndFinance(false);
-        notify('Доступ подтверждён Supabase Auth и ролью администратора в базе.', 'ok');
+        await migrateLegacyEmbeddedMediaToStorage();
+        if (cloudDirty) scheduleCloudPush(250);
+        notify('Вход подтверждён паролем, TOTP и серверной ролью администратора.', 'ok');
+      });
+
+      document.getElementById('adminMfaForm')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = event.currentTarget.querySelector('button[type="submit"]');
+        if (button) button.disabled = true;
+        try {
+          await verifyAdminMfaCode(document.getElementById('adminMfaCode')?.value || '');
+          closeModal('pinModal');
+          renderAdmin();
+          openModal('adminModal');
+          await pullAdminOrdersAndFinance(false);
+          await migrateLegacyEmbeddedMediaToStorage();
+          await flushPendingMediaUploads();
+          if (cloudDirty) scheduleCloudPush(250);
+          notify('Двухфакторная защита подтверждена. Панель администратора открыта.', 'ok');
+        } catch (err) {
+          setAdminMfaMessage(err?.message || 'Ошибка проверки кода.', true);
+        } finally { if (button) button.disabled = false; }
+      });
+
+      document.getElementById('adminMfaCancelBtn')?.addEventListener('click', async () => {
+        adminMfaEnrollment = null;
+        adminMfaFactorId = '';
+        if (adminSdk) await adminSdk.auth.signOut({ scope: 'local' }).catch(() => {});
+        adminSession = null; writeAdminSession(null); clearAdminPrivateData(false);
+        const panel = document.getElementById('adminMfaStep');
+        const form = document.getElementById('pinForm');
+        if (panel) panel.style.display = 'none';
+        if (form) form.style.display = '';
       });
 
       document.getElementById('adminLogoutBtn')?.addEventListener('click', logoutSupabaseAdmin);
@@ -9637,52 +10181,38 @@
         activeDemoVideoId = vid.id;
         if (titleInp) titleInp.value = '';
         if (urlInp) urlInp.value = '';
-        persistState(true);
-        renderDemoVideoPlayer();
-        renderAdminVideoList();
-        notify('Видео отправлено на сервер.', 'info');
+        cloudDirty = true; cloudMutationVersion++;
+        pushStateToCloud(false).then((saved) => {
+          renderDemoVideoPlayer(); renderAdminVideoList();
+          if (saved) notify('Ссылка на видео сохранена в Supabase.', 'ok');
+        });
       });
 
-      document.getElementById('admVideoFileInput')?.addEventListener('change', (e) => {
+      document.getElementById('admVideoFileInput')?.addEventListener('change', async (e) => {
         const file = e.target?.files?.[0];
         if (!file) return;
-        if (!file.type.startsWith('video/')) {
-          notify('Выбранный файл не является видео.', 'err');
-          e.target.value = '';
-          return;
-        }
-        if (file.size > 8 * 1024 * 1024) {
-          notify('Файл больше 8 МБ — для быстрой синхронизации на телефонах загрузите файл поменьше или используйте ссылку (YouTube/VK/RuTube/MP4).', 'err');
-          e.target.value = '';
-          return;
-        }
-        const titleInp = document.getElementById('admVideoTitleInput');
-        const reader = new FileReader();
-        reader.onerror = () => notify('Не удалось прочитать видеофайл.', 'err');
-        reader.onload = () => {
-          const safeData = sanitizeVideoUrl(String(reader.result || ''));
-          if (!safeData) {
-            notify('Формат видео не поддерживается для встраивания — используйте MP4/WebM или ссылку.', 'err');
-            return;
+        const input = e.target;
+        input.disabled = true;
+        try {
+          if (!SUPABASE_CONFIG.mediaAllowedVideos.includes(String(file.type || '').toLowerCase())) {
+            throw new Error('Поддерживаются MP4, WebM, MOV и OGG.');
           }
+          const titleInp = document.getElementById('admVideoTitleInput');
+          const publicUrl = await uploadMediaFile(file, 'video');
           const title = (titleInp?.value || '').trim() || file.name.replace(/\.[^.]+$/, '') || 'Видео заезда';
-          const vid = {
-            id: 'vid-' + Date.now(),
-            title,
-            url: safeData,
-            addedAt: Date.now()
-          };
+          const vid = { id: generateUniqueId('vid'), title, url: publicUrl, addedAt: Date.now() };
           state.demoVideos = [...(state.demoVideos || []), vid];
           state.videosUpdatedAt = Date.now();
           activeDemoVideoId = vid.id;
           if (titleInp) titleInp.value = '';
-          persistState(true);
-          renderDemoVideoPlayer();
-          renderAdminVideoList();
-          notify('Видео отправлено на сервер.', 'info');
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
+          cloudDirty = true; cloudMutationVersion++;
+          const saved = await pushStateToCloud(false);
+          renderDemoVideoPlayer(); renderAdminVideoList();
+          if (!saved) throw new Error('Файл загружен, но ссылка ещё не зафиксирована в каталоге. Не удаляйте текущую вкладку; синхронизация повторится автоматически.');
+          notify('Видео загружено в Supabase Storage и привязано к каталогу.', 'ok');
+        } catch (err) {
+          notify(`Не удалось загрузить видео: ${err.message}`, 'err');
+        } finally { input.disabled = false; input.value = ''; }
       });
 
       document.getElementById('admVideoList')?.addEventListener('click', (e) => {
@@ -9698,7 +10228,7 @@
             persistState(true);
             renderDemoVideoPlayer();
             renderAdminVideoList();
-            notify('Видео удалено из плеера.', 'info');
+            notify('Видео удалено из каталога; синхронизация и очистка Storage выполняются после подтверждения записи.', 'info');
           }
           return;
         }
@@ -9949,13 +10479,19 @@
             failedCount++;
             continue;
           }
-          const compressed = await compressImageFile(file);
-          if (compressed && (await verifyImageLoadable(compressed, 4000))) {
-            editingPhotos.push(compressed);
-            addedCount++;
-          } else {
-            failedCount++;
-          }
+          try {
+            const compressed = await compressImageFile(file);
+            if (!compressed) throw new Error('Не удалось сжать изображение.');
+            const blob = await (await fetch(compressed)).blob();
+            const uploadFile = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+            const publicUrl = await uploadMediaFile(uploadFile, 'image');
+            if (await verifyImageLoadable(publicUrl, 8000)) {
+              editingPhotos.push(publicUrl); addedCount++;
+            } else {
+              await removeStorageObjects([storageObjectPathFromUrl(publicUrl)]);
+              failedCount++;
+            }
+          } catch (uploadError) { failedCount++; console.warn('PITSTOP photo upload:', uploadError); }
         }
         renderEditorPhotos();
         e.target.value = '';
@@ -10112,15 +10648,19 @@
           editingBikeId = newBike.id;
         }
 
-        persistState(true);
+        cloudDirty = true;
+        cloudMutationVersion++;
+        const savePromise = pushStateToCloud(false);
         renderAll();
         renderAdmin();
-        notify(
-          brokenRemoved > 0
-            ? 'Позиция сохранена (нерабочие фото были исключены).'
-            : 'Позиция отправлена на сервер.',
-          'ok'
-        );
+        const saved = await savePromise;
+        if (saved) {
+          notify(brokenRemoved > 0
+            ? 'Позиция сохранена; нерабочие фото исключены.'
+            : 'Позиция подтверждена сервером Supabase.', 'ok');
+        } else {
+          notify('Позиция осталась в текущей вкладке; сервер пока не подтвердил запись. Проверьте статус синхронизации.', 'err');
+        }
       });
 
       document.getElementById('deleteBikeBtn')?.addEventListener('click', () => {
@@ -10138,7 +10678,7 @@
         persistState(true);
         renderAll();
         renderAdmin();
-        notify(`Удаление «${removed.title}» отправлено на сервер.`, 'info');
+        notify(`Удаление «${removed.title}» поставлено в очередь; серверное подтверждение отобразится в статусе синхронизации.`, 'info');
       });
 
       document.getElementById('managersSettingsForm')?.addEventListener('submit', (e) => {
@@ -10221,6 +10761,7 @@
         resetConfirmArmed = false;
         clearTimeout(resetConfirmTimer);
         if (btn) btn.disabled = true;
+        const mediaPathsBeforeReset = [...collectStorageObjectPaths(lastCommittedServerPayload || buildPublicCloudPayload().state)];
         try {
           const result = await supabaseRequest('/rest/v1/rpc/reset_pitstop_database', {
             method: 'POST',
@@ -10231,6 +10772,7 @@
           cloudDirty = false;
           stateRevision = Number(result.revision) || stateRevision;
           await pullStateFromCloud(true, true);
+          await removeStorageObjects(mediaPathsBeforeReset);
           const adminLoaded = await pullAdminOrdersAndFinance(true);
           if (!adminLoaded) throw new Error('Сброс выполнен, но контрольное чтение заявок/финансов не удалось.');
           // Удаляем и текущие временные данные посетителя после серверного сброса.
@@ -10246,7 +10788,7 @@
           fillBikeEditor(null);
           renderAll();
           renderAdmin();
-          notify('Серверная база атомарно обнулена для всех пользователей и администраторов.', 'ok');
+          notify('Каталог, заявки и финансы обнулены; учётные записи клиентов и администраторов сохранены.', 'ok');
         } catch (err) {
           notify(`Не удалось сбросить серверную базу: ${err?.message || 'ошибка'}`, 'err');
         } finally {
