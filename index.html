@@ -2889,9 +2889,134 @@
     .bw[hidden]{display:none}
     @media (max-width:760px){.bw{grid-template-columns:1fr;gap:12px;padding:14px}}
   
-  </style>
+  
+
+    /* PITSTOP MX rework: centering, badges, watermark and unified floating controls */
+    .mgr-code-bg {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center !important;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 10px;
+      inset: 0 !important;
+      text-align: center;
+    }
+    .mgr-code-bg .mgr-code-line {
+      display: block;
+      position: relative;
+      width: max-content;
+      max-width: none;
+      white-space: nowrap;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .mgr-item .mgr-info,
+    .mgr-item .mgr-actions { position: relative; z-index: 3; }
+    .btn-snow-layer { z-index: 2 !important; }
+    button, a.btn { isolation: isolate; }
+    button > span:not(.btn-snow-layer),
+    a.btn > span:not(.btn-snow-layer) { position: relative; z-index: 4; }
+
+    .bike-tags-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .bike-tag { display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; font-size:10px; line-height:1.2; font-weight:800; letter-spacing:.03em; border:1px solid transparent; white-space:nowrap; }
+    .bike-tag-new { color:#bfdbfe; background:rgba(37,99,235,.2); border-color:rgba(96,165,250,.5); }
+    .bike-tag-hit { color:#fde68a; background:rgba(217,119,6,.2); border-color:rgba(251,191,36,.5); }
+    .bike-tag-sale { color:#fecaca; background:rgba(220,38,38,.2); border-color:rgba(248,113,113,.52); }
+    .price-week-deal { color:#fdba74; text-shadow:0 0 12px rgba(255,106,43,.22); }
+    .week-deal-note { color:#fdba74; font-size:10.5px; font-weight:700; margin-top:3px; }
+    .bike-defects-inline { margin-top:8px; padding:8px 9px; border-radius:9px; border:1px solid rgba(248,113,113,.28); background:rgba(127,29,29,.12); font-size:11px; color:#fecaca; line-height:1.35; }
+    .bike-defects-inline strong { color:#fca5a5; }
+
+    /* Overlay watermark discourages casual reposting; original media URLs remain accessible. */
+    .slider, .history-thumb, .demo-player, .review-photo-wrap { position:relative; }
+    .slider::after, .history-thumb::after, .demo-player::after, .review-photo-wrap::after {
+      content:"PITSTOP MX • ORIGINAL";
+      position:absolute; z-index:4; left:-12%; top:48%; width:124%; text-align:center;
+      transform:rotate(-18deg); pointer-events:none; user-select:none;
+      color:rgba(255,255,255,.52); font-size:clamp(10px,1.3vw,16px); font-weight:900;
+      letter-spacing:.16em; text-shadow:0 1px 5px rgba(0,0,0,.8);
+      white-space:nowrap; mix-blend-mode:screen;
+    }
+    .slider::before, .history-thumb::before, .demo-player::before, .review-photo-wrap::before {
+      content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+      background:repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,255,255,.018) 83px 84px);
+    }
+    .slider > img, .history-thumb > img { position:relative; z-index:0; }
+    .slider .sl-arrow, .slider .sl-dots, .slider .sl-counter { z-index:5; }
+    .demo-player video, .demo-player iframe { position:relative; z-index:0; }
+
+    #favoritesBar .btn, #compareBar .btn {
+      width:160px; min-width:160px; max-width:160px;
+      min-height:42px; height:42px; padding:0 14px !important;
+      display:inline-flex; align-items:center; justify-content:center; font-size:13px !important;
+      box-sizing:border-box; white-space:nowrap;
+    }
+    #favoritesBar > div:last-child, #compareBar > div:last-child { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .detail-footer-bar .btn { min-height:42px; }
+    @media (max-width:680px) {
+      .bonus-list { grid-template-columns:1fr; }
+      #favoritesBar .btn, #compareBar .btn { width:auto; min-width:0; max-width:none; flex:1 1 145px; }
+      #favoritesBar > div:last-child, #compareBar > div:last-child { width:100%; }
+      #favoritesBar, #compareBar { align-items:stretch; }
+    }
+
+    .bonus-gift-scene { display:flex; align-items:flex-end; gap:10px; padding:6px 8px 0; min-height:58px; }
+    .bonus-gift-scene .gift-box-3d { flex:0 0 auto; animation: giftFloat 3.2s ease-in-out infinite; }
+    .bonus-gift-scene .gift-box-3d:nth-child(2) { animation-delay:-1.1s; }
+    .bonus-gift-scene .gift-box-3d:nth-child(3) { animation-delay:-2.1s; }
+    @keyframes giftFloat { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-5px) rotate(2deg); } }
+    .bonus-choice { position:relative; }
+    .bonus-choice .bonus-title { min-height:32px; }
+    .bonus-choice .bonus-check { text-align:right; }
+
+    .legal-links { display:flex; gap:8px 14px; flex-wrap:wrap; margin-top:9px; }
+    .legal-links button { border:0; padding:0; background:transparent; color:#c4b5fd; text-decoration:underline; text-underline-offset:3px; font-size:11px; box-shadow:none; }
+    .legal-links button::before, .legal-links button::after { display:none; }
+    .cookie-consent-banner { position:fixed; z-index:82; left:12px; right:12px; bottom:12px; width:min(940px,calc(100% - 24px)); margin:auto; padding:14px 16px; border-radius:14px; border:1px solid rgba(192,132,252,.5); background:rgba(14,17,26,.96); box-shadow:0 18px 45px rgba(0,0,0,.55); display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .cookie-consent-banner.show { display:flex; }
+    .cookie-consent-banner p { margin:0; font-size:12px; color:#d1d5db; max-width:650px; }
+    .legal-copy h3 { margin:14px 0 6px; font-size:14px; }
+    .legal-copy p, .legal-copy li { font-size:12px; color:#d1d5db; line-height:1.55; }
+    .legal-copy ul { padding-left:19px; }
+
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .review-card { min-width:0; border:1px solid var(--glass-border); border-radius:13px; padding:12px; background:var(--panel-2); display:flex; flex-direction:column; gap:9px; }
+    .review-stars { color:#fbbf24; letter-spacing:2px; }
+    .review-photo-wrap { width:100%; overflow:hidden; border-radius:10px; aspect-ratio:16/10; background:#0b0e14; }
+    .review-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .review-meta { font-size:10.5px; color:var(--muted); }
+    #reviewForm { margin-top:14px; }
+    @media (max-width:900px) { .reviews-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { .reviews-grid { grid-template-columns:1fr; } }
+    .order-inspection-check { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:8px 10px; border:1px solid rgba(74,222,128,.25); background:rgba(34,197,94,.08); border-radius:9px; font-size:11px; color:#bbf7d0; }
+    .order-inspection-check input { width:auto; margin:2px 0 0; }
+
+</style>
 </head>
 <body>
+
+  <div class="modal" id="legalModal" aria-hidden="true">
+    <div class="modal-card lg">
+      <div class="modal-head"><h2 id="legalModalTitle">Юридическая информация</h2><button class="close-x" type="button" data-close-modal="legalModal" aria-label="Закрыть">&times;</button></div>
+      <div id="legalModalContent" class="legal-copy"></div>
+    </div>
+  </div>
+  <div class="modal" id="passwordRecoveryModal" aria-hidden="true">
+    <div class="modal-card sm">
+      <div class="modal-head"><h2>Восстановление пароля</h2><button class="close-x" type="button" data-close-modal="passwordRecoveryModal" aria-label="Закрыть">&times;</button></div>
+      <p style="font-size:12px;color:var(--muted);">Ссылка из письма подтверждает восстановление. Задайте новый пароль не короче 8 символов.</p>
+      <form id="resetPasswordForm" class="form-grid">
+        <div class="field full"><label for="resetPasswordNew">Новый пароль</label><input id="resetPasswordNew" type="password" minlength="8" autocomplete="new-password" required /></div>
+        <div class="field full"><label for="resetPasswordConfirm">Повторите пароль</label><input id="resetPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required /></div>
+        <div class="field full"><div id="resetPasswordStatus" class="review-meta" role="status"></div><button class="btn btn-primary" type="submit">Сохранить новый пароль</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="cookie-consent-banner" id="cookieConsentBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookie">
+    <p>Сайт использует необходимые cookie и локальное хранилище браузера для сессии, избранного и настроек. Рекламные cookie и сторонняя аналитика этим интерфейсом не включены. <button type="button" class="inline-legal-button" data-legal-open="cookies">Подробнее</button></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" id="cookieConsentOk">Понятно</button></div>
+  </div>
   <canvas id="snowfallCanvas" aria-hidden="true"></canvas>
 
   <header>
@@ -2929,10 +3054,10 @@
         <button class="nav-btn cat-electric" data-sec="electric" type="button">Электрички</button>
         <button class="nav-btn cat-stunt" data-sec="stunt" type="button">Стант</button>
         
+        <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
         <button class="nav-btn" id="openFavoritesNavBtn" type="button" style="color:#fde68a; border-color:rgba(251, 191, 36, 0.45); background:rgba(251, 191, 36, 0.14);">
           Избранное: <span id="navFavCount">0</span>
         </button>
-        <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
         <a class="btn btn-call btn-compact" id="topCallBtn" href="#sellBikeSection">Контакт не указан</a>
         <button class="btn btn-compact" id="openAdminBtn" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none">Админ</button>
       </div>
@@ -2974,8 +3099,7 @@
             <a class="btn" href="#demoSection">Видео заездов</a>
             <a class="btn" href="#sellBikeSection">Продать байк</a>
             <button class="btn" id="openPickerBtn" type="button">Подобрать байк за 3 вопроса</button>
-            <button class="btn" id="openTradeInBtn" type="button">Калькулятор трейд-ин</button>
-            <button class="btn" id="openHeroBuyoutBtn" type="button">Выкуп техники</button>
+            <a class="btn" href="#sellBikeSection">Выкуп техники</a>
           </div>
         </div>
 
@@ -3079,17 +3203,45 @@
         <div class="demo-playlist" id="demoPlaylist"></div>
       </div>
 
+
+      <div class="info-box" id="reviewsSection">
+        <div class="sec-head">
+          <h3 style="margin:0;font-size:16px;">Отзывы покупателей</h3>
+          <span class="review-meta">С фото и привязкой к модели • публикация после модерации</span>
+        </div>
+        <div id="publicReviewsGrid" class="reviews-grid" aria-live="polite">
+          <div class="info-box">Загружаем отзывы…</div>
+        </div>
+        <div class="rev-box" style="margin-top:12px;border-color:rgba(192,132,252,.35);">
+          <strong style="font-size:12px;">Честное описание состояния</strong>
+          <p style="font-size:11px;color:var(--muted);margin:5px 0 0;">Все известные недостатки должны быть внесены в карточку и документы передачи. Покупатель может осмотреть фактический экземпляр до оплаты. Отметка об осмотре ставится только после реального осмотра и не исключает требований по скрытым нераскрытым дефектам.</p>
+        </div>
+        <div class="rev-box" style="margin-top:14px;">
+          <div class="rev-title">Оставить отзыв о покупке</div>
+          <p style="font-size:11.5px;color:var(--muted);margin:3px 0 10px;">Для публикации войдите через подтверждённый Telegram-профиль. Отзыв появится после проверки модератором.</p>
+          <form id="reviewForm">
+            <div class="form-grid">
+              <div class="field"><label for="reviewBikeSelect">Модель</label><select id="reviewBikeSelect" required><option value="">Выберите модель</option></select></div>
+              <div class="field"><label for="reviewRating">Оценка</label><select id="reviewRating" required><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div>
+              <div class="field full"><label for="reviewText">Ваш отзыв</label><textarea id="reviewText" rows="3" maxlength="3000" required placeholder="Расскажите о покупке, состоянии и впечатлениях…"></textarea></div>
+              <div class="field full"><label for="reviewPhoto">Фото байка (JPG / PNG / WebP, до 5 МБ)</label><input id="reviewPhoto" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+            </div>
+            <label class="work-check-toggle" style="align-items:flex-start;margin-top:8px;"><input id="reviewPublicationConsent" type="checkbox" required /> <span>Согласен(на) на публикацию текста отзыва и загруженного фото на сайте. Не загружаю изображения третьих лиц без их согласия.</span></label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;"><button class="btn btn-primary" type="submit">Отправить отзыв на модерацию</button><span id="reviewFormStatus" class="review-meta" role="status"></span></div>
+          </form>
+        </div>
+      </div>
       <div class="info-box" id="sellBikeSection">
         <div class="sec-head">
           <h3 style="margin:0; font-size:16px;">Продажа своей техники и выкуп</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="btn btn-primary" id="openBuyoutModalBtn" type="button">Заявка на выкуп</button>
-            <button class="btn" id="openTradeInBtn2" type="button" style="padding:6px 12px; font-size:12px;">Калькулятор трейд-ин</button>
+            <button class="btn btn-primary" id="openBuyoutModalBtn" type="button">Оставить заявку на выкуп</button>
+            <button class="btn" id="openTradeInBtn2" type="button" style="padding:6px 12px; font-size:12px;">Трейд-ин</button>
             <a class="btn" style="padding:6px 10px; font-size:12px;" href="#catalogSection">Наверх к каталогу</a>
           </div>
         </div>
         <p style="margin-bottom:12px;">
-          Хотите продать свой питбайк, электробайк или стант-проект? По вопросам оценки, выкупа и приёма техники с оформлением ДКП заполните заявку или свяжитесь с менеджером по технической части:
+          Хотите продать свой питбайк, электробайк или стант-проект? Оставьте заявку на выкуп или откройте трейд-ин. Для прозрачной сделки указывайте состояние и все известные недостатки техники; технический специалист свяжется с вами для осмотра и оценки:
         </p>
         <div class="managers-box" id="sellManagersBox"></div>
       </div>
@@ -3109,6 +3261,12 @@
         <strong>PITSTOP</strong> — питбайки, электробайки и стант-техника • Оформление ДКП • Бронь до 24 часов • Без доставки или за счёт покупателя (ТК / Деловые Линии)
       </div>
       <div id="footerContacts"></div>
+      <div class="legal-links" aria-label="Юридическая информация">
+        <button type="button" data-legal-open="privacy">Политика конфиденциальности</button>
+        <button type="button" data-legal-open="consent">Согласие на обработку ПДн</button>
+        <button type="button" data-legal-open="cookies">Cookie и локальное хранилище</button>
+        <button type="button" data-legal-open="consumer">Права покупателя и возврат</button>
+      </div>
     </div>
   </footer>
 
@@ -3142,6 +3300,13 @@
           <strong>Вход в профиль</strong>
           <p style="margin:6px 0 0;">Нажмите кнопку и подтвердите вход в Telegram. Профиль создастся автоматически — телефон и пароль для регистрации не нужны. Старый email-профиль можно привязать, чтобы сохранить существующие заявки.</p>
         </div>
+        <div class="rev-box" style="margin:12px 0;border-color:rgba(192,132,252,.42);">
+          <label class="work-check-toggle" style="align-items:flex-start;">
+            <input id="profileLegalConsent" type="checkbox" required />
+            <span>Я даю отдельное согласие на обработку персональных данных для входа в профиль и работы заявок; ознакомился(ась) с <button type="button" class="inline-legal-button" data-legal-open="privacy">Политикой конфиденциальности</button> и <button type="button" class="inline-legal-button" data-legal-open="consent">Согласием на обработку ПДн</button>.</span>
+          </label>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:5px;">Согласие можно отозвать способом, указанным в политике. Документы нужно дополнить реквизитами оператора перед публикацией.</div>
+        </div>
         <div id="telegramLoginContainer" style="display:flex;justify-content:center;min-height:44px;margin:12px 0;"></div>
         <div id="telegramLoginStatus" class="ti-hint" role="status" aria-live="polite"></div>
         <div style="display:flex;justify-content:center;gap:8px;margin:10px 0 12px;">
@@ -3150,7 +3315,7 @@
         <form id="profileLoginForm" class="form-grid" autocomplete="on" style="display:none;">
           <div class="field full"><label for="profLoginEmail">Email</label><input id="profLoginEmail" type="email" required autocomplete="username" /></div>
           <div class="field full"><label for="profLoginPassword">Пароль</label><input id="profLoginPassword" type="password" required autocomplete="current-password" /></div>
-          <div class="field full"><div id="profLoginError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Войти</button></div>
+          <div class="field full"><div id="profLoginError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Войти</button><button class="btn" id="forgotPasswordBtn" type="button" style="width:100%;margin-top:7px;">Забыли пароль? Отправить ссылку на email</button></div>
         </form>
         <p style="font-size:11px; color:var(--muted); margin-top:10px;">Telegram подтверждает личность. Сессия PITSTOP MX сохраняется в этом браузере. На другом устройстве достаточно один раз нажать «Продолжить с Telegram». Номер телефона при входе не запрашивается.</p>
       </div>
@@ -3269,6 +3434,9 @@
         </div>
 
         <div class="rev-box" style="margin-top:12px;">
+          <label class="work-check-toggle" style="align-items:flex-start;"><input id="tiPrivacyConsent" type="checkbox" required /> <span>Даю согласие на обработку персональных данных для оценки и ответа по заявке; ознакомлен(а) с <button type="button" class="inline-legal-button" data-legal-open="privacy">Политикой конфиденциальности</button>.</span></label>
+        </div>
+        <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Получатель заявки на трейд-ин</div>
           <div id="tiReqMgrInfo" style="font-size:12px; color:var(--text); margin-top:4px;">
             Контакт менеджера не настроен.
@@ -3385,6 +3553,10 @@
             <div id="detCondition"></div>
             <div class="work-checklist" id="detChecklist"></div>
           </div>
+          <div class="rev-box" style="border-color:rgba(248,113,113,.34);">
+            <div class="rev-title" style="color:#fca5a5;">Недостатки байка</div>
+            <div id="detKnownDefects">Не указано</div>
+          </div>
           <div class="rev-box">
             <div class="rev-title">Комплект и документы</div>
             <div id="detServiceNotes"></div>
@@ -3452,6 +3624,10 @@
             <input id="bookTg" type="text" required autocomplete="off" placeholder="@username" />
           </div>
           <div class="field full">
+            <label for="bookEmail">Email для письма после покупки и PDF-инструкции (необязательно)</label>
+            <input id="bookEmail" type="email" autocomplete="email" placeholder="name@example.com" />
+          </div>
+          <div class="field full">
             <label for="bookPayment">Способ оплаты *</label>
             <select id="bookPayment" required>
               <option value="Наличными при осмотре и оформлении ДКП">Наличными при осмотре и оформлении ДКП</option>
@@ -3469,6 +3645,11 @@
           </div>
         </div>
         <div id="bookingWelcomeBonus" class="rev-box" style="display:none;margin-top:12px;"></div>
+        <div class="rev-box" style="margin-top:12px;">
+          <label class="work-check-toggle" style="align-items:flex-start;"><input id="bookPrivacyConsent" type="checkbox" required /> <span>Даю отдельное согласие на обработку персональных данных для оформления и сопровождения заявки. Ознакомлен(а) с <button type="button" class="inline-legal-button" data-legal-open="privacy">Политикой конфиденциальности</button> и <button type="button" class="inline-legal-button" data-legal-open="consent">Согласием</button>.</span></label>
+          <label class="work-check-toggle" style="align-items:flex-start;margin-top:8px;"><input id="bookConditionAck" type="checkbox" required /> <span>Я ознакомился(ась) с описанием состояния и указанными недостатками конкретного байка. До оплаты и передачи обязуюсь осмотреть экземпляр и сверить комплектацию.</span></label>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:6px;">Это не подтверждает фактический осмотр до его проведения и не ограничивает права покупателя при обнаружении нераскрытых недостатков.</div>
+        </div>
 
         <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Итого по брони (срок действия — 24 часа)</div>
@@ -3524,6 +3705,9 @@
           </div>
         </div>
 
+        <div class="rev-box" style="margin-top:12px;">
+          <label class="work-check-toggle" style="align-items:flex-start;"><input id="buyoutPrivacyConsent" type="checkbox" required /> <span>Даю согласие на обработку персональных данных для оценки и ответа по заявке; ознакомлен(а) с <button type="button" class="inline-legal-button" data-legal-open="privacy">Политикой конфиденциальности</button>.</span></label>
+        </div>
         <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Получатель заявки</div>
           <div id="buyoutTechMgrInfo" style="font-size:12px; color:var(--text); margin-top:4px;">
@@ -3590,6 +3774,7 @@
         <button class="adm-tab-btn" data-adm-tab="bow" id="tabBowBtn" type="button">6. Байк недели</button>
         <button class="adm-tab-btn" data-adm-tab="dkp" id="tabDkpBtn" type="button">7. Шаблон ДКП</button>
         <button class="adm-tab-btn" data-adm-tab="video" id="tabVideoBtn" type="button">8. Видео плеера</button>
+        <button class="adm-tab-btn" data-adm-tab="reviews" id="tabReviewsBtn" type="button">9. Отзывы</button>
       </div>
 
       <div id="adminBikesTab">
@@ -3756,7 +3941,11 @@
               </div>
               <div class="field"><label for="edArrivalDate">Дата поступления</label><input id="edArrivalDate" type="date" /></div>
               <div class="field"><label for="edSerialNumber">Номер рамы / VIN / серийный номер</label><input id="edSerialNumber" type="text" maxlength="100" /></div>
-              <div class="field full"><label for="edKnownDefects">Известные недостатки</label><textarea id="edKnownDefects" rows="2" maxlength="2000" placeholder="Укажите известные дефекты; если поле пустое — не публикуется"></textarea></div>
+              <div class="field full" style="display:flex;gap:14px;flex-wrap:wrap;">
+                <label class="work-check-toggle"><input type="checkbox" id="edBadgeNew" /> <span>Бейдж «Новинка»</span></label>
+                <label class="work-check-toggle"><input type="checkbox" id="edBadgeHit" /> <span>Бейдж «Хит»</span></label>
+              </div>
+              <div class="field full"><label for="edKnownDefects">Известные недостатки</label><textarea id="edKnownDefects" rows="2" maxlength="2000" placeholder="Укажите каждый известный дефект отдельно; если недостатков нет, напишите это после проверки экземпляра"></textarea></div>
               <div class="field full"><label for="edEquipment">Комплектность</label><textarea id="edEquipment" rows="2" maxlength="2000" placeholder="Перечислите фактически передаваемые предметы"></textarea></div>
               <div class="field full"><label for="edDocuments">Документы и регистрационный статус</label><textarea id="edDocuments" rows="2" maxlength="2000" placeholder="Не указывайте статус документов, если он не проверен"></textarea></div>
               <div class="field full"><label for="edBikeVideoUrl">Видео этого экземпляра (ссылка)</label><input id="edBikeVideoUrl" type="url" maxlength="1000" placeholder="https://..." /></div>
@@ -4047,6 +4236,9 @@
         </div>
       </div>
 
+      <div id="adminReviewsTab" style="display:none;">
+        <div class="info-box"><h3>Модерация отзывов</h3><p style="font-size:11.5px;color:var(--muted);">Новые отзывы публикуются только после проверки. Проверяйте текст и право автора на загруженное фото.</p><div id="adminReviewsList">Загрузка отзывов…</div></div>
+      </div>
       <div id="adminManagersTab" style="display:none;">
         <form id="managersSettingsForm" class="info-box">
           <h3 style="margin:0 0 10px;">Контакты команды</h3>
@@ -4525,6 +4717,10 @@
           const { data } = profileSdk.auth.onAuthStateChange((event, session) => {
             // Avoid awaiting Supabase calls inside onAuthStateChange (auth lock deadlocks).
             queueMicrotask(() => {
+              if (event === 'PASSWORD_RECOVERY') {
+                openModal('passwordRecoveryModal');
+                return;
+              }
               if (event === 'SIGNED_OUT' || !session) {
                 state.profile = defaultProfile();
                 profileOrders = [];
@@ -4815,6 +5011,8 @@
           arrivalDate: bike.arrivalDate || '',
           serialNumber: bike.serialNumber || '',
           knownDefects: bike.knownDefects || '',
+          isNew: !!bike.isNew,
+          isHit: !!bike.isHit,
           equipment: bike.equipment || '',
           documents: bike.documents || '',
           videoUrl: bike.videoUrl || '',
@@ -6840,6 +7038,7 @@
       }
 
       function renderCatalog() {
+        if (typeof refreshReviewBikeOptions === 'function') refreshReviewBikeOptions();
         const grid = document.getElementById('catalogGrid');
         const titleEl = document.getElementById('catalogTitle');
         if (!grid) return;
@@ -6883,6 +7082,10 @@
           category: activeCategory,
           favorites: (state.favorites || []).map(String).sort(),
           compare: (compareIds || []).map(String).sort(),
+          deals: list.map((bike) => {
+            const d = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(bike.id) : null;
+            return d ? [bike.id, d.pct, d.dealPrice] : null;
+          }),
           slides: slideIdxMap,
           list
         };
@@ -6918,6 +7121,14 @@
             const bookDisabled = isSold || isBooked;
             const bookLabel = isBooked ? `Бронь: ${remFormatted}` : 'Забронировать';
             const safeId = escapeHtml(b.id);
+            const weekDeal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(b.id) : null;
+            const displayPrice = weekDeal && !isSold ? weekDeal.dealPrice : (Number(b.price) || 0);
+            const crossedPrice = weekDeal && !isSold ? (Number(b.price) || 0) : (Number(b.oldPrice) > Number(b.price) ? Number(b.oldPrice) : 0);
+            const badgeHtml = [
+              b.isNew ? '<span class="bike-tag bike-tag-new">Новинка</span>' : '',
+              b.isHit ? '<span class="bike-tag bike-tag-hit">Хит</span>' : '',
+              ((weekDeal && !isSold) || Number(b.oldPrice) > Number(b.price)) ? '<span class="bike-tag bike-tag-sale">Скидка</span>' : ''
+            ].filter(Boolean).join('');
 
             const engineDisplay = [b.bikeType, b.engine, b.power].filter(Boolean).join(' • ') || '—';
             const wheelsDisplay = [b.wheels, b.mileage, b.year ? `${b.year} г.` : ''].filter(Boolean).join(' • ') || '—';
@@ -6951,7 +7162,7 @@
             return `
               <article class="bike-card ${catClass}${soldClass}" data-bike-id="${safeId}">
                 <div class="card-top-meta">
-                  <span class="pill ${pillClass}">${escapeHtml(categoryLabel(b.category))}</span>
+                  <div class="bike-tags-row"><span class="pill ${pillClass}">${escapeHtml(categoryLabel(b.category))}</span>${badgeHtml}</div>
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     ${isBooked ? `<span class="booking-timer-badge" data-book-timer="${safeId}">⏱ ${remFormatted}</span>` : ''}
                     <span class="${statusBadgeClass(b.status)}">${escapeHtml(b.status)}</span>
@@ -6996,12 +7207,14 @@
                   <div class="rev-title">Ревизия и состояние</div>
                   <div>${escapeHtml(b.condition || 'Не указано')}</div>
                   <div class="work-checklist">${renderWorkChecklistHtml(b.checklist, b.category)}</div>
+                  <div class="bike-defects-inline"><strong>Недостатки байка:</strong> ${escapeHtml(b.knownDefects || 'Не заявлены продавцом. Это не подтверждает отсутствие скрытых дефектов.')}</div>
                 </div>
 
                 <div class="price-row">
                   <div>
-                    <div class="price-main">${formatRub(b.price)}</div>
-                    ${Number(b.oldPrice) > Number(b.price) ? `<div class="price-old">${formatRub(b.oldPrice)}</div>` : ''}
+                    <div class="price-main ${weekDeal && !isSold ? 'price-week-deal' : ''}">${formatRub(displayPrice)}</div>
+                    ${crossedPrice > displayPrice ? `<div class="price-old">${formatRub(crossedPrice)}</div>` : ''}
+                    ${weekDeal && !isSold ? `<div class="week-deal-note">Байк недели −${weekDeal.pct}%</div>` : ''}
                   </div>
                   <span style="font-size:11px; color:var(--muted);">${escapeHtml(b.ptsOwners || 'Не указано')}</span>
                 </div>
@@ -7206,11 +7419,37 @@
         } else if (b.reserved) {
           profileHtml = `<div class="rev-title">Приветственный подарок</div><div style="font-size:12px;color:var(--muted);">${escapeHtml(WELCOME_GIFTS[b.gift_code]?.title || 'Подарок')} зарезервирован за вашей бронью. Он будет отмечен использованным после закрытия заказа.</div>`;
         } else if (b.eligible) {
-          profileHtml = '<div class="rev-title">🎁 Одноразовый приветственный подарок</div><div style="font-size:12px;color:var(--muted);">Вы попали в раннюю Telegram-акцию. Выберите один подарок при оформлении первой брони. Подарок закрепляется за бронью и окончательно расходуется после закрытия заказа.</div>';
+          profileHtml = `<div class="rev-title">🎁 Одноразовый приветственный подарок</div>
+            <div class="bonus-gift-scene" aria-hidden="true">
+              <div class="gift-box-3d g-1"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+              <div class="gift-box-3d g-2"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+              <div class="gift-box-3d g-3"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin:7px 0 4px;">Выберите один подарок за раннюю регистрацию. Выбор сохраняется в этом браузере и автоматически подставится в первую бронь. Сам подарок закрепляется только при подтверждённой броне.</p>
+            <div class="bonus-list" id="profileGiftChoices">
+              ${Object.entries(WELCOME_GIFTS).map(([code, gift]) => `<label class="bonus-choice ${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'is-selected' : ''}" data-gift-select="${escapeHtml(code)}"><input type="radio" name="profileWelcomeGift" value="${escapeHtml(code)}" ${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'checked' : ''}><div class="bonus-card-head"><span class="bonus-badge ${escapeHtml(gift.cls)}">${escapeHtml(gift.badge)}</span><span class="bonus-check">${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'Выбрано' : 'Выбрать'}</span></div><div class="bonus-title">${escapeHtml(gift.title)}</div><div class="bonus-desc">${escapeHtml(gift.desc)}</div></label>`).join('')}
+            </div>
+            <div style="font-size:10.5px;color:#93c5fd;">Подарок не считается выданным только из-за выбора в профиле. Условия акции и наличие подтверждаются в заказе.</div>`;
         } else {
           profileHtml = '<div class="rev-title">Приветственный подарок</div><div style="font-size:12px;color:var(--muted);">Акция рассчитана на первые регистрации через Telegram. На данный момент свободных мест в акции нет.</div>';
         }
-        if (profileEl) profileEl.innerHTML = profileHtml;
+        if (profileEl) {
+          profileEl.innerHTML = profileHtml;
+          if (profileEl.dataset.giftBound !== '1') {
+            profileEl.dataset.giftBound = '1';
+            profileEl.addEventListener('change', (event) => {
+              const radio = event.target?.closest?.('input[name="profileWelcomeGift"]');
+              if (!radio) return;
+              try { localStorage.setItem('pitstop_welcome_gift_pref_v1', radio.value); } catch (_) {}
+              profileEl.querySelectorAll('[data-gift-select]').forEach((card) => {
+                const selected = card.getAttribute('data-gift-select') === radio.value;
+                card.classList.toggle('is-selected', selected);
+                const check = card.querySelector('.bonus-check');
+                if (check) check.textContent = selected ? 'Выбрано' : 'Выбрать';
+              });
+            });
+          }
+        }
 
         if (!bookingEl) return;
         if (!state.profile?.telegramVerified || !b.eligible || b.used || b.reserved) {
@@ -7231,10 +7470,40 @@
             </select>
           </div>
         `;
+        const giftSelect = document.getElementById('bookingBonusGift');
+        const preferredGift = localStorage.getItem('pitstop_welcome_gift_pref_v1') || '';
+        if (giftSelect && choices.includes(preferredGift)) giftSelect.value = preferredGift;
+        giftSelect?.addEventListener('change', () => {
+          if (giftSelect.value) {
+            try { localStorage.setItem('pitstop_welcome_gift_pref_v1', giftSelect.value); } catch (_) {}
+          }
+        });
+      }
+
+      async function recordPrivacyConsent(purpose, extra = {}) {
+        if (!profileSdk) return false;
+        const session = (await profileSdk.auth.getSession()).data?.session;
+        if (!session?.user?.id) return false;
+        const { error } = await profileSdk.from('pitstop_privacy_consents').insert({
+          user_id: session.user.id,
+          purpose: String(purpose || 'site_request'),
+          policy_version: '2026-12-18-draft-1',
+          consented_at: new Date().toISOString(),
+          context: extra
+        });
+        if (error) throw error;
+        return true;
       }
 
       async function finishTelegramLogin(idToken, container) {
         if (telegramLoginBusy) return;
+        const legalBox = document.getElementById('profileLegalConsent');
+        const existingAuthSession = (await profileSdk.auth.getSession().catch(() => ({ data: { session: null } }))).data?.session;
+        if (!existingAuthSession && !legalBox?.checked) {
+          setTelegramLoginStatus('Перед входом подтвердите отдельное согласие на обработку персональных данных.', true);
+          notify('Отметьте согласие на обработку персональных данных перед входом через Telegram.', 'err');
+          return;
+        }
         telegramLoginBusy = true;
         setTelegramLoginStatus('Проверяем Telegram на сервере…');
         try {
@@ -7273,6 +7542,7 @@ await restoreProfileSession();
             setTelegramLoginStatus('Вход через Telegram выполнен.');
           }
           await loadMyWelcomeBonus().catch((e) => console.warn('PITSTOP welcome bonus refresh:', e));
+          await recordPrivacyConsent('profile_auth').catch((e) => console.warn('PITSTOP consent log:', e));
           renderProfileModalContent();
           if (state.profile?.verified && !state.profile?.telegramVerified) mountTelegramLoginWidget('telegramLinkContainer');
           notify('Telegram подтверждён. Профиль PITSTOP MX готов к использованию.', 'ok');
@@ -7773,12 +8043,15 @@ await restoreProfileSession();
             statusEl.textContent = bike.status || 'В наличии';
           }
         }
+        const detailDeal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(bike.id) : null;
+        const detailPrice = detailDeal ? detailDeal.dealPrice : (Number(bike.price) || 0);
+        const detailOldPrice = detailDeal ? (Number(bike.price) || 0) : (Number(bike.oldPrice) > Number(bike.price) ? Number(bike.oldPrice) : 0);
         const totalEl = document.getElementById('detTotalPrice');
-        if (totalEl) totalEl.textContent = formatRub(bike.price);
+        if (totalEl) totalEl.textContent = formatRub(detailPrice);
         const oldEl = document.getElementById('detOldPrice');
         if (oldEl) {
-          if (Number(bike.oldPrice) > Number(bike.price)) {
-            oldEl.textContent = formatRub(bike.oldPrice);
+          if (detailOldPrice > detailPrice) {
+            oldEl.textContent = formatRub(detailOldPrice);
             oldEl.style.display = 'inline';
           } else {
             oldEl.style.display = 'none';
@@ -7799,6 +8072,7 @@ await restoreProfileSession();
         const condEl = document.getElementById('detCondition');
         const chkEl = document.getElementById('detChecklist');
         const notesEl = document.getElementById('detServiceNotes');
+        const defectsEl = document.getElementById('detKnownDefects');
 
         if (titleEl) titleEl.textContent = b.title;
         if (subEl) {
@@ -7830,6 +8104,7 @@ await restoreProfileSession();
         if (condEl) condEl.textContent = b.condition || '';
         if (chkEl) chkEl.innerHTML = renderWorkChecklistHtml(b.checklist, b.category);
         if (notesEl) notesEl.textContent = b.serviceNotes || '';
+        if (defectsEl) defectsEl.textContent = b.knownDefects || 'Не заявлены продавцом. Это не подтверждает отсутствие скрытых дефектов.';
 
         renderDetailSummary(b);
         syncTelegramQuickButtons(b);
@@ -8195,6 +8470,48 @@ await restoreProfileSession();
         }
       });
 
+      document.getElementById('forgotPasswordBtn')?.addEventListener('click', async () => {
+        if (!createSupabaseClients()) { notify('Сервис восстановления пока не настроен.', 'err'); return; }
+        const email = String(document.getElementById('profLoginEmail')?.value || '').trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          notify('Сначала введите email старого профиля.', 'err');
+          document.getElementById('profLoginEmail')?.focus();
+          return;
+        }
+        const button = document.getElementById('forgotPasswordBtn');
+        if (button) button.disabled = true;
+        try {
+          const redirectTo = `${location.origin}${location.pathname}?recovery=1`;
+          const { error } = await profileSdk.auth.resetPasswordForEmail(email, { redirectTo });
+          if (error) throw error;
+          notify('Письмо для восстановления отправлено. Проверьте входящие и папку «Спам».', 'ok');
+        } catch (error) {
+          notify(`Не удалось отправить ссылку: ${error.message || 'ошибка'}`, 'err');
+        } finally { if (button) button.disabled = false; }
+      });
+
+      document.getElementById('resetPasswordForm')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const password = document.getElementById('resetPasswordNew')?.value || '';
+        const confirm = document.getElementById('resetPasswordConfirm')?.value || '';
+        const status = document.getElementById('resetPasswordStatus');
+        if (password.length < 8 || password !== confirm) {
+          if (status) status.textContent = 'Пароли должны совпадать и содержать не менее 8 символов.';
+          return;
+        }
+        try {
+          const { error } = await profileSdk.auth.updateUser({ password });
+          if (error) throw error;
+          if (status) status.textContent = 'Пароль обновлён. Теперь войдите с новым паролем.';
+          document.getElementById('resetPasswordForm')?.reset();
+          setTimeout(() => closeModal('passwordRecoveryModal'), 900);
+          notify('Пароль успешно изменён.', 'ok');
+        } catch (error) {
+          if (status) status.textContent = error.message || 'Не удалось обновить пароль.';
+          notify(`Не удалось сохранить пароль: ${error.message || 'ошибка'}`, 'err');
+        }
+      });
+
       // Подбор байка
       (function initBikePicker() {
         const steps = [
@@ -8293,7 +8610,7 @@ await restoreProfileSession();
         }
 
         function buildTradeInTgUrl(data) {
-          const chief = getChiefManagerContact();
+          const chief = getTechManagerContact();
           const lines = [
             'Здравствуйте! Заявка на ТРЕЙД-ИН с сайта PITSTOP MX:',
             `Сдаваемый байк: ${data.userModel || 'не указан'}`,
@@ -8312,7 +8629,7 @@ await restoreProfileSession();
           if (data.phone) lines.push(`Телефон: ${data.phone}`);
           if (data.tg) lines.push(`Telegram: ${data.tg}`);
           if (data.comment) lines.push(`Комментарий: ${data.comment}`);
-          return `https://t.me/${encodeURIComponent(chief.handle)}?text=${encodeURIComponent(lines.join('\n'))}`;
+          return chief.handle ? `https://t.me/${encodeURIComponent(chief.handle)}?text=${encodeURIComponent(lines.join('\n'))}` : '';
         }
 
         function syncTradeInReqModal() {
@@ -8329,7 +8646,7 @@ await restoreProfileSession();
             summaryBox.innerHTML = html;
           }
 
-          const chief = getChiefManagerContact();
+          const chief = getTechManagerContact();
           const infoEl = $('tiReqMgrInfo');
           if (infoEl) {
             infoEl.textContent = chief.name || chief.tg
@@ -8429,6 +8746,10 @@ await restoreProfileSession();
             notify('Введите корректный Telegram (@username).', 'err');
             return;
           }
+          if (!$('tiPrivacyConsent')?.checked) {
+            notify('Подтвердите согласие на обработку персональных данных.', 'err');
+            return;
+          }
 
           const res = computeTradeIn($('tiReqUserPrice')?.value, $('tiReqCond')?.value, !!$('tiReqDocs')?.checked, $('tiReqTarget')?.value);
           const condSel = $('tiReqCond');
@@ -8449,9 +8770,11 @@ await restoreProfileSession();
           });
 
           const nowMs = Date.now();
+          const sessionData = profileSdk ? (await profileSdk.auth.getSession()).data?.session : null;
           const orderObj = {
             id: generateUniqueId('tradein'),
             type: 'tradein',
+            owner_user_id: sessionData?.user?.id || null,
             ownerHash: state.profile?.idHash || '',
             bikeId: res.bike?.id || '',
             bikeTitle: res.bike ? `${userModel} ⇄ ${res.bike.title}` : `${userModel} (Трейд-ин)`,
@@ -8463,6 +8786,8 @@ await restoreProfileSession();
             name,
             phone,
             tg,
+            privacyConsentAt: new Date().toISOString(),
+            privacyPolicyVersion: '2026-12-18-draft-1',
             payment: `Трейд-ин: зачёт ${formatRub(res.offer)}${res.bike ? ` • ${res.diff > 0 ? 'доплата ' : 'остаток '}${formatRub(Math.abs(res.diff))}` : ''}`,
             delivery: `Состояние: ${condLabel} • Документы: ${$('tiReqDocs')?.checked ? 'Есть' : 'Нет'}${comment ? ' • ' + comment : ''}`,
             bonusGift: '',
@@ -8476,8 +8801,8 @@ await restoreProfileSession();
           const saved = await submitOrderFromForm(e.currentTarget, orderObj);
           if (!saved) return;
           closeModal('tradeInRequestModal');
-          const chief = getChiefManagerContact();
-          notify(chief.handle ? `Заявка на трейд-ин сохранена. Открываю Telegram (${chief.tg})...` : 'Заявка на трейд-ин сохранена на сервере. Контакт Telegram ещё не настроен.', 'ok');
+          const chief = getTechManagerContact();
+          notify(chief.handle ? `Заявка на трейд-ин сохранена. Открываю Telegram технического специалиста (${chief.tg})...` : 'Заявка на трейд-ин сохранена на сервере. Telegram технического специалиста ещё не настроен.', 'ok');
           try {
             if (tgUrl) window.open(tgUrl, '_blank', 'noopener');
           } catch (err) {
@@ -8897,11 +9222,22 @@ await restoreProfileSession();
         const name = (document.getElementById('bookName')?.value || '').trim();
         const phone = (document.getElementById('bookPhone')?.value || '').trim();
         const tg = normalizeTg(document.getElementById('bookTg')?.value || '');
+        const email = String(document.getElementById('bookEmail')?.value || '').trim();
+        const privacyConsent = !!document.getElementById('bookPrivacyConsent')?.checked;
+        const inspectionAcknowledged = !!document.getElementById('bookConditionAck')?.checked;
         const payment = document.getElementById('bookPayment')?.value || 'Наличными при осмотре и оформлении ДКП';
         const delivery = document.getElementById('bookDelivery')?.value || 'Самовывоз / осмотр на месте (без доставки)';
 
         if (!name || !isValidPhone(phone) || !isValidTg(tg)) {
           notify('Введите имя, корректный номер телефона и Telegram (@username).', 'err');
+          return;
+        }
+        if (!privacyConsent || !inspectionAcknowledged) {
+          notify('Подтвердите согласие на обработку данных и ознакомление с состоянием байка.', 'err');
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          notify('Проверьте адрес электронной почты.', 'err');
           return;
         }
 
@@ -8919,6 +9255,10 @@ await restoreProfileSession();
           name,
           phone,
           tg,
+          email,
+          privacyConsentAt: privacyConsent ? new Date().toISOString() : null,
+          privacyPolicyVersion: '2026-12-18-draft-1',
+          buyerInspectionAcknowledgedAt: inspectionAcknowledged ? new Date().toISOString() : null,
           payment: deal ? `${payment} (Байк недели -${deal.pct}%)` : payment,
           delivery,
           bonusGift: document.getElementById('bookingBonusGift')?.value || '',
@@ -8937,7 +9277,6 @@ await restoreProfileSession();
 
       // Заявка на выкуп
       document.getElementById('openBuyoutModalBtn')?.addEventListener('click', openBuyoutModal);
-      document.getElementById('openHeroBuyoutBtn')?.addEventListener('click', openBuyoutModal);
       document.getElementById('closeBuyoutBtn')?.addEventListener('click', () => closeModal('buyoutModal'));
       document.getElementById('cancelBuyoutBtn')?.addEventListener('click', () => closeModal('buyoutModal'));
 
@@ -8964,14 +9303,20 @@ await restoreProfileSession();
           notify('Введите корректный контактный телефон.', 'err');
           return;
         }
+        if (!document.getElementById('buyoutPrivacyConsent')?.checked) {
+          notify('Подтвердите согласие на обработку персональных данных.', 'err');
+          return;
+        }
 
         const tech = getTechManagerContact();
         const tgUrl = buildBuyoutTgUrl({ model, name, phone, comment });
         const nowMs = Date.now();
+        const sessionData = profileSdk ? (await profileSdk.auth.getSession()).data?.session : null;
 
         const orderObj = {
           id: generateUniqueId('buyout'),
           type: 'buyout',
+          owner_user_id: sessionData?.user?.id || null,
           ownerHash: state.profile?.idHash || '',
           bikeId: '',
           bikeTitle: model,
@@ -8979,6 +9324,8 @@ await restoreProfileSession();
           name,
           phone,
           tg: normalizeTg(state.profile?.tg || ''),
+          privacyConsentAt: new Date().toISOString(),
+          privacyPolicyVersion: '2026-12-18-draft-1',
           payment: 'Оценка и выкуп (ДКП)',
           delivery: comment || 'Заявка на выкуп отправлена тех. менеджеру',
           bonusGift: '',
@@ -9087,7 +9434,8 @@ await restoreProfileSession();
           system: 'adminSystemTab',
           bow: 'adminBowTab',
           dkp: 'adminDkpTab',
-          video: 'adminVideoTab'
+          video: 'adminVideoTab',
+          reviews: 'adminReviewsTab'
         };
         Object.entries(tabsMap).forEach(([key, elId]) => {
           const el = document.getElementById(elId);
@@ -9891,6 +10239,8 @@ await restoreProfileSession();
           document.getElementById('edArrivalDate').value = '';
           document.getElementById('edSerialNumber').value = '';
           document.getElementById('edKnownDefects').value = '';
+          document.getElementById('edBadgeNew').checked = false;
+          document.getElementById('edBadgeHit').checked = false;
           document.getElementById('edEquipment').value = '';
           document.getElementById('edDocuments').value = '';
           document.getElementById('edBikeVideoUrl').value = '';
@@ -9934,6 +10284,8 @@ await restoreProfileSession();
         document.getElementById('edArrivalDate').value = bike.arrivalDate || '';
         document.getElementById('edSerialNumber').value = bike.serialNumber || '';
         document.getElementById('edKnownDefects').value = bike.knownDefects || '';
+        document.getElementById('edBadgeNew').checked = !!bike.isNew;
+        document.getElementById('edBadgeHit').checked = !!bike.isHit;
         document.getElementById('edEquipment').value = bike.equipment || '';
         document.getElementById('edDocuments').value = bike.documents || '';
         document.getElementById('edBikeVideoUrl').value = bike.videoUrl || '';
@@ -10020,6 +10372,7 @@ await restoreProfileSession();
       let activityLogLoadedOnce = false;
       function renderAdmin() {
         renderAdminBikeList();
+        if (adminUnlocked) renderAdminReviews();
 
         const ordersEl = document.getElementById('ordersList');
         const ordersCountEl = document.getElementById('ordersCount');
@@ -10054,10 +10407,13 @@ await restoreProfileSession();
                       </div>
                       <span class="${orderStatusBadgeClass(curOrderStatus)}">${escapeHtml(curOrderStatus)}</span>
                     </div>
-                    <div>Клиент: <strong>${escapeHtml(o.name)}</strong> • Тел: ${escapeHtml(o.phone)}${o.tg ? ' • TG: ' + escapeHtml(o.tg) : ''}</div>
+                    <div>Клиент: <strong>${escapeHtml(o.name)}</strong> • Тел: ${escapeHtml(o.phone)}${o.tg ? ' • TG: ' + escapeHtml(o.tg) : ''}${o.email ? ' • Email: ' + escapeHtml(o.email) : ''}</div>
                     ${o.price ? `<div>${o.type === 'tradein' ? 'Зачёт трейд-ин' : 'Сумма'}: <strong>${formatRub(o.price)}</strong> • ${escapeHtml(o.payment || '—')}</div>` : ''}
                     ${o.delivery ? `<div>${o.type === 'buyout' ? 'Описание / комментарий' : o.type === 'tradein' ? 'Параметры обмена' : 'Получение'}: ${escapeHtml(o.delivery)}</div>` : ''}
                     ${timerLine}
+                    ${o.type === 'booking' ? `<label class="order-inspection-check"><input type="checkbox" data-order-inspection="${safeOrderId}" ${o.buyerInspected ? 'checked' : ''}> <span>Фактический осмотр покупателем проведён при передаче</span></label>` : ''}
+                    ${o.type === 'booking' && curOrderStatus === 'Закрыта' ? `<div style="margin-top:9px;"><button class="btn btn-primary" type="button" data-send-purchase-email="${safeOrderId}" ${o.email ? '' : 'disabled title="В заявке не указан email покупателя"'}>Отправить поздравление и PDF-инструкцию</button></div>` : ''}
+                    ${o.type === 'booking' ? `<div class="field" style="margin-top:8px;"><label>Email для поздравления и инструкции</label><input type="email" data-order-email-input="${safeOrderId}" value="${escapeHtml(o.email || '')}" placeholder="email покупателя" /></div>` : ''}
                     <div class="order-controls-grid">
                       <div class="field">
                         <label>Статус заявки</label>
@@ -10207,9 +10563,49 @@ await restoreProfileSession();
         pullAdminOrdersAndFinance(false);
       });
 
+      document.getElementById('ordersList')?.addEventListener('click', async (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest('[data-send-purchase-email]');
+        if (!button) return;
+        const orderId = button.getAttribute('data-send-purchase-email');
+        const order = state.orders.find((item) => String(item.id) === String(orderId));
+        if (!order?.email || order.orderStatus !== 'Закрыта') {
+          notify('Письмо можно отправить только по закрытому заказу с email покупателя.', 'err');
+          return;
+        }
+        const token = await getAdminAccessToken().catch(() => '');
+        if (!token) { notify('Сессия администратора завершилась. Войдите заново.', 'err'); return; }
+        button.disabled = true;
+        try {
+          const response = await fetch(`${SUPABASE_CONFIG.url}/functions/v1/purchase-email`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: SUPABASE_CONFIG.anonKey, Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ order_id: orderId })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result?.ok !== true) throw new Error(result?.error || `HTTP ${response.status}`);
+          notify('Поздравительное письмо с PDF-инструкцией отправлено.', 'ok');
+        } catch (error) {
+          notify(`Письмо не отправлено: ${error.message || 'ошибка'}. Проверьте Edge Function и настройки Resend.`, 'err');
+        } finally { button.disabled = false; }
+      });
+
       document.getElementById('ordersList')?.addEventListener('change', async (e) => {
         const target = e.target;
         if (!(target instanceof Element)) return;
+        const emailInput = target.closest('[data-order-email-input]');
+        if (emailInput) {
+          const orderId = emailInput.getAttribute('data-order-email-input');
+          const order = state.orders.find((item) => String(item.id) === String(orderId));
+          if (!order) return;
+          const email = String(emailInput.value || '').trim();
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { notify('Проверьте email покупателя.', 'err'); return; }
+          order.email = email;
+          const saved = await pushOrderUpdateToCloud(order);
+          if (saved) { renderAdmin(); notify('Email покупателя сохранён.', 'ok'); }
+          return;
+        }
         const sel = target.closest('[data-order-status-select]');
         if (!sel) return;
         const orderId = sel.getAttribute('data-order-status-select');
@@ -10225,6 +10621,22 @@ await restoreProfileSession();
           ord.orderStatus = previousStatus;
           renderAdmin();
         }
+      });
+
+      document.getElementById('ordersList')?.addEventListener('change', async (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const inspection = target.closest('[data-order-inspection]');
+        if (!inspection) return;
+        const orderId = inspection.getAttribute('data-order-inspection');
+        const order = state.orders.find((item) => String(item.id) === String(orderId));
+        if (!order) return;
+        const previous = !!order.buyerInspected;
+        order.buyerInspected = inspection.checked;
+        order.inspectionConfirmedAt = inspection.checked ? new Date().toISOString() : null;
+        const saved = await pushOrderUpdateToCloud(order);
+        if (!saved) { order.buyerInspected = previous; inspection.checked = previous; }
+        else notify(inspection.checked ? 'Фактический осмотр отмечен в заказе.' : 'Отметка об осмотре снята.', 'ok');
       });
 
       let orderCommentTimer = null;
@@ -10554,6 +10966,8 @@ await restoreProfileSession();
         const arrivalDate = document.getElementById('edArrivalDate')?.value || '';
         const serialNumber = (document.getElementById('edSerialNumber')?.value || '').trim();
         const knownDefects = (document.getElementById('edKnownDefects')?.value || '').trim();
+        const isNew = !!document.getElementById('edBadgeNew')?.checked;
+        const isHit = !!document.getElementById('edBadgeHit')?.checked;
         const equipment = (document.getElementById('edEquipment')?.value || '').trim();
         const documents = (document.getElementById('edDocuments')?.value || '').trim();
         const videoUrl = sanitizeVideoUrl(document.getElementById('edBikeVideoUrl')?.value || '');
@@ -10585,6 +10999,8 @@ await restoreProfileSession();
             bike.arrivalDate = arrivalDate;
             bike.serialNumber = serialNumber;
             bike.knownDefects = knownDefects;
+            bike.isNew = isNew;
+            bike.isHit = isHit;
             bike.equipment = equipment;
             bike.documents = documents;
             bike.videoUrl = videoUrl;
@@ -10617,6 +11033,8 @@ await restoreProfileSession();
             arrivalDate,
             serialNumber,
             knownDefects,
+            isNew,
+            isHit,
             equipment,
             documents,
             videoUrl,
@@ -11067,10 +11485,199 @@ await restoreProfileSession();
         requestAnimationFrame(step);
       }
 
+
+
+      // === PITSTOP MX: privacy, reviews, cookie notice and legal dialogs ===
+      const PITSTOP_PRIVACY_POLICY_VERSION = '2026-12-18-draft-1';
+      const LEGAL_TEXT = {
+        privacy: {
+          title: 'Политика конфиденциальности',
+          html: `<p><strong>ВНИМАНИЕ: проект документа.</strong> Перед открытой публикацией укажите фактические данные оператора: полное имя/наименование, ИНН/ОГРН, адрес, контактный email, телефон, регион, цели и сроки хранения.</p>
+            <h3>1. Оператор и контакт</h3><p>Оператор персональных данных: <strong>[ЗАПОЛНИТЬ: ФИО / наименование продавца]</strong>. Адрес: <strong>[ЗАПОЛНИТЬ]</strong>. Email для обращений и отзыва согласия: <strong>[ЗАПОЛНИТЬ]</strong>.</p>
+            <h3>2. Какие данные обрабатываются</h3><p>В зависимости от используемой функции: имя, телефон, Telegram username и Telegram ID, email, идентификатор аккаунта, выбранная модель техники, текст заявки, история статусов заказов, содержание отзыва и добровольно загруженная фотография. Не загружайте в отзыв документы, паспортные данные и изображения других людей без правового основания.</p>
+            <h3>3. Цели</h3><ul><li>создание и защита профиля;</li><li>обработка бронирования, трейд-ин, выкупа и обращений;</li><li>уведомления о статусе заявки и отправка инструкции после покупки, если указан email;</li><li>модерация отзывов и предотвращение злоупотреблений;</li><li>исполнение обязанностей продавца и защита законных интересов.</li></ul>
+            <h3>4. Правовые основания и согласие</h3><p>Согласие на обработку персональных данных запрашивается отдельно от иных документов. Вход через Telegram осуществляется через Telegram Login; авторизационные данные проверяются серверной функцией. Необязательные рассылки и маркетинг не включены в это согласие.</p>
+            <h3>5. Сервисы и передача</h3><p>Для работы сайта используется Supabase (аутентификация, база данных и файловое хранилище), Telegram (вход/сообщения) и почтовый провайдер Resend (письмо о покупке, только после настройки и отправки оператором). Точный состав, место хранения, обработчики и трансграничная передача должны быть подтверждены оператором и отражены в окончательной версии.</p>
+            <h3>6. Сроки и права субъекта</h3><p>Данные хранятся не дольше, чем требуется для целей обработки, исполнения договора и обязательных сроков хранения. Субъект может запросить сведения, исправление, блокирование или удаление данных, а также отозвать согласие — обратитесь по контактам оператора. Отзыв согласия не отменяет обработку, для которой остаётся иное законное основание.</p>
+            <h3>7. Защита</h3><p>Секретные ключи и service_role запрещено помещать в браузер. Доступ к заказам и административным функциям должен контролироваться RLS и серверными правами. Публичные отзывы проходят модерацию.</p>
+            <h3>8. Изменения</h3><p>Версия документа: ${PITSTOP_PRIVACY_POLICY_VERSION}. До публикации заполните пропуски и проверьте фактический перечень обработчиков, серверов, сроков и процедур.</p>`
+        },
+        consent: {
+          title: 'Согласие на обработку персональных данных',
+          html: `<p><strong>Отдельное согласие. Проект текста; оператор обязан заполнить реквизиты до использования.</strong></p>
+            <p>Я, предоставляя данные через форму PITSTOP MX, свободно, своей волей и в своём интересе даю <strong>[ФИО / наименование оператора]</strong>, адрес: <strong>[заполнить]</strong>, согласие на обработку перечисленных мной данных: имени, телефона, email, Telegram username/ID, сведений о выбранной технике и содержимого заявки.</p>
+            <p>Цели: идентификация профиля, ответ на обращение, оформление и сопровождение бронирования/выкупа/трейд-ин, уведомления о статусе заявки, подготовка документов и отправка инструкции по запросу/при покупке, а также обработка отзыва при отдельном согласии на его публикацию.</p>
+            <p>Действия: сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача выбранным обработчикам в пределах названных целей, блокирование и удаление. Обработка не должна включать цели, не указанные выше.</p>
+            <p>Согласие действует до достижения целей или отзыва, если иной срок/основание не предусмотрены законом. Отозвать его можно письменным обращением на <strong>[email оператора]</strong>. Отдельное согласие на публикацию отзыва/фото даётся в форме отзыва и не является обязательным условием заявки.</p>
+            <p>Версия: ${PITSTOP_PRIVACY_POLICY_VERSION}. Форма, состав данных и способ фиксации согласия должны быть проверены оператором.</p>`
+        },
+        cookies: {
+          title: 'Cookie и локальное хранилище',
+          html: `<p>Текущая клиентская часть использует cookie/локальное хранилище и session storage для сохранения сессии авторизации Supabase, настроек интерфейса, избранного, истории и технического состояния загрузки файлов. Эти элементы нужны для работы функций сайта.</p><p>В этой сборке рекламные cookie и аналитические пиксели не добавлены. Вход через Telegram и загрузка внешнего контента могут приводить к сетевым обращениям к соответствующим провайдерам.</p><p>Уведомление об использовании cookie можно закрыть кнопкой «Понятно». Это не создаёт маркетинговое согласие и не включает рекламное отслеживание.</p>`
+        },
+        consumer: {
+          title: 'Состояние товара и права покупателя',
+          html: `<h3>До покупки</h3><p>Для каждого экземпляра продавец должен указывать фактические сведения о состоянии, комплектности, проведённых работах, документах и все известные недостатки. Пустое поле не должно восприниматься как гарантия отсутствия дефектов. Покупателю рекомендуется лично осмотреть конкретный байк, проверить запуск, узлы, серийный номер, документы и комплектность до оплаты и передачи.</p>
+            <h3>Фиксация осмотра</h3><p>В заказе может храниться отметка о том, что покупатель действительно осмотрел экземпляр при передаче. Её ставит уполномоченный сотрудник только после фактического осмотра. Согласие с опубликованным описанием или оформление брони сами по себе не подтверждают фактический осмотр.</p>
+            <h3>Недостатки и претензии</h3><p>Известные и раскрытые до заключения договора недостатки следует перечислить в описании и зафиксировать в документах передачи. Это не освобождает продавца от ответственности за скрытый недостаток, который не был раскрыт, и не отменяет права потребителя, предусмотренные законом, в частности при обнаружении недостатков товара (ст. 18 Закона РФ № 2300-1).</p>
+            <h3>Отказ от покупки и дистанционная продажа</h3><p>Нельзя использовать универсальную формулировку «возврат невозможен, если покупатель передумал». Правила зависят от того, заключён ли договор дистанционно или после непосредственного ознакомления с конкретным экземпляром. Для дистанционной продажи действует ст. 26.1 Закона РФ № 2300-1; покупатель вправе отказаться от товара до передачи и в предусмотренный законом период после передачи. Для конкретной сделки условия нужно определять по фактическому способу продажи и актуальной редакции закона.</p>
+            <h3>Документы при передаче</h3><p>Составьте договор купли-продажи и акт осмотра/передачи с моделью, идентификаторами, ценой, комплектом, известными недостатками и подтверждением фактического осмотра. Не включайте условия, которые исключают законные права покупателя.</p>
+            <p>Это информационный раздел сайта, а не индивидуальная юридическая консультация. Оператор должен проверить применимость потребительского законодательства к статусу продавца, способу продажи и конкретному товару.</p>`
+        }
+      };
+
+      function openLegalDialog(key) {
+        const data = LEGAL_TEXT[key] || LEGAL_TEXT.privacy;
+        const title = document.getElementById('legalModalTitle');
+        const content = document.getElementById('legalModalContent');
+        if (title) title.textContent = data.title;
+        if (content) content.innerHTML = data.html;
+        openModal('legalModal');
+      }
+      document.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const legal = target.closest('[data-legal-open]');
+        if (legal) { event.preventDefault(); openLegalDialog(legal.getAttribute('data-legal-open')); return; }
+        const close = target.closest('[data-close-modal]');
+        if (close) closeModal(close.getAttribute('data-close-modal'));
+      });
+      const cookieBanner = document.getElementById('cookieConsentBanner');
+      try {
+        if (!localStorage.getItem('pitstop_cookie_notice_v1')) cookieBanner?.classList.add('show');
+      } catch (_) { cookieBanner?.classList.add('show'); }
+      document.getElementById('cookieConsentOk')?.addEventListener('click', () => {
+        try { localStorage.setItem('pitstop_cookie_notice_v1', '1'); } catch (_) {}
+        cookieBanner?.classList.remove('show');
+      });
+
+      function setReviewStatus(message, isError = false) {
+        const el = document.getElementById('reviewFormStatus');
+        if (el) { el.textContent = message || ''; el.style.color = isError ? '#fca5a5' : 'var(--muted)'; }
+      }
+      function refreshReviewBikeOptions() {
+        const select = document.getElementById('reviewBikeSelect');
+        if (!select) return;
+        const selected = select.value;
+        const opts = (state.bikes || []).filter((bike) => bike.publicationStatus !== 'hidden')
+          .map((bike) => `<option value="${escapeHtml(bike.id)}">${escapeHtml(bike.title)}</option>`).join('');
+        select.innerHTML = '<option value="">Выберите модель</option>' + opts;
+        if (selected && (state.bikes || []).some((bike) => String(bike.id) === selected)) select.value = selected;
+      }
+
+      async function loadPublicReviews() {
+        const host = document.getElementById('publicReviewsGrid');
+        if (!host) return;
+        refreshReviewBikeOptions();
+        if (!createSupabaseClients()) { host.innerHTML = '<div class="info-box">Отзывы пока недоступны.</div>'; return; }
+        try {
+          const { data, error } = await realtimeClient.from('pitstop_reviews')
+            .select('id,bike_id,bike_title,rating,review_text,photo_path,created_at')
+            .eq('status', 'published').order('created_at', { ascending: false }).limit(18);
+          if (error) throw error;
+          if (!data?.length) { host.innerHTML = '<div class="info-box">Первые отзывы появятся здесь после покупки и модерации.</div>'; return; }
+          host.innerHTML = data.map((review) => {
+            const photoUrl = review.photo_path ? profileSdk.storage.from('pitstop-review-photos').getPublicUrl(review.photo_path).data?.publicUrl : '';
+            const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
+            return `<article class="review-card">
+              ${photoUrl ? `<div class="review-photo-wrap"><img src="${escapeHtml(photoUrl)}" loading="lazy" alt="Фото отзыва о ${escapeHtml(review.bike_title || 'технике')}" /></div>` : ''}
+              <div><strong>${escapeHtml(review.bike_title || 'Модель не указана')}</strong><div class="review-stars" aria-label="Оценка ${rating} из 5">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div></div>
+              <p style="font-size:12px;white-space:pre-wrap;margin:0;">${escapeHtml(review.review_text || '')}</p>
+              <div class="review-meta">Покупатель PITSTOP MX • ${escapeHtml(new Date(review.created_at).toLocaleDateString('ru-RU'))}</div>
+            </article>`;
+          }).join('');
+        } catch (error) {
+          host.innerHTML = '<div class="info-box">Отзывы ещё не подключены. Примените SQL-миграцию из папки supabase/migrations.</div>';
+          console.warn('PITSTOP public reviews:', error);
+        }
+      }
+
+      document.getElementById('reviewForm')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!createSupabaseClients()) { setReviewStatus('Сервер отзывов не настроен.', true); return; }
+        const session = (await profileSdk.auth.getSession()).data?.session;
+        if (!session?.user?.id || !state.profile?.telegramVerified) {
+          setReviewStatus('Сначала войдите через подтверждённый Telegram-профиль.', true);
+          await openProfileModal('telegram');
+          return;
+        }
+        if (!document.getElementById('reviewPublicationConsent')?.checked) {
+          setReviewStatus('Подтвердите отдельное согласие на публикацию отзыва.', true); return;
+        }
+        const bikeId = document.getElementById('reviewBikeSelect')?.value || '';
+        const bike = state.bikes.find((item) => String(item.id) === String(bikeId));
+        const reviewText = String(document.getElementById('reviewText')?.value || '').trim();
+        const rating = Number(document.getElementById('reviewRating')?.value || 5);
+        if (!bike || !reviewText) { setReviewStatus('Выберите модель и напишите отзыв.', true); return; }
+        const reviewForm = event.currentTarget;
+        const submit = reviewForm.querySelector('button[type="submit"]');
+        const file = document.getElementById('reviewPhoto')?.files?.[0] || null;
+        if (file && (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+          setReviewStatus('Фото должно быть JPG, PNG или WebP и не больше 5 МБ.', true); return;
+        }
+        if (submit) submit.disabled = true;
+        try {
+          let photoPath = null;
+          if (file) {
+            const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+            const path = `${session.user.id}/${crypto.randomUUID()}.${ext}`;
+            const { error: uploadError } = await profileSdk.storage.from('pitstop-review-photos').upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
+            if (uploadError) throw uploadError;
+            photoPath = path;
+          }
+          const { error } = await profileSdk.from('pitstop_reviews').insert({
+            user_id: session.user.id, bike_id: String(bike.id), bike_title: bike.title,
+            rating, review_text: reviewText, photo_path: photoPath,
+            publish_consent_at: new Date().toISOString(), status: 'pending'
+          });
+          if (error) throw error;
+          reviewForm.reset();
+          setReviewStatus('Спасибо! Отзыв отправлен на модерацию.');
+        } catch (error) {
+          setReviewStatus(`Не удалось отправить отзыв: ${error.message || 'ошибка'}`, true);
+        } finally { if (submit) submit.disabled = false; }
+      });
+
+      async function renderAdminReviews() {
+        const host = document.getElementById('adminReviewsList');
+        if (!host || !adminUnlocked || !createSupabaseClients()) return;
+        try {
+          const rows = await supabaseRequest('/rest/v1/pitstop_reviews?select=id,bike_title,rating,review_text,photo_path,created_at,user_id&status=eq.pending&order=created_at.asc&limit=100', { admin: true });
+          if (!Array.isArray(rows) || !rows.length) { host.innerHTML = '<p style="font-size:12px;color:var(--muted);">Новых отзывов на модерацию нет.</p>'; return; }
+          host.innerHTML = rows.map((row) => {
+            const photo = row.photo_path ? profileSdk.storage.from('pitstop-review-photos').getPublicUrl(row.photo_path).data?.publicUrl : '';
+            return `<div class="order-card" style="margin:8px 0;"><strong>${escapeHtml(row.bike_title || 'Модель')}</strong><div class="review-stars">${'★'.repeat(Math.max(1,Math.min(5,Number(row.rating)||5)))}</div><p style="white-space:pre-wrap;font-size:12px;">${escapeHtml(row.review_text || '')}</p>${photo ? `<img src="${escapeHtml(photo)}" alt="Фото отзыва" style="max-width:220px;border-radius:9px;" />` : ''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button class="btn btn-primary" type="button" data-review-moderate="published" data-review-id="${escapeHtml(row.id)}">Опубликовать</button><button class="btn" type="button" data-review-moderate="rejected" data-review-id="${escapeHtml(row.id)}">Отклонить</button></div></div>`;
+          }).join('');
+        } catch (error) {
+          host.textContent = `Не удалось загрузить отзывы: ${error.message || 'ошибка'}. Проверьте миграцию и функцию is_pitstop_admin().`;
+        }
+      }
+      document.getElementById('adminReviewsList')?.addEventListener('click', async (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-review-moderate]') : null;
+        if (!button) return;
+        const id = button.getAttribute('data-review-id');
+        const status = button.getAttribute('data-review-moderate');
+        button.disabled = true;
+        try {
+          await supabaseRequest(`/rest/v1/pitstop_reviews?id=eq.${encodeURIComponent(id)}`, {
+            method: 'PATCH', body: { status, moderated_at: new Date().toISOString() }, admin: true,
+            headers: { Prefer: 'return=minimal' }
+          });
+          await renderAdminReviews();
+          await loadPublicReviews();
+          notify(status === 'published' ? 'Отзыв опубликован.' : 'Отзыв отклонён.', 'ok');
+        } catch (error) {
+          button.disabled = false;
+          notify(`Модерация не выполнена: ${error.message || 'ошибка'}`, 'err');
+        }
+      });
+
       renderAll();
       initSnowfall();
       setupCloudConnection().then(() => {
         renderPublicPassportRoute();
+        loadPublicReviews();
+        refreshReviewBikeOptions();
         if (new URLSearchParams(location.search).get('admin') === '1') {
           document.getElementById('openAdminBtn')?.click();
         }
