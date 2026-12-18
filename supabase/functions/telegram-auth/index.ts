@@ -49,15 +49,19 @@ Deno.serve(async (req) => {
   if (!SUPABASE_URL || !SERVICE_KEY || !/^\d{5,20}$/.test(TELEGRAM_CLIENT_ID)) {
     return json({ ok: false, error: "telegram_server_config_missing" }, 500, headers);
   }
+  let stage = "request_validation";
   try {
+    stage = "origin_validation";
     const origin = req.headers.get("origin");
     if (!origin || (origin !== APP_ORIGIN && origin !== "https://deniswhite0.github.io")) {
       return json({ ok: false, error: "origin_not_allowed" }, 403, headers);
     }
+    stage = "read_request_body";
     const body = await req.json().catch(() => ({}));
     const idToken = typeof body.id_token === "string" ? body.id_token : "";
     if (idToken.length < 100 || idToken.length > 12000) return json({ ok: false, error: "invalid_id_token" }, 400, headers);
 
+    stage = "verify_telegram_id_token";
     let verified;
     try {
       verified = await jwtVerify(idToken, JWKS, {
@@ -84,9 +88,11 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "telegram_token_too_old" }, 401, headers);
     }
 
+    stage = "initialize_supabase_admin";
     const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     });
+    stage = "consume_login_challenge";
     const nonceHash = await sha256(nonce);
     const { data: challenge, error: challengeError } = await admin
       .from("pitstop_telegram_auth_challenges")
@@ -113,10 +119,12 @@ Deno.serve(async (req) => {
     const phoneVerified = claims.phone_number_verified === true && typeof claims.phone_number === "string";
     const telegramPhone = phoneVerified ? cleanText(claims.phone_number, 40) : "";
 
+    stage = "lookup_telegram_subject";
     const { data: bySub, error: subError } = await admin.from("pitstop_user_profiles")
       .select("user_id,telegram_id,telegram_sub,display_name,phone,telegram_username")
       .eq("telegram_sub", telegramSub).maybeSingle();
     if (subError) throw subError;
+    stage = "lookup_telegram_id";
     const { data: byId, error: idError } = await admin.from("pitstop_user_profiles")
       .select("user_id,telegram_id,telegram_sub,display_name,phone,telegram_username")
       .eq("telegram_id", telegramId).maybeSingle();
@@ -147,6 +155,7 @@ Deno.serve(async (req) => {
     } else if (challenge.purpose === "login") {
       if (mapped) userId = mapped.user_id;
       else {
+        stage = "create_or_find_supabase_user";
         const syntheticEmail = `tg-${telegramId}@accounts.pitstopmx.invalid`;
         let user = await findUserByEmail(admin, syntheticEmail);
         if (!user) {
@@ -174,6 +183,7 @@ Deno.serve(async (req) => {
         }
         if (!user) throw new Error("telegram_auth_user_creation_failed");
         userId = user.id;
+        stage = "set_telegram_auth_provider";
         const { error: appMetadataError } = await admin.auth.admin.updateUserById(userId, {
           app_metadata: { ...(user.app_metadata || {}), auth_provider: "telegram", providers: ["telegram"] },
         });
@@ -183,6 +193,7 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "invalid_login_challenge" }, 401, headers);
     }
 
+    stage = "read_existing_profile";
     const { data: priorProfile, error: priorError } = await admin.from("pitstop_user_profiles")
       .select("display_name,phone,telegram_username,telegram_photo_url")
       .eq("user_id", userId).maybeSingle();
@@ -202,13 +213,16 @@ Deno.serve(async (req) => {
       telegram_phone_verified: phoneVerified,
       updated_at: new Date().toISOString(),
     };
+    stage = "write_verified_telegram_profile";
     const { error: profileWriteError } = await admin.from("pitstop_user_profiles")
       .upsert(profilePatch, { onConflict: "user_id" });
     if (profileWriteError) throw profileWriteError;
 
+    stage = "read_auth_user";
     const { data: userRecord, error: userReadError } = await admin.auth.admin.getUserById(userId);
     if (userReadError) throw userReadError;
     const oldMetadata = userRecord.user.user_metadata || {};
+    stage = "update_auth_user_metadata";
     const { error: metadataError } = await admin.auth.admin.updateUserById(userId, {
       user_metadata: {
         ...oldMetadata,
@@ -220,6 +234,7 @@ Deno.serve(async (req) => {
     });
     if (metadataError) throw metadataError;
 
+    stage = "grant_welcome_bonus";
     const { error: bonusError } = await admin.rpc("grant_pitstop_telegram_welcome_bonus", { p_user_id: userId });
     if (bonusError) console.error("welcome bonus grant failed", bonusError);
 
@@ -227,6 +242,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, linked: true, user_id: userId, bonus_granted: !bonusError, bonus_error: bonusError?.message }, 200, headers);
     }
 
+    stage = "generate_supabase_session_link";
     const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({ type: "magiclink", email: userRecord.user.email! });
     if (linkError) throw linkError;
     const tokenHash = linkData?.properties?.hashed_token;
@@ -240,7 +256,15 @@ Deno.serve(async (req) => {
       bonus_error: bonusError?.message,
     }, 200, headers);
   } catch (error) {
-    console.error("telegram-auth internal error", error);
-    return json({ ok: false, error: "telegram_auth_server_error" }, 500, headers);
+    const err = error as { name?: string; message?: string; code?: string; status?: number };
+    // Keep details in protected Edge Function logs, not in the browser response.
+    console.error("telegram-auth internal error", {
+      stage,
+      name: err?.name || "Error",
+      message: String(err?.message || error).slice(0, 500),
+      code: err?.code || "",
+      status: err?.status || 0,
+    });
+    return json({ ok: false, error: "telegram_auth_server_error", stage }, 500, headers);
   }
 });
