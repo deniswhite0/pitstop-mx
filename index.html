@@ -3140,7 +3140,7 @@
       <div id="profileGuestView">
         <div class="info-box" style="margin-bottom:12px;">
           <strong>Вход в профиль</strong>
-          <p style="margin:6px 0 0;">Войдите или зарегистрируйтесь через Telegram. Для бронирования требуется подтверждение Telegram. Email-профиль можно привязать к Telegram, чтобы сохранить существующие заявки.</p>
+          <p style="margin:6px 0 0;">Нажмите кнопку и подтвердите вход в Telegram. Профиль создастся автоматически — телефон и пароль для регистрации не нужны. Старый email-профиль можно привязать, чтобы сохранить существующие заявки.</p>
         </div>
         <div id="telegramLoginContainer" style="display:flex;justify-content:center;min-height:44px;margin:12px 0;"></div>
         <div id="telegramLoginStatus" class="ti-hint" role="status" aria-live="polite"></div>
@@ -3152,7 +3152,7 @@
           <div class="field full"><label for="profLoginPassword">Пароль</label><input id="profLoginPassword" type="password" required autocomplete="current-password" /></div>
           <div class="field full"><div id="profLoginError" class="info-box" style="display:none; color:#fca5a5;"></div><button class="btn btn-primary" type="submit" style="width:100%;">Войти</button></div>
         </form>
-        <p style="font-size:11px; color:var(--muted); margin-top:10px;">Telegram подтверждает личность. Сессия PITSTOP MX сохраняется в этом браузере отдельно; на другом устройстве достаточно один раз войти через Telegram. Номер телефона передаётся только при отдельном согласии пользователя.</p>
+        <p style="font-size:11px; color:var(--muted); margin-top:10px;">Telegram подтверждает личность. Сессия PITSTOP MX сохраняется в этом браузере. На другом устройстве достаточно один раз нажать «Продолжить с Telegram». Номер телефона при входе не запрашивается.</p>
       </div>
 
       <div id="profileActiveView" style="display:none;">
@@ -7179,7 +7179,7 @@
         if (!response.ok || !data?.ok || !data?.nonce) throw new Error(data?.error || `Не удалось подготовить безопасный вход (${response.status}).`);
         container._pitstopTelegramChallenge = { nonce: data.nonce, expiresAt: Number(data.expires_at_ms) || Date.now() + 8 * 60 * 1000 };
         const btn = container.querySelector('[data-pitstop-telegram-open]');
-        if (btn) { btn.disabled = false; btn.textContent = session ? 'Привязать Telegram' : 'Войти / зарегистрироваться через Telegram'; }
+        if (btn) { btn.disabled = false; btn.textContent = session ? 'Привязать Telegram' : 'Продолжить с Telegram'; }
         return container._pitstopTelegramChallenge;
       }
 
@@ -7245,7 +7245,12 @@
             method: 'POST', headers, body: JSON.stringify({ id_token: idToken })
           });
           const result = await response.json().catch(() => ({}));
-          if (!response.ok || result?.ok !== true) throw new Error(result?.error || `Telegram login failed (${response.status})`);
+          if (!response.ok || result?.ok !== true) {
+            if (result?.error === 'telegram_auth_server_error') {
+              throw new Error(`Ошибка сервера Telegram на этапе: ${result.stage || 'неизвестно'}. Откройте Supabase → Edge Functions → telegram-auth → Logs; там записана точная причина.`);
+            }
+            throw new Error(result?.error || `Telegram login failed (${response.status})`);
+          }
           if (result.linked) {
             await restoreProfileSession();
             setTelegramLoginStatus('Telegram подтверждён и привязан к текущему профилю.');
@@ -7311,7 +7316,7 @@
           btn.textContent = 'Ожидаем подтверждение Telegram…';
           window.Telegram.Login.auth({
             client_id: clientId,
-            scope: ['profile', 'phone'],
+            scope: ['profile'], // No phone permission during sign-in; request contact only later if needed.
             lang: 'ru',
             nonce: challenge.nonce
           }, (payload) => {
