@@ -2992,6 +2992,113 @@
     .order-inspection-check { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:8px 10px; border:1px solid rgba(74,222,128,.25); background:rgba(34,197,94,.08); border-radius:9px; font-size:11px; color:#bbf7d0; }
     .order-inspection-check input { width:auto; margin:2px 0 0; }
 
+
+    /* ===== PITSTOP MX: registration gifts, polished legal controls and reference snowfall ===== */
+    .registration-gift-panel {
+      position: relative;
+      margin: 12px 0 14px;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(147,197,253,.42);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(56,189,248,.19), transparent 38%),
+        radial-gradient(circle at 5% 100%, rgba(168,85,247,.22), transparent 42%),
+        linear-gradient(135deg, rgba(20,35,65,.92), rgba(17,21,34,.96) 58%, rgba(28,20,47,.94));
+      box-shadow: 0 16px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.13);
+    }
+    .registration-gift-panel::before {
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.34;
+      background:repeating-linear-gradient(135deg, transparent 0 28px, rgba(255,255,255,.025) 29px 30px);
+    }
+    .registration-gift-panel > * { position:relative; z-index:1; }
+    .registration-gift-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .registration-gift-copy { min-width:0; flex:1 1 auto; }
+    .registration-gift-kicker { display:flex; align-items:center; gap:7px; color:#93c5fd; font-size:9.5px; font-weight:900; letter-spacing:.13em; }
+    .registration-gift-kicker-dot { width:7px; height:7px; border-radius:50%; background:#38bdf8; box-shadow:0 0 12px rgba(56,189,248,.9); }
+    .registration-gift-copy h3 { margin:5px 0 4px; color:#f8fafc; font-size:16px; line-height:1.2; }
+    .registration-gift-copy p { margin:0; color:#cbd5e1; font-size:11.5px; line-height:1.45; max-width:440px; }
+    .registration-gift-scene { flex:0 0 auto; justify-content:flex-end; padding:14px 6px 4px; min-height:64px; }
+    .registration-gift-scene .gift-box-3d { filter:drop-shadow(0 5px 7px rgba(0,0,0,.24)); }
+    .registration-gift-list { margin:12px 0 8px; }
+    .registration-gift-list .bonus-choice { min-height:116px; padding:11px; background:linear-gradient(155deg,rgba(24,43,73,.86),rgba(14,22,39,.92)); border-color:rgba(147,197,253,.3); }
+    .registration-gift-list .bonus-choice:hover { border-color:rgba(125,211,252,.78); box-shadow:0 9px 22px rgba(14,165,233,.16); }
+    .registration-gift-list .bonus-choice.is-selected { border-color:#60a5fa; background:linear-gradient(155deg,rgba(37,99,235,.38),rgba(88,28,135,.28)); box-shadow:0 0 0 2px rgba(96,165,250,.22),0 12px 24px rgba(29,78,216,.2); }
+    .registration-gift-list .bonus-title { font-size:12.5px; }
+    .registration-gift-list .bonus-desc { font-size:10.5px; line-height:1.42; }
+    .registration-gift-list .bonus-check { white-space:nowrap; }
+    .registration-gift-footnote { display:flex; align-items:flex-start; gap:7px; color:#bfdbfe; font-size:10.5px; line-height:1.45; }
+    .registration-gift-footnote span { color:#fde68a; font-weight:900; }
+    .registration-gift-status { margin-top:5px; min-height:14px; color:#86efac; font-size:10.5px; }
+
+    /* A button-shaped legal link is much easier to recognize than a default browser button. */
+    .inline-legal-button,
+    .legal-links button {
+      position:relative !important; display:inline-flex !important; align-items:center; justify-content:center;
+      vertical-align:baseline; gap:5px; margin:1px 2px; padding:3px 9px !important;
+      min-height:25px; border:1px solid rgba(192,132,252,.36) !important; border-radius:8px !important;
+      background:linear-gradient(135deg,rgba(88,28,135,.28),rgba(30,24,48,.46)) !important;
+      color:#e9d5ff !important; font-family:inherit; font-size:10.5px !important; font-weight:700 !important;
+      line-height:1.3; letter-spacing:.01em; text-decoration:none !important; text-underline-offset:0;
+      text-align:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 4px 10px rgba(0,0,0,.15) !important;
+      cursor:pointer; transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+    }
+    .inline-legal-button::before, .inline-legal-button::after,
+    .legal-links button::before, .legal-links button::after { display:none !important; content:none !important; }
+    .inline-legal-button:hover, .legal-links button:hover {
+      transform:translateY(-1px); border-color:rgba(216,180,254,.78) !important;
+      background:linear-gradient(135deg,rgba(126,34,206,.38),rgba(37,24,58,.65)) !important;
+      box-shadow:0 7px 16px rgba(88,28,135,.2),inset 0 1px 0 rgba(255,255,255,.16) !important;
+    }
+    .legal-links { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:12px; }
+    .legal-links button { margin:0; min-height:30px; padding:5px 10px !important; font-size:10.5px !important; }
+
+    .cookie-consent-banner {
+      position:fixed; z-index:82; left:12px; right:12px; bottom:12px;
+      width:min(940px,calc(100% - 24px)); margin:auto; padding:15px 16px;
+      border-radius:17px; border:1px solid rgba(192,132,252,.52);
+      background:
+        radial-gradient(circle at 0% 0%,rgba(139,92,246,.2),transparent 40%),
+        linear-gradient(135deg,rgba(20,20,34,.97),rgba(12,16,26,.97) 62%,rgba(27,18,40,.97));
+      box-shadow:0 22px 58px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
+      backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
+      display:none; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+    }
+    .cookie-consent-banner.show { display:flex; animation:cookieBannerIn .42s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes cookieBannerIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .cookie-consent-copy { flex:1 1 540px; min-width:0; }
+    .cookie-consent-title { display:flex; align-items:center; gap:8px; margin-bottom:6px; color:#f3e8ff; font-size:12.5px; font-weight:800; letter-spacing:.015em; }
+    .cookie-consent-orb { width:9px; height:9px; flex:0 0 9px; border-radius:50%; background:linear-gradient(135deg,#c084fc,#60a5fa); box-shadow:0 0 12px rgba(192,132,252,.7); }
+    .cookie-consent-tag { margin-left:3px; padding:2px 7px; border:1px solid rgba(192,132,252,.35); border-radius:999px; color:#c4b5fd; background:rgba(139,92,246,.12); font-size:8.5px; letter-spacing:.1em; }
+    .cookie-consent-copy p { margin:0; max-width:680px; color:#cbd5e1; font-size:11.5px; line-height:1.5; }
+    .cookie-consent-links { display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-top:7px; }
+    .cookie-consent-links .inline-legal-button { min-height:23px; font-size:9.5px !important; padding:2px 8px !important; }
+    .cookie-consent-actions { display:flex; align-items:center; justify-content:flex-end; gap:9px; margin-left:auto; }
+    .cookie-consent-required { display:inline-flex; align-items:center; gap:5px; color:#9ca3af; font-size:9.5px; white-space:nowrap; }
+    .cookie-consent-required::before { content:""; width:6px; height:6px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px rgba(74,222,128,.65); }
+    .cookie-consent-accept { min-width:104px; min-height:38px; padding:8px 17px !important; border-radius:10px !important; }
+    .cookie-consent-accept > span { position:relative; z-index:3; }
+
+    /* Reference button snow: flakes sit above the icy button surface, never over its label. */
+    .btn-snow-layer { z-index:2 !important; border-radius:inherit; clip-path:none; }
+    .btn-flake { will-change:transform,opacity; }
+    button > span:not(.btn-snow-layer), a.btn > span:not(.btn-snow-layer) { position:relative; z-index:3; }
+
+    @media (max-width:620px) {
+      .registration-gift-top { align-items:flex-start; }
+      .registration-gift-scene { gap:6px; padding-right:0; }
+      .registration-gift-scene .gift-box-3d.g-1 { transform:scale(.88); transform-origin:bottom right; }
+      .registration-gift-scene .gift-box-3d.g-2 { transform:scale(.88); transform-origin:bottom center; }
+      .registration-gift-scene .gift-box-3d.g-3 { transform:scale(.88); transform-origin:bottom left; }
+      .registration-gift-list { grid-template-columns:1fr; }
+      .registration-gift-list .bonus-choice { min-height:0; }
+      .cookie-consent-banner { left:8px; right:8px; bottom:8px; width:calc(100% - 16px); padding:13px; gap:11px; }
+      .cookie-consent-copy { flex-basis:100%; }
+      .cookie-consent-title { flex-wrap:wrap; }
+      .cookie-consent-actions { width:100%; justify-content:space-between; }
+      .legal-links button { flex:1 1 145px; }
+    }
+
 </style>
 </head>
 <body>
@@ -3014,8 +3121,12 @@
     </div>
   </div>
   <div class="cookie-consent-banner" id="cookieConsentBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookie">
-    <p>Сайт использует необходимые cookie и локальное хранилище браузера для сессии, избранного и настроек. Рекламные cookie и сторонняя аналитика этим интерфейсом не включены. <button type="button" class="inline-legal-button" data-legal-open="cookies">Подробнее</button></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" id="cookieConsentOk">Понятно</button></div>
+    <div class="cookie-consent-copy">
+      <div class="cookie-consent-title"><span class="cookie-consent-orb" aria-hidden="true"></span><span>Ваши настройки конфиденциальности</span><span class="cookie-consent-tag">PITSTOP MX</span></div>
+      <p>Сайт использует необходимые cookie и локальное хранилище для авторизации, избранного и настроек. Рекламные cookie и сторонняя аналитика в этой сборке не включены.</p>
+      <div class="cookie-consent-links"><button type="button" class="inline-legal-button" data-legal-open="cookies">Подробнее о cookie</button><button type="button" class="inline-legal-button" data-legal-open="privacy">Политика конфиденциальности</button></div>
+    </div>
+    <div class="cookie-consent-actions"><span class="cookie-consent-required">Только необходимые</span><button class="btn btn-primary cookie-consent-accept" type="button" id="cookieConsentOk"><span>Понятно</span></button></div>
   </div>
   <canvas id="snowfallCanvas" aria-hidden="true"></canvas>
 
@@ -3297,9 +3408,26 @@
 
       <div id="profileGuestView">
         <div class="info-box" style="margin-bottom:12px;">
-          <strong>Вход в профиль</strong>
-          <p style="margin:6px 0 0;">Нажмите кнопку и подтвердите вход в Telegram. Профиль создастся автоматически — телефон и пароль для регистрации не нужны. Старый email-профиль можно привязать, чтобы сохранить существующие заявки.</p>
+          <strong>Вход или регистрация через Telegram</strong>
+          <p style="margin:6px 0 0;">Сначала выберите приветственный подарок, затем подтвердите вход через Telegram. Профиль создастся автоматически — телефон и пароль для регистрации не нужны. Если аккаунт уже есть, выбор подарка останется сохранённым.</p>
         </div>
+        <section class="registration-gift-panel" id="registrationGiftPicker" aria-labelledby="registrationGiftTitle">
+          <div class="registration-gift-top">
+            <div class="registration-gift-copy">
+              <div class="registration-gift-kicker"><span class="registration-gift-kicker-dot"></span> PITSTOP MX • WELCOME BONUS</div>
+              <h3 id="registrationGiftTitle">Выберите подарок к первой покупке</h3>
+              <p>Один подарок на аккаунт. Выбранный вариант автоматически предложим при первой брони.</p>
+            </div>
+            <div class="bonus-gift-scene registration-gift-scene" aria-hidden="true">
+              <div class="gift-box-3d g-1"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+              <div class="gift-box-3d g-2"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+              <div class="gift-box-3d g-3"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow"></span></div>
+            </div>
+          </div>
+          <div class="bonus-list registration-gift-list" id="registrationGiftChoices" role="radiogroup" aria-label="Выбор приветственного подарка"></div>
+          <div class="registration-gift-footnote"><span aria-hidden="true">✦</span> Выбор сохранится в этом браузере. Право на подарок и его наличие подтвердятся после входа и оформления первой брони.</div>
+          <div class="registration-gift-status" id="registrationGiftStatus" aria-live="polite"></div>
+        </section>
         <div class="rev-box" style="margin:12px 0;border-color:rgba(192,132,252,.42);">
           <label class="work-check-toggle" style="align-items:flex-start;">
             <input id="profileLegalConsent" type="checkbox" required />
@@ -7338,12 +7466,55 @@
       let telegramLoginBusy = false;
       let telegramSdkPromise = null;
 
+      const WELCOME_GIFT_PREF_KEY = 'pitstop_welcome_gift_pref_v1';
       const WELCOME_GIFTS = Object.freeze({
-        grips: { title: 'Комплект грипс', desc: 'Подарочный комплект грипс для руля.', badge: 'Грипсы', cls: 'b-grips' },
-        strap: { title: 'Резинка держателя телефона', desc: 'Резинка для держателя телефона на сиденье.', badge: 'Аксессуар', cls: 'b-strap' },
-        oil: { title: 'Моторное масло', desc: 'Подарок для бензиновой техники; для электробайка не применяется.', badge: 'Расходник', cls: 'b-oil' },
-        chain: { title: 'Приводная цепь', desc: 'Подарочная приводная цепь подходящего размера.', badge: 'Запчасть', cls: 'b-chain' }
+        grips: { title: 'Грипсы в комплекте', desc: 'Мягкие кроссовые / стант-грипсы к рулю при выдаче байка.', badge: 'ХВАТ • ПОДАРОК', cls: 'b-grips' },
+        strap: { title: 'Резинка для держателя телефона на сидушку', desc: 'Фиксация смартфона или камеры во время поездки.', badge: 'СТАНТ • АКСЕССУАР', cls: 'b-strap' },
+        oil: { title: 'Литр масла 10W-40', desc: 'Подарок для бензинового двигателя; для электробайка не применяется.', badge: 'МОТОР • 1 Л', cls: 'b-oil' },
+        chain: { title: 'Смазка цепи', desc: 'Уход за цепью и звёздами, защита от грязи и влаги.', badge: 'ПРИВОД • УХОД', cls: 'b-chain' }
       });
+
+      function getPreferredWelcomeGiftCode() {
+        try {
+          const saved = localStorage.getItem(WELCOME_GIFT_PREF_KEY) || 'grips';
+          return Object.prototype.hasOwnProperty.call(WELCOME_GIFTS, saved) ? saved : 'grips';
+        } catch (_) { return 'grips'; }
+      }
+
+      function savePreferredWelcomeGiftCode(code) {
+        const safeCode = Object.prototype.hasOwnProperty.call(WELCOME_GIFTS, String(code || '')) ? String(code) : 'grips';
+        try { localStorage.setItem(WELCOME_GIFT_PREF_KEY, safeCode); } catch (_) {}
+        return safeCode;
+      }
+
+      function renderRegistrationGiftPicker() {
+        const choices = document.getElementById('registrationGiftChoices');
+        const status = document.getElementById('registrationGiftStatus');
+        if (!choices) return;
+        const selected = getPreferredWelcomeGiftCode();
+        choices.innerHTML = Object.entries(WELCOME_GIFTS).map(([code, gift]) => `
+          <label class="bonus-choice ${selected === code ? 'is-selected' : ''}" data-register-gift="${escapeHtml(code)}">
+            <input type="radio" name="registrationWelcomeGift" value="${escapeHtml(code)}" ${selected === code ? 'checked' : ''} />
+            <div class="bonus-card-head"><span class="bonus-badge ${escapeHtml(gift.cls)}">${escapeHtml(gift.badge)}</span><span class="bonus-check">${selected === code ? 'Выбрано' : 'Выбрать'}</span></div>
+            <div class="bonus-title">${escapeHtml(gift.title)}</div>
+            <div class="bonus-desc">${escapeHtml(gift.desc)}</div>
+          </label>`).join('');
+        if (status) status.textContent = `Ваш выбор: ${WELCOME_GIFTS[selected].title}`;
+        if (choices.dataset.bound === '1') return;
+        choices.dataset.bound = '1';
+        choices.addEventListener('change', (event) => {
+          const radio = event.target?.closest?.('input[name="registrationWelcomeGift"]');
+          if (!radio) return;
+          const next = savePreferredWelcomeGiftCode(radio.value);
+          choices.querySelectorAll('[data-register-gift]').forEach((card) => {
+            const isSelected = card.getAttribute('data-register-gift') === next;
+            card.classList.toggle('is-selected', isSelected);
+            const check = card.querySelector('.bonus-check');
+            if (check) check.textContent = isSelected ? 'Выбрано' : 'Выбрать';
+          });
+          if (status) status.textContent = `Отлично! Подарок «${WELCOME_GIFTS[next].title}» выбран и сохранён.`;
+        });
+      }
 
       function setTelegramLoginStatus(message, isError = false) {
         ['telegramLoginStatus', 'telegramLinkStatus'].forEach((id) => {
@@ -7427,7 +7598,7 @@
             </div>
             <p style="font-size:11.5px;color:var(--muted);margin:7px 0 4px;">Выберите один подарок за раннюю регистрацию. Выбор сохраняется в этом браузере и автоматически подставится в первую бронь. Сам подарок закрепляется только при подтверждённой броне.</p>
             <div class="bonus-list" id="profileGiftChoices">
-              ${Object.entries(WELCOME_GIFTS).map(([code, gift]) => `<label class="bonus-choice ${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'is-selected' : ''}" data-gift-select="${escapeHtml(code)}"><input type="radio" name="profileWelcomeGift" value="${escapeHtml(code)}" ${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'checked' : ''}><div class="bonus-card-head"><span class="bonus-badge ${escapeHtml(gift.cls)}">${escapeHtml(gift.badge)}</span><span class="bonus-check">${localStorage.getItem('pitstop_welcome_gift_pref_v1') === code ? 'Выбрано' : 'Выбрать'}</span></div><div class="bonus-title">${escapeHtml(gift.title)}</div><div class="bonus-desc">${escapeHtml(gift.desc)}</div></label>`).join('')}
+              ${Object.entries(WELCOME_GIFTS).map(([code, gift]) => `<label class="bonus-choice ${getPreferredWelcomeGiftCode() === code ? 'is-selected' : ''}" data-gift-select="${escapeHtml(code)}"><input type="radio" name="profileWelcomeGift" value="${escapeHtml(code)}" ${getPreferredWelcomeGiftCode() === code ? 'checked' : ''}><div class="bonus-card-head"><span class="bonus-badge ${escapeHtml(gift.cls)}">${escapeHtml(gift.badge)}</span><span class="bonus-check">${getPreferredWelcomeGiftCode() === code ? 'Выбрано' : 'Выбрать'}</span></div><div class="bonus-title">${escapeHtml(gift.title)}</div><div class="bonus-desc">${escapeHtml(gift.desc)}</div></label>`).join('')}
             </div>
             <div style="font-size:10.5px;color:#93c5fd;">Подарок не считается выданным только из-за выбора в профиле. Условия акции и наличие подтверждаются в заказе.</div>`;
         } else {
@@ -7440,7 +7611,7 @@
             profileEl.addEventListener('change', (event) => {
               const radio = event.target?.closest?.('input[name="profileWelcomeGift"]');
               if (!radio) return;
-              try { localStorage.setItem('pitstop_welcome_gift_pref_v1', radio.value); } catch (_) {}
+              savePreferredWelcomeGiftCode(radio.value);
               profileEl.querySelectorAll('[data-gift-select]').forEach((card) => {
                 const selected = card.getAttribute('data-gift-select') === radio.value;
                 card.classList.toggle('is-selected', selected);
@@ -7471,11 +7642,11 @@
           </div>
         `;
         const giftSelect = document.getElementById('bookingBonusGift');
-        const preferredGift = localStorage.getItem('pitstop_welcome_gift_pref_v1') || '';
+        const preferredGift = getPreferredWelcomeGiftCode();
         if (giftSelect && choices.includes(preferredGift)) giftSelect.value = preferredGift;
         giftSelect?.addEventListener('change', () => {
           if (giftSelect.value) {
-            try { localStorage.setItem('pitstop_welcome_gift_pref_v1', giftSelect.value); } catch (_) {}
+            savePreferredWelcomeGiftCode(giftSelect.value);
           }
         });
       }
@@ -7622,6 +7793,7 @@ await restoreProfileSession();
         if (regErr) regErr.style.display = 'none';
         if (loginErr) loginErr.style.display = 'none';
         switchProfileAuthTab(state.profile?.verified ? 'login' : defaultTab);
+        renderRegistrationGiftPicker();
         renderProfileModalContent();
         openModal('profileModal');
         if (!state.profile?.verified) mountTelegramLoginWidget('telegramLoginContainer');
@@ -11251,240 +11423,232 @@ await restoreProfileSession();
 
       function initSnowfall() {
         const canvas = document.getElementById('snowfallCanvas');
-        const ctx = canvas?.getContext('2d');
-        if (!canvas || !ctx) return;
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const isMobileViewport = () => window.innerWidth <= 768;
-        let width = (canvas.width = window.innerWidth);
-        let height = (canvas.height = window.innerHeight);
-        const targetFlakeCount = reducedMotion ? 20 : (isMobileViewport() ? 28 : Math.min(80, Math.max(40, Math.floor(width / 20))));
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
         const flakes = [];
-        const buttonFlakeMap = new WeakMap();
-        const activeButtons = new Set();
-        const refillScheduled = new WeakSet();
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+        const flakeCount = Math.min(90, Math.max(36, Math.floor((width * height) / 22000)));
+        let siteSnowRaf = 0;
+        let isSnowRunning = false;
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          if (canvas) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            if (ctx) {
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+          }
+        }
 
         function createFlake(randomY = true) {
-          const r = 1.4 + Math.random() * 2.2;
           return {
             x: Math.random() * width,
             y: randomY ? Math.random() * height : -10 - Math.random() * 40,
-            r,
-            vy: (reducedMotion ? 0.35 : 0.72 + Math.random() * 1.05) * (0.75 + r * 0.14),
-            vx: (Math.random() - 0.5) * 0.42,
-            phase: Math.random() * Math.PI * 2,
-            swaySpeed: 0.012 + Math.random() * 0.015,
-            swayAmp: 0.35 + Math.random() * 0.6,
-            bucket: Math.floor(Math.random() * 3)
+            r: 1.4 + Math.random() * 2.8,
+            vy: 0.75 + Math.random() * 1.45,
+            vx: -0.45 + Math.random() * 0.9,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.012 + Math.random() * 0.02,
+            alpha: 0.35 + Math.random() * 0.55
           };
         }
-        for (let i = 0; i < targetFlakeCount; i++) flakes.push(createFlake(true));
 
-        function isBtnInOpenTree(btn) {
-          return !!btn && btn.isConnected && !btn.closest('.modal:not(.open)');
+        resizeCanvas();
+        for (let i = 0; i < flakeCount; i++) {
+          flakes.push(createFlake(true));
         }
+        window.addEventListener('resize', resizeCanvas);
 
-        function ensureButtonLayer(btn) {
+        function stepSiteSnow() {
+          if (!isSnowRunning || document.hidden || prefersReducedMotion) return;
+          try {
+            if (ctx && canvas) {
+              ctx.clearRect(0, 0, width, height);
+              for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                f.swayPhase += f.swaySpeed;
+                f.x += f.vx + Math.sin(f.swayPhase) * 0.45;
+                f.y += f.vy;
+
+                if (f.y > height + 12) {
+                  flakes[i] = createFlake(false);
+                  continue;
+                }
+                if (f.x < -12) f.x = width + 12;
+                if (f.x > width + 12) f.x = -12;
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(3)})`;
+                ctx.fill();
+              }
+            }
+          } catch (err) {
+            // Keep animation loop resilient
+          }
+          siteSnowRaf = requestAnimationFrame(stepSiteSnow);
+        }
+        const startSiteSnow = () => {
+          if (prefersReducedMotion || document.hidden || isSnowRunning) return;
+          isSnowRunning = true;
+          siteSnowRaf = requestAnimationFrame(stepSiteSnow);
+        };
+        const stopSiteSnow = () => {
+          isSnowRunning = false;
+          if (siteSnowRaf) cancelAnimationFrame(siteSnowRaf);
+          siteSnowRaf = 0;
+          if (ctx) ctx.clearRect(0, 0, width, height);
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopSiteSnow();
+          else startSiteSnow();
+        });
+        startSiteSnow();
+
+        const buttonFlakeMap = new WeakMap();
+
+        function ensureButtonSnow(btn) {
+          if (!(btn instanceof HTMLElement)) return null;
+          if (btn.closest('#snowfallCanvas')) return null;
+          let entry = buttonFlakeMap.get(btn);
+          if (entry && btn.contains(entry.layer)) return entry;
+
           let layer = btn.querySelector(':scope > .btn-snow-layer');
           if (!layer) {
             layer = document.createElement('span');
             layer.className = 'btn-snow-layer';
             layer.setAttribute('aria-hidden', 'true');
             btn.appendChild(layer);
+          } else {
+            layer.innerHTML = '';
           }
-          return layer;
+
+          const rect = btn.getBoundingClientRect();
+          const btnW = Math.max(40, rect.width || btn.offsetWidth || 90);
+          const count = Math.min(18, Math.max(7, Math.floor(btnW / 13)));
+          const items = [];
+
+          for (let i = 0; i < count; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'btn-flake';
+            const size = 1.8 + Math.pow(Math.random(), 1.6) * 2.8;
+            const t = i / Math.max(1, count - 1);
+            const leftPct = 4 + t * 92 + (Math.random() - 0.5) * 4;
+            const edgeFactor = 1 - Math.abs(t - 0.5) * 1.4;
+            const settledTop = 1 + Math.random() * (3.5 + Math.max(0, edgeFactor) * 3.5);
+            dot.style.width = `${size.toFixed(1)}px`;
+            dot.style.height = `${(size * (0.85 + Math.random() * 0.25)).toFixed(1)}px`;
+            dot.style.left = `${Math.max(3, Math.min(95, leftPct)).toFixed(1)}%`;
+            dot.style.top = `${settledTop.toFixed(1)}px`;
+            dot.style.opacity = String((0.48 + Math.random() * 0.48).toFixed(2));
+            layer.appendChild(dot);
+
+            items.push({
+              el: dot,
+              settledTop,
+              y: settledTop,
+              xOffset: 0,
+              drift: Math.random() * Math.PI * 2,
+              vx: (Math.random() - 0.5) * 1.1,
+              vy: 1.15 + Math.random() * 1.45,
+              falling: false,
+              respawnTimer: 0
+            });
+          }
+
+          entry = { layer, items, rafId: null };
+          buttonFlakeMap.set(btn, entry);
+          return entry;
         }
 
-        function clearButtonSnow(btn) {
-          const list = buttonFlakeMap.get(btn) || [];
-          list.forEach((f) => f.el?.remove());
-          buttonFlakeMap.delete(btn);
-          btn.querySelector(':scope > .btn-snow-layer')?.remove();
+        function refreshAllButtonsSnow() {
+          document.querySelectorAll('button, a.btn').forEach((el) => {
+            ensureButtonSnow(el);
+          });
         }
+        // Keep the existing modal hook working when a modal becomes visible.
+        window.refreshSnowCapsNow = refreshAllButtonsSnow;
 
-        function attachSnowToButton(btn, xRatio, size = 3, alpha = 0.95) {
-          if (!isBtnInOpenTree(btn)) return;
-          const innerW = Number(btn._snowW) || btn.clientWidth;
-          const innerH = Number(btn._snowH) || btn.clientHeight;
-          if (innerW < 12 || innerH < 12) return;
-          let list = buttonFlakeMap.get(btn);
-          if (!list) { list = []; buttonFlakeMap.set(btn, list); }
-          const maxCap = isMobileViewport() ? 7 : 14;
-          if (list.filter((f) => !f.falling).length >= maxCap) return;
-          const layer = ensureButtonLayer(btn);
-          const el = document.createElement('span');
-          el.className = 'btn-flake';
-          const flakeSize = Math.max(2.4, Math.min(4.2, size * 1.12));
-          el.style.width = `${flakeSize.toFixed(1)}px`;
-          el.style.height = `${flakeSize.toFixed(1)}px`;
-          el.style.opacity = String(Math.min(0.96, alpha + 0.15));
-          const padX = Math.max(2, Math.min(8, innerW * 0.08));
-          const minX = padX;
-          const maxX = Math.max(minX + 1, innerW - flakeSize - padX);
-          const startX = Math.max(minX, Math.min(maxX, innerW * Math.max(.05, Math.min(.95, xRatio)) - flakeSize * .5));
-          const maxCapY = Math.max(1.5, Math.min(6, innerH * .24 - flakeSize));
-          const topCapY = 1.5 + Math.random() * Math.max(.5, maxCapY - 1.5);
-          const bottomY = Math.max(topCapY + 2, innerH - flakeSize - 1.5);
-          el.style.transform = `translate3d(${startX.toFixed(1)}px,${topCapY.toFixed(1)}px,0)`;
-          layer.appendChild(el);
-          list.push({ el, x: startX, y: topCapY, topCapY, bottomY, minX, maxX,
-            vx: (Math.random() - .5) * .45, vy: 1.3 + Math.random() * 1.4,
-            falling: false, life: 0, maxLife: 60 });
-        }
+        function dropButtonSnow(btn) {
+          if (prefersReducedMotion) return;
+          const entry = ensureButtonSnow(btn);
+          if (!entry) return;
+          const btnH = Math.max(30, btn.getBoundingClientRect().height || btn.offsetHeight || 38);
 
-        function fillButtonSnow(btn) {
-          if (!isBtnInOpenTree(btn)) return;
-          const w = Number(btn._snowW) || btn.clientWidth;
-          if (w < 12 || btn.clientHeight < 12) return;
-          const list = buttonFlakeMap.get(btn) || [];
-          const standing = list.filter((f) => !f.falling).length;
-          const maxCap = isMobileViewport() ? 7 : 14;
-          const target = Math.max(1, Math.min(maxCap, Math.floor(w / (isMobileViewport() ? 22 : 15))));
-          const missing = Math.max(0, target - standing);
-          for (let i = 0; i < missing; i++) attachSnowToButton(btn, (i + .5) / Math.max(1, missing), 2.6 + Math.random() * 1.2, .95);
-        }
-
-        function scheduleButtonRefill(btn) {
-          if (refillScheduled.has(btn)) return;
-          refillScheduled.add(btn);
-          window.setTimeout(() => {
-            refillScheduled.delete(btn);
-            if (btn.isConnected && !document.hidden) fillButtonSnow(btn);
-          }, reducedMotion ? 100 : 1400);
-        }
-
-        function triggerButtonSnowDrop(btn) {
-          const target = btn?.closest?.('button, a.btn') || btn;
-          if (!isBtnInOpenTree(target)) return;
-          if (!buttonFlakeMap.get(target)?.length) fillButtonSnow(target);
-          const list = buttonFlakeMap.get(target) || [];
-          if (reducedMotion) return; // respect the operating-system motion preference
-          list.forEach((item) => {
+          entry.items.forEach((item, idx) => {
             item.falling = true;
-            item.y = Math.max(item.topCapY, item.y);
-            item.vx = (Math.random() - .5) * .5;
-            item.vy = 1.2 + Math.random() * 1.4;
-            item.life = 0;
-            item.maxLife = 50 + Math.floor(Math.random() * 25);
+            item.y = item.settledTop;
+            item.xOffset = 0;
+            item.drift = Math.random() * Math.PI * 2;
+            item.vx = (Math.random() - 0.5) * 0.95;
+            item.vy = 1.2 + Math.random() * 1.35;
+            item.respawnTimer = 28 + idx * 4 + Math.floor(Math.random() * 14);
           });
-          if (list.length) activeButtons.add(target);
-          scheduleButtonRefill(target);
-        }
 
-        function updateFallingButtonSnow() {
-          activeButtons.forEach((btn) => {
-            const list = buttonFlakeMap.get(btn);
-            if (!list || !btn.isConnected) { activeButtons.delete(btn); return; }
-            for (let i = list.length - 1; i >= 0; i--) {
-              const item = list[i];
-              if (!item.falling) continue;
-              item.life++;
-              item.x += item.vx;
-              if (item.x < item.minX) { item.x = item.minX; item.vx = Math.abs(item.vx); }
-              else if (item.x > item.maxX) { item.x = item.maxX; item.vx = -Math.abs(item.vx); }
-              item.y += item.vy;
-              item.vy += .06;
-              const progress = Math.min(1, item.life / Math.max(1, item.maxLife));
-              item.el.style.transform = `translate3d(${item.x.toFixed(1)}px,${item.y.toFixed(1)}px,0)`;
-              item.el.style.opacity = Math.max(0, .96 * (1 - progress)).toFixed(2);
-              if (item.y >= item.bottomY || item.life >= item.maxLife) {
-                item.el.remove();
-                list.splice(i, 1);
+          if (entry.rafId) return;
+
+          function animateDrop() {
+            let anyActive = false;
+            entry.items.forEach((item) => {
+              if (item.falling) {
+                anyActive = true;
+                item.drift += 0.14;
+                item.y += item.vy;
+                item.vy = Math.min(4.2, item.vy + 0.075);
+                item.xOffset += item.vx + Math.sin(item.drift) * 0.35;
+                item.el.style.transform = `translate3d(${item.xOffset.toFixed(1)}px, ${(item.y - item.settledTop).toFixed(1)}px, 0)`;
+                item.el.style.opacity = String(Math.max(0, 0.92 * (1 - (item.y - item.settledTop) / Math.max(26, btnH + 12))));
+
+                if (item.y > btnH + 14) {
+                  item.falling = false;
+                  item.el.style.opacity = '0';
+                }
+              } else if (item.respawnTimer > 0) {
+                anyActive = true;
+                item.respawnTimer -= 1;
+                if (item.respawnTimer <= 0) {
+                  item.y = item.settledTop;
+                  item.xOffset = 0;
+                  item.el.style.transform = 'translate3d(0px, -10px, 0)';
+                  item.el.style.opacity = '0.78';
+                  requestAnimationFrame(() => {
+                    item.el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease-out';
+                    item.el.style.transform = 'translate3d(0px, 0px, 0)';
+                  });
+                  setTimeout(() => {
+                    item.el.style.transition = '';
+                  }, 580);
+                }
               }
+            });
+
+            if (anyActive) {
+              entry.rafId = requestAnimationFrame(animateDrop);
+            } else {
+              entry.rafId = null;
             }
-            if (!list.some((f) => f.falling)) activeButtons.delete(btn);
-          });
-        }
-
-        // Observe once, then react only to buttons that enter the viewport or are inserted later.
-        // No periodic document-wide querySelectorAll / layout measurement loop.
-        const intersectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) fillButtonSnow(entry.target);
-          });
-        }, { rootMargin: '40px' }) : null;
-
-        const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver((entries) => {
-          entries.forEach((entry) => {
-            const btn = entry.target;
-            const w = entry.contentRect.width;
-            const h = entry.contentRect.height;
-            if (btn._snowW && (Math.abs(btn._snowW - w) > 12 || Math.abs(btn._snowH - h) > 12)) clearButtonSnow(btn);
-            btn._snowW = w;
-            btn._snowH = h;
-            if (!intersectionObserver) fillButtonSnow(btn);
-          });
-        }) : null;
-
-        function observeButton(btn) {
-          if (!(btn instanceof Element) || !btn.matches('button, a.btn')) return;
-          if (btn.classList.contains('btn-snow-layer') || btn.closest('.btn-snow-layer')) return;
-          intersectionObserver?.observe(btn);
-          resizeObserver?.observe(btn);
-          if (!intersectionObserver && !resizeObserver) {
-            btn._snowW = btn.clientWidth;
-            btn._snowH = btn.clientHeight;
-            fillButtonSnow(btn);
           }
+
+          entry.rafId = requestAnimationFrame(animateDrop);
         }
 
-        function observeAddedNode(node) {
-          if (!(node instanceof Element) || node.classList.contains('btn-snow-layer') || node.closest('.btn-snow-layer')) return;
-          if (node.matches('button, a.btn')) observeButton(node);
-          node.querySelectorAll?.('button, a.btn').forEach(observeButton);
-        }
+        refreshAllButtonsSnow();
 
-        document.querySelectorAll('button, a.btn').forEach(observeButton);
-        if ('MutationObserver' in window && document.body) {
-          const mutationObserver = new MutationObserver((records) => {
-            records.forEach((record) => record.addedNodes.forEach(observeAddedNode));
-          });
-          mutationObserver.observe(document.body, { childList: true, subtree: true });
-        }
+        const observer = new MutationObserver(() => {
+          refreshAllButtonsSnow();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
 
-        document.addEventListener('pointerdown', (event) => {
-          if (!(event.target instanceof Element)) return;
-          const btn = event.target.closest('button, a.btn');
-          if (btn) triggerButtonSnowDrop(btn);
+        document.addEventListener('pointerdown', (e) => {
+          const btn = e.target.closest('button, a.btn');
+          if (btn) dropButtonSnow(btn);
         }, { passive: true });
-
-        window.refreshSnowCapsNow = () => {
-          document.querySelectorAll('.modal.open button, .modal.open a.btn').forEach(observeButton);
-        };
-
-        window.addEventListener('resize', () => {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        }, { passive: true });
-
-        const bucketAlphas = ['rgba(240,248,255,.48)', 'rgba(240,248,255,.68)', 'rgba(240,248,255,.88)'];
-        function step() {
-          if (!document.hidden) {
-            ctx.clearRect(0, 0, width, height);
-            for (let b = 0; b < 3; b++) {
-              ctx.beginPath();
-              ctx.fillStyle = bucketAlphas[b];
-              for (let i = 0; i < flakes.length; i++) {
-                const f = flakes[i];
-                if (f.bucket !== b) continue;
-                f.phase += f.swaySpeed;
-                f.x += f.vx + Math.sin(f.phase) * f.swayAmp * .35;
-                f.y += f.vy;
-                if (f.x < -10) f.x = width + 10;
-                if (f.x > width + 10) f.x = -10;
-                if (f.y > height + 12) { flakes[i] = createFlake(false); continue; }
-                ctx.moveTo(f.x + f.r, f.y);
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              }
-              ctx.fill();
-            }
-            updateFallingButtonSnow();
-          }
-          requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
       }
-
 
 
       // === PITSTOP MX: privacy, reviews, cookie notice and legal dialogs ===
