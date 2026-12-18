@@ -2758,22 +2758,6 @@
       margin-top: 6px;
     }
 
-    .dkp-sheet {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(9, 12, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #e5e7eb;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
     @media (max-width: 620px) {
       .dkp-checklist-grid {
         grid-template-columns: 1fr;
@@ -3088,8 +3072,6 @@
       text-align:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 4px 10px rgba(0,0,0,.15) !important;
       cursor:pointer; transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
     }
-    .inline-legal-button::before, .inline-legal-button::after,
-    .legal-links button::before, .legal-links button::after { display:none !important; content:none !important; }
     .inline-legal-button:hover, .legal-links button:hover {
       transform:translateY(-1px); border-color:rgba(216,180,254,.78) !important;
       background:linear-gradient(135deg,rgba(126,34,206,.38),rgba(37,24,58,.65)) !important;
@@ -3164,6 +3146,14 @@
     .admin-review-status.is-rejected { color:#fca5a5; border-color:rgba(248,113,113,.4); background:rgba(239,68,68,.12); }
     .admin-review-card { margin:8px 0; }
     .admin-review-card .review-photo-preview { max-width:220px; max-height:150px; object-fit:cover; border-radius:9px; border:1px solid var(--glass-border); }
+    .admin-review-edit { margin-top:9px; padding:9px 10px; border:1px solid rgba(192,132,252,.28); border-radius:10px; background:rgba(88,28,135,.10); }
+    .admin-review-edit summary { cursor:pointer; color:#d8b4fe; font-size:11.5px; font-weight:700; }
+    .admin-review-edit .review-edit-fields { display:grid; grid-template-columns: minmax(0,1fr) 110px; gap:8px; margin-top:9px; }
+    .admin-review-edit .review-edit-fields textarea { grid-column:1/-1; min-height:82px; resize:vertical; }
+    .admin-review-edit label { display:grid; gap:4px; color:var(--muted); font-size:10px; }
+    .admin-review-edit input, .admin-review-edit select, .admin-review-edit textarea { font-size:12px; padding:8px 9px; }
+    .admin-review-sync-note { margin:8px 0; padding:8px 10px; border:1px solid rgba(96,165,250,.28); border-radius:9px; background:rgba(37,99,235,.08); color:#bfdbfe; font-size:10.5px; }
+    .admin-review-card.is-saving { opacity:.62; pointer-events:none; }
     @media (max-width:620px) {
       #welcomeGiftBanner { align-items:flex-start; }
       #welcomeGiftBanner .btn { width:100%; }
@@ -3172,6 +3162,358 @@
       .admin-review-toolbar .admin-review-actions { width:100%; }
       .admin-review-toolbar .admin-review-actions .btn { flex:1 1 140px; }
     }
+
+/* ===== PITSTOP MX commercial polish v2026.12 ===== */
+    :root { --control-glow: 0 9px 22px rgba(0,0,0,.32), 0 0 12px rgba(186,230,253,.12), inset 0 1px 0 rgba(255,255,255,.52), inset 0 0 12px rgba(186,230,253,.2); }
+
+    /* One recognizable interaction language across primary, secondary and navigation controls. */
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x),
+    a.btn, .nav-btn {
+      position:relative; isolation:isolate; overflow:hidden; transform:translate3d(0,0,0);
+      transition:transform .26s cubic-bezier(.22,1,.36,1), border-color .26s ease, box-shadow .26s ease, filter .26s ease;
+      box-shadow:var(--control-glow);
+      -webkit-tap-highlight-color:transparent;
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x)::before,
+    a.btn::before, .nav-btn::before {
+      content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none;
+      background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.36),transparent 40%),
+        linear-gradient(120deg,rgba(255,255,255,.18),rgba(186,230,253,.05) 42%,transparent 68%,rgba(255,255,255,.16));
+      border:1px solid rgba(224,242,254,.24); opacity:.92; transition:opacity .25s ease;
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x)::after,
+    a.btn::after, .nav-btn::after {
+      content:""; position:absolute; left:9%; right:9%; top:0; height:2px; z-index:2; border-radius:999px; pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.88),rgba(186,230,253,.92),rgba(255,255,255,.88),transparent);
+      opacity:.8; filter:blur(.2px);
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x) > *,
+    a.btn > *, .nav-btn > * { position:relative; z-index:4; }
+    @media (hover:hover) {
+      button:not(:disabled):not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x):hover,
+      a.btn:hover, .nav-btn:hover {
+        transform:translate3d(0,-2px,0); border-color:rgba(224,242,254,.58);
+        box-shadow:0 13px 27px rgba(0,0,0,.4),0 0 17px rgba(186,230,253,.3),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 15px rgba(186,230,253,.28);
+        filter:brightness(1.055);
+      }
+      button:not(:disabled):not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x):hover::before,
+      a.btn:hover::before, .nav-btn:hover::before { opacity:1; }
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.close-x):active,
+    a.btn:active, .nav-btn:active { transform:translate3d(0,0,0) scale(.985); transition-duration:.09s; }
+    button:disabled, a.btn[aria-disabled="true"] { cursor:not-allowed; filter:saturate(.55); }
+    .brand { padding:4px 11px 4px 5px; gap:7px; }
+    .brand-icon { width:38px; height:38px; }
+    .brand-icon .logo-bike-rig { width:34px; height:34px; }
+    .brand-icon .logo-bike-rig svg { width:34px; height:34px; }
+    .brand-title { font-size:14.5px; }
+    .brand-sub { font-size:9.5px; margin-top:0; }
+    .nav-wrap { padding:6px 0; gap:8px; }
+    .nav-pills { padding:8px 9px; margin:-6px -9px; scroll-padding-inline:9px; gap:6px; }
+    .nav-btn { min-height:33px; }
+
+    /* Align all CTA controls in the buyout / trade-in group. */
+    .sell-action-buttons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; align-items:stretch; }
+    .sell-action-buttons > .btn { width:100%; min-width:0; min-height:44px; height:44px; padding:0 12px !important; display:inline-flex; align-items:center; justify-content:center; text-align:center; font-size:12.5px !important; white-space:normal; }
+    .order-completion-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .order-completion-actions .btn { min-height:40px; }
+
+    /* Cards: keep useful facts but remove excess vertical whitespace. */
+    .catalog-grid { align-items:stretch; }
+    .bike-card { gap:9px; padding:12px; }
+    .bike-card .slider { aspect-ratio:16/9; }
+    .bike-card .specs-2x2 { gap:7px; }
+    .bike-card .spec-cell { padding:8px 9px; }
+    .bike-card .spec-v { font-size:11.5px; line-height:1.32; }
+    .bike-card .rev-box { padding:8px 10px; font-size:10.8px; }
+    .bike-card .work-checklist { gap:4px; margin-top:6px; }
+    .bike-card .work-check-item { padding:4px 6px; font-size:10px; line-height:1.25; }
+    .bike-card .bike-defects-inline { margin-top:6px; padding:6px 8px; font-size:10.2px; }
+    .bike-card .price-row { margin-top:0; }
+    .bike-card .card-btns { gap:6px; }
+    .bike-card .card-btns .btn { min-height:36px; padding:7px 8px; font-size:11.5px; }
+    .bike-card .price-main { font-size:20px; }
+
+    /* Recently viewed cards respond like product cards. */
+    .history-card { min-width:0; border:1px solid var(--glass-border); border-radius:var(--radius); padding:12px; background:var(--panel); box-shadow:var(--shadow-card); transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease,background .28s ease; }
+    .history-thumb { overflow:hidden; }
+    .history-thumb img { transition:transform .45s cubic-bezier(.22,1,.36,1),filter .3s ease; }
+    @media (hover:hover) {
+      .history-card:hover { transform:translateY(-4px); border-color:rgba(192,132,252,.55); box-shadow:0 23px 42px rgba(0,0,0,.48),0 0 18px rgba(168,85,247,.12); background:linear-gradient(145deg,rgba(31,25,48,.84),rgba(18,23,34,.9)); }
+      .history-card:hover .history-thumb img { transform:scale(1.055); filter:saturate(1.08); }
+    }
+    .history-card .btn { min-height:36px; }
+
+    /* Week bike gets the same watermark overlay as catalogue imagery. */
+    .bw-img::after { content:"PITSTOP MX • ORIGINAL"; position:absolute; z-index:4; left:-12%; top:48%; width:124%; text-align:center; transform:rotate(-18deg); pointer-events:none; user-select:none; color:rgba(255,255,255,.52); font-size:clamp(10px,1.3vw,16px); font-weight:900; letter-spacing:.16em; text-shadow:0 1px 5px rgba(0,0,0,.85); white-space:nowrap; mix-blend-mode:screen; }
+    .bw-img::before { content:""; position:absolute; inset:0; z-index:3; pointer-events:none; background:repeating-linear-gradient(135deg,transparent 0 82px,rgba(255,255,255,.018) 83px 84px); }
+    .bw-img img { position:relative; z-index:0; }
+
+    /* Decorative manager code is legible but does not compete with contact details. */
+    .mgr-code-bg { opacity:.2 !important; text-shadow:0 0 5px rgba(0,0,0,.9); }
+    .mgr-code-bg .mgr-code-line { filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
+    .mgr-item.mgr-style-sales .mgr-code-bg { color:#cbd5e1; }
+    .mgr-item.mgr-style-tech .mgr-code-bg { color:#d8b4fe; }
+    .mgr-item.mgr-style-dev .mgr-code-bg { color:#86efac; }
+    .mgr-item .mgr-info, .mgr-item .mgr-actions { text-shadow:0 1px 5px rgba(0,0,0,.7); }
+
+    /* The profile stays compact; Telegram identity confirmation is not repeated in the active view. */
+    #profileActiveView .prof-card-banner { margin-bottom:10px; }
+    #profileActiveView > .rev-box { padding:12px; }
+    #profileEmailStatus { line-height:1.45; }
+    #telegramLinkContainer:empty, #telegramLinkStatus:empty { display:none !important; }
+    #profileActiveView > a.btn-tg { min-height:38px; width:100%; justify-content:center; }
+
+    /* Server state belongs in admin, not in the public catalogue header. */
+    #syncStatusLabel { display:none !important; }
+    .admin-server-status-card { margin-bottom:12px; padding:11px 13px; }
+    #adminSyncStatusLabel { font-size:12px; line-height:1.5; font-weight:650; overflow-wrap:anywhere; }
+
+    /* Reference-style A4 contract builder. */
+    .dkp-toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+    .dkp-seller-settings { margin-top:13px; padding:12px; border:1px solid rgba(192,132,252,.28); border-radius:12px; background:rgba(88,28,135,.08); }
+    .dkp-seller-settings summary { cursor:pointer; color:#e9d5ff; font-size:12px; font-weight:800; }
+    .dkp-seller-save-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:9px; color:var(--muted); font-size:10.5px; }
+    .dkp-legal-note { margin:10px 0 0; color:var(--muted); font-size:10.5px; line-height:1.45; }
+    .dkp-main-fields { margin-top:8px; }
+    .dkp-preview-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:14px 0 7px; color:#e5e7eb; font-size:12px; }
+    .dkp-preview-heading span { color:var(--muted); font-size:10.5px; }
+    .dkp-preview-frame { display:block; width:100%; height:650px; border:1px solid rgba(255,255,255,.2); border-radius:12px; background:#f4f5f8; box-shadow:0 10px 28px rgba(0,0,0,.22); }
+    @media (max-width:620px) { .dkp-preview-frame { height:610px; } }
+
+    @media (max-width:900px) {
+      .sell-action-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .sell-action-buttons > .btn:last-child { grid-column:1/-1; }
+      .bike-card .rev-box { font-size:10.4px; }
+    }
+    @media (max-width:620px) {
+      .sell-action-buttons { grid-template-columns:1fr; }
+      .sell-action-buttons > .btn:last-child { grid-column:auto; }
+      .dkp-toolbar { width:100%; }
+      .dkp-toolbar .btn { flex:1 1 155px; }
+      .dkp-seller-save-row { align-items:flex-start; flex-direction:column; }
+      .dkp-seller-save-row .btn { width:100%; }
+      .brand-sub { display:none !important; }
+      .nav-pills { padding:8px 9px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .history-card,.history-thumb img,button:not(.brand),a.btn,.nav-btn { transition:none !important; }
+      .history-card:hover { transform:none !important; }
+    }
+
+  
+
+    .profile-summary-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .profile-summary-head > div { min-width:0; display:grid; gap:3px; }
+    .profile-summary-head strong { font-size:15px; color:#f9fafb; }
+    .profile-summary-email { color:#cbd5e1; font-size:11.5px; overflow-wrap:anywhere; }
+    .profile-summary-meta { display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:8px; color:var(--muted); font-size:11px; }
+    #profileActiveView > .prof-card-banner { padding:13px 14px; border-radius:13px; }
+    .sell-action-buttons .btn { box-shadow:var(--control-glow); }
+    .bike-card .rev-box .work-check-item { align-items:flex-start; }
+    .mgr-item .mgr-code-bg { mix-blend-mode:screen; }
+
+
+
+    /* ===== PITSTOP MX final interaction and layout system ===== */
+    :root {
+      --control-height: 40px;
+      --control-gap: 8px;
+      --section-gap: 18px;
+      --button-radius: 10px;
+    }
+
+    /* Consistent centered labels on all regular controls. Tiny gallery arrows/dots and the brand mark keep their own geometry. */
+    button:not(.brand):not(.sl-arrow):not(.sl-dot),
+    a.btn, a.nav-btn, .nav-btn {
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      vertical-align:middle;
+      text-align:center;
+      line-height:1.2;
+      gap:7px;
+      box-sizing:border-box;
+      min-width:0;
+      font-family:inherit;
+      font-weight:650;
+      letter-spacing:0;
+      text-decoration:none;
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot) > .btn-snow-label,
+    a.btn > .btn-snow-label,
+    a.nav-btn > .btn-snow-label,
+    button:not(.brand):not(.sl-arrow):not(.sl-dot) > :not(.btn-snow-layer),
+    a.btn > :not(.btn-snow-layer),
+    a.nav-btn > :not(.btn-snow-layer) {
+      position:relative;
+      z-index:4;
+    }
+    button > .btn-snow-layer,
+    a.btn > .btn-snow-layer,
+    a.nav-btn > .btn-snow-layer {
+      position:absolute !important;
+      z-index:2 !important;
+      inset:0;
+      display:block;
+      border-radius:inherit;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .btn-flake { z-index:1; }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not(.image-viewer-trigger),
+    a.btn, a.nav-btn, .nav-btn {
+      min-height:var(--control-height);
+      border-radius:var(--button-radius);
+      padding:9px 14px;
+    }
+    .nav-btn { min-height:35px !important; height:35px; padding:7px 11px !important; }
+    .btn-compact, .nav-actions .btn-compact { min-height:34px !important; height:34px; padding:6px 10px !important; font-size:11.5px !important; }
+    .close-x { display:inline-flex !important; align-items:center; justify-content:center; text-align:center; line-height:1; }
+    .sl-arrow { display:grid !important; place-items:center; }
+    .sl-dot { display:block !important; }
+    .pk-opt { text-align:center; }
+    .pk-opt small { text-align:center; }
+
+    /* Balanced rhythm between the homepage blocks and consistent CTA spacing. */
+    .hero-actions { display:flex; align-items:stretch; gap:var(--control-gap); flex-wrap:wrap; margin-top:16px; }
+    .hero-actions > .btn { min-height:42px; }
+    .hero-actions .btn-video { background:linear-gradient(135deg,rgba(71,85,105,.72),rgba(31,41,55,.88)); border-color:rgba(203,213,225,.42); color:#f8fafc; }
+    .nav-video-link { color:#e2e8f0 !important; border-color:rgba(203,213,225,.42) !important; background:rgba(71,85,105,.2) !important; }
+    #demoSection { scroll-margin-top:100px; }
+    .hero { margin-bottom:var(--section-gap); }
+    #catalogSection, .history-section, .sections-stack { margin-top:var(--section-gap); }
+    .sections-stack { display:grid; gap:var(--section-gap); }
+    .sections-stack > .info-box { margin:0; }
+    .sec-head { column-gap:12px; row-gap:8px; margin-bottom:12px; }
+    .filter-bar { gap:10px; }
+    .card-btns { gap:8px; }
+    .catalog-grid { gap:14px; align-items:stretch; }
+    .bike-card { gap:10px; padding:13px; }
+    .bike-card .slider { aspect-ratio:16/9; }
+    .bike-card .specs-2x2 { gap:8px; }
+    .bike-card .spec-cell { padding:8px 10px; }
+    .bike-card .rev-box { padding:9px 10px; }
+
+    /* Cookie notice: compact, quiet, and visually integrated with the glass theme. */
+    .cookie-consent-banner {
+      left:50%; right:auto; bottom:14px; transform:translateX(-50%);
+      width:min(820px,calc(100% - 28px)); max-width:820px;
+      padding:13px 15px; border-radius:14px;
+      border:1px solid rgba(192,132,252,.38);
+      background:linear-gradient(135deg,rgba(20,22,34,.97),rgba(13,16,26,.98) 66%,rgba(28,18,40,.97));
+      box-shadow:0 18px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);
+      gap:12px;
+    }
+    .cookie-consent-banner.show { display:flex; }
+    .cookie-consent-copy { flex:1 1 540px; min-width:0; }
+    .cookie-consent-title { margin-bottom:4px; font-size:12px; }
+    .cookie-consent-tag, .cookie-consent-required { display:none !important; }
+    .cookie-consent-copy p { font-size:11px; line-height:1.45; }
+    .cookie-consent-links { margin-top:6px; gap:5px; }
+    .cookie-consent-links .inline-legal-button { min-height:27px; padding:4px 9px !important; font-size:10px !important; }
+    .cookie-consent-actions { flex:0 0 auto; margin:0; }
+    .cookie-consent-accept { min-width:104px; min-height:39px !important; }
+    @media (max-width:680px) {
+      .cookie-consent-banner { width:calc(100% - 18px); bottom:9px; padding:12px; gap:8px; }
+      .cookie-consent-copy { flex-basis:100%; }
+      .cookie-consent-actions { width:100%; justify-content:flex-end; }
+      .cookie-consent-accept { min-width:118px; }
+      .hero-actions > .btn { flex:1 1 145px; }
+      .sections-stack { gap:14px; }
+    }
+
+    /* Fullscreen bike photo gallery. */
+    .image-viewer-trigger {
+      position:absolute !important; z-index:7; top:9px; right:9px;
+      width:34px; min-width:34px !important; height:34px; min-height:34px !important;
+      padding:0 !important; border-radius:9px !important;
+      display:inline-flex !important; align-items:center !important; justify-content:center !important;
+      color:#fff; font-size:19px; line-height:1;
+      background:rgba(8,12,20,.72) !important; border:1px solid rgba(255,255,255,.38) !important;
+      box-shadow:0 5px 16px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28) !important;
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    }
+    .slider img, .history-thumb img, .bw-img img { cursor:zoom-in; }
+    .image-lightbox {
+      position:fixed; inset:0; z-index:220; display:none;
+      align-items:center; justify-content:center; padding:56px 66px 62px;
+      background:rgba(3,5,10,.965); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    }
+    .image-lightbox.is-open { display:flex; animation:viewerFadeIn .2s ease-out both; }
+    @keyframes viewerFadeIn { from { opacity:0; } to { opacity:1; } }
+    .image-lightbox-figure { position:relative; margin:0; width:min(100%,1600px); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+    .image-lightbox-figure img { display:block; max-width:100%; max-height:calc(100% - 32px); object-fit:contain; border-radius:8px; box-shadow:0 18px 70px rgba(0,0,0,.56); }
+    .image-lightbox-figure figcaption { color:#e5e7eb; font-size:13px; text-align:center; text-shadow:0 1px 7px rgba(0,0,0,.8); }
+    .image-lightbox-close, .image-lightbox-arrow {
+      position:absolute !important; z-index:3; display:inline-flex !important;
+      align-items:center !important; justify-content:center !important; text-align:center !important;
+      min-width:42px !important; width:42px; height:42px; min-height:42px !important;
+      padding:0 !important; border-radius:12px !important;
+      color:#fff; background:rgba(27,34,48,.84) !important; border:1px solid rgba(255,255,255,.28) !important;
+      box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16) !important;
+      font-size:28px; line-height:1;
+    }
+    .image-lightbox-close { top:18px; right:18px; font-size:26px; }
+    .image-lightbox-arrow { top:50%; transform:translateY(-50%); }
+    .image-lightbox-prev { left:16px; }
+    .image-lightbox-next { right:16px; }
+    .image-lightbox-count { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); color:#cbd5e1; font-variant-numeric:tabular-nums; font-size:12px; }
+    body.image-viewer-open { overflow:hidden; }
+    @media (max-width:620px) {
+      .image-lightbox { padding:58px 12px 64px; }
+      .image-lightbox-close { top:10px; right:10px; }
+      .image-lightbox-arrow { width:36px; min-width:36px !important; height:40px; min-height:40px !important; border-radius:10px !important; }
+      .image-lightbox-prev { left:8px; }
+      .image-lightbox-next { right:8px; }
+      .image-lightbox-figure img { max-width:100%; max-height:calc(100% - 24px); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .image-lightbox.is-open { animation:none; }
+      .image-viewer-trigger { transition:none !important; }
+    }
+
+    .image-lightbox-arrow:hover { transform:translateY(-50%) scale(1.035) !important; }
+    .image-lightbox-close:hover { transform:translateY(-1px) scale(1.035) !important; }
+    .sl-arrow > .btn-snow-label { position:relative; z-index:4; }
+    .inline-legal-button::before, .legal-links button::before { content:"" !important; display:block !important; }
+    .inline-legal-button::after, .legal-links button::after { content:"" !important; display:block !important; }
+
+
+    /* Final pass: same frosted highlight/hover language for every regular action, including close controls. */
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not([data-no-shine])::before,
+    a.btn::before, a.nav-btn::before, .nav-btn::before {
+      content:""; display:block; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none;
+      background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.4),transparent 42%),
+        linear-gradient(120deg,rgba(255,255,255,.2),rgba(186,230,253,.06) 42%,transparent 68%,rgba(255,255,255,.18));
+      border:1px solid rgba(224,242,254,.28); opacity:.92; transition:opacity .25s ease;
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):not([data-no-shine])::after,
+    a.btn::after, a.nav-btn::after, .nav-btn::after {
+      content:""; display:block; position:absolute; top:0; left:8%; right:8%; height:2px; z-index:2; border-radius:999px; pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),rgba(186,230,253,.95),rgba(255,255,255,.9),transparent);
+      opacity:.84; filter:blur(.2px);
+    }
+    @media (hover:hover) {
+      button:not(:disabled):not(.brand):not(.sl-arrow):not(.sl-dot):hover,
+      a.btn:hover, a.nav-btn:hover, .nav-btn:hover {
+        transform:translate3d(0,-2px,0); border-color:rgba(224,242,254,.6);
+        box-shadow:0 13px 27px rgba(0,0,0,.4),0 0 17px rgba(186,230,253,.3),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 15px rgba(186,230,253,.28);
+        filter:brightness(1.055);
+      }
+      button:not(:disabled):not(.brand):not(.sl-arrow):not(.sl-dot):hover::before,
+      a.btn:hover::before, a.nav-btn:hover::before, .nav-btn:hover::before { opacity:1; }
+    }
+    button:not(.brand):not(.sl-arrow):not(.sl-dot):active,
+    a.btn:active, a.nav-btn:active, .nav-btn:active { transform:translate3d(0,0,0) scale(.985); transition-duration:.09s; }
+    .sl-arrow:hover { transform:translateY(-50%) scale(1.04); }
+    .sell-action-buttons > .btn { min-height:44px !important; height:44px; }
+    .hero-actions > .btn { min-height:42px !important; height:42px; }
+    .bike-card .card-btns .btn, .history-card .btn { min-height:36px !important; }
+    .close-x { min-width:34px !important; width:34px; min-height:34px !important; height:34px; padding:0 !important; }
+    .image-lightbox-arrow:hover { transform:translateY(-50%) scale(1.035) !important; }
+    .image-lightbox-close:hover { transform:translateY(-1px) scale(1.035) !important; }
 
 </style>
 </head>
@@ -3227,13 +3569,24 @@
       </form>
     </div>
   </div>
+  <div class="image-lightbox" id="imageLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фотографий байка" tabindex="-1">
+    <button class="image-lightbox-close" id="imageLightboxClose" type="button" aria-label="Закрыть просмотр">×</button>
+    <button class="image-lightbox-arrow image-lightbox-prev" id="imageLightboxPrev" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure class="image-lightbox-figure">
+      <img id="imageLightboxImg" alt="Фотография байка" />
+      <figcaption id="imageLightboxCaption"></figcaption>
+    </figure>
+    <button class="image-lightbox-arrow image-lightbox-next" id="imageLightboxNext" type="button" aria-label="Следующее фото">›</button>
+    <div class="image-lightbox-count" id="imageLightboxCount" aria-live="polite"></div>
+  </div>
+
   <div class="cookie-consent-banner" id="cookieConsentBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookie">
     <div class="cookie-consent-copy">
-      <div class="cookie-consent-title"><span class="cookie-consent-orb" aria-hidden="true"></span><span>Ваши настройки конфиденциальности</span><span class="cookie-consent-tag">PITSTOP MX</span></div>
-      <p>Сайт использует необходимые cookie и локальное хранилище для авторизации, избранного и настроек. Рекламные cookie и сторонняя аналитика в этой сборке не включены.</p>
+      <div class="cookie-consent-title"><span class="cookie-consent-orb" aria-hidden="true"></span><span>Cookie и конфиденциальность</span></div>
+      <p>Мы используем техническое хранилище для входа, избранного и работы сайта. Рекламные cookie и сторонняя аналитика не включены.</p>
       <div class="cookie-consent-links"><button type="button" class="inline-legal-button" data-legal-open="cookies">Подробнее о cookie</button><button type="button" class="inline-legal-button" data-legal-open="privacy">Политика конфиденциальности</button></div>
     </div>
-    <div class="cookie-consent-actions"><span class="cookie-consent-required">Только необходимые</span><button class="btn btn-primary cookie-consent-accept" type="button" id="cookieConsentOk"><span>Понятно</span></button></div>
+    <div class="cookie-consent-actions"><button class="btn btn-primary cookie-consent-accept" type="button" id="cookieConsentOk"><span>Понятно</span></button></div>
   </div>
   <canvas id="snowfallCanvas" aria-hidden="true"></canvas>
 
@@ -3271,7 +3624,7 @@
         <button class="nav-btn cat-gas" data-sec="gas" type="button">Бензиновые</button>
         <button class="nav-btn cat-electric" data-sec="electric" type="button">Электрички</button>
         <button class="nav-btn cat-stunt" data-sec="stunt" type="button">Стант</button>
-        
+        <a class="nav-btn nav-video-link" href="#demoSection" id="demoNavBtn">▶ Видео заездов</a>
         <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
         <button class="nav-btn" id="openFavoritesNavBtn" type="button" style="color:#fde68a; border-color:rgba(251, 191, 36, 0.45); background:rgba(251, 191, 36, 0.14);">
           Избранное: <span id="navFavCount">0</span>
@@ -3312,9 +3665,9 @@
               <strong>24 часа</strong> только после подтверждения сервером.
             </p>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="hero-actions">
             <a class="btn btn-primary" href="#catalogSection">К каталогу</a>
-            <a class="btn" href="#demoSection">Видео заездов</a>
+            <a class="btn btn-video" href="#demoSection" id="demoJumpBtn">▶ Видео заездов</a>
             <a class="btn" href="#sellBikeSection">Продать байк</a>
             <button class="btn" id="openPickerBtn" type="button">Подобрать байк за 3 вопроса</button>
             <a class="btn" href="#sellBikeSection">Выкуп техники</a>
@@ -3384,7 +3737,7 @@
     <section id="catalogSection">
       <div class="sec-head">
         <h2 id="catalogTitle">Каталог техники</h2>
-        <span style="font-size:12px; color:var(--muted);" id="syncStatusLabel">Синхронизация статусов и таймера 24ч активна</span>
+        <span aria-hidden="true" id="syncStatusLabel" hidden></span>
       </div>
 
       <div class="filter-bar">
@@ -3431,7 +3784,7 @@
           <h3 style="margin:0; font-size:16px;">Демонстрация езды на питбайках и стант-байках</h3>
           <span id="demoSceneLabel" style="font-size:12px; color:var(--muted);">Видео пока не добавлены</span>
         </div>
-        <div class="demo-player" id="demoPlayerStage">
+        <div class="demo-player" id="demoPlayerStage" aria-label="Видеозаписи заездов">
           <div class="demo-empty-state">Видео пока нет.</div>
         </div>
         <div class="demo-playlist" id="demoPlaylist"></div>
@@ -3468,10 +3821,10 @@
       <div class="info-box" id="sellBikeSection">
         <div class="sec-head">
           <h3 style="margin:0; font-size:16px;">Продажа своей техники и выкуп</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="sell-action-buttons">
             <button class="btn btn-primary" id="openBuyoutModalBtn" type="button">Оставить заявку на выкуп</button>
-            <button class="btn" id="openTradeInBtn2" type="button" style="padding:6px 12px; font-size:12px;">Трейд-ин</button>
-            <a class="btn" style="padding:6px 10px; font-size:12px;" href="#catalogSection">Наверх к каталогу</a>
+            <button class="btn" id="openTradeInBtn2" type="button">Трейд-ин</button>
+            <a class="btn" href="#catalogSection">Наверх к каталогу</a>
           </div>
         </div>
         <p style="margin-bottom:12px;">
@@ -3591,8 +3944,8 @@
         </div>
         <div id="telegramLinkContainer" style="display:flex;justify-content:center;min-height:42px;margin:10px 0;"></div>
         <div id="telegramLinkStatus" class="ti-hint" role="status" aria-live="polite"></div>
-        <a class="btn btn-tg" href="https://t.me/pitstop_mx_bot?start=site" target="_blank" rel="noopener noreferrer" style="width:100%;margin-top:8px;">Открыть Telegram-бота и нажать Start</a>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:5px;">Telegram разрешает боту отправлять личные уведомления только после того, как вы сами запустили чат.</div>
+        <a class="btn btn-tg" href="https://t.me/pitstop_mx_bot?start=site" target="_blank" rel="noopener noreferrer" style="width:100%;margin-top:8px;">Включить уведомления в Telegram</a>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:5px;">Чтобы получать статусы заявок и поздравления в Telegram, один раз откройте бота и нажмите Start.</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
           <button class="btn" id="profLogoutBtn" type="button" style="color:#fca5a5;">Выйти из профиля</button>
         </div>
@@ -4093,10 +4446,6 @@
                 <input id="edPrice" type="number" min="0" step="100" required />
               </div>
               <div class="field">
-                <label for="edOldPrice">Старая цена, ₽</label>
-                <input id="edOldPrice" type="number" min="0" step="100" />
-              </div>
-              <div class="field">
                 <label for="edPurchasePrice">Закупка питбайка, ₽</label>
                 <input id="edPurchasePrice" type="number" min="0" step="100" />
               </div>
@@ -4377,90 +4726,78 @@
         </div>
       </div>
 
-      <!-- Отдельная вкладка 7: Шаблон ДКП -->
+      <!-- Отдельная вкладка 7: шаблон ДКП по компоновке присланного образца -->
       <div id="adminDkpTab" style="display:none;">
         <div class="info-box" id="dkpGeneratorBox">
-          <div class="sec-head" style="margin-bottom:8px;">
+          <div class="sec-head" style="margin-bottom:10px;">
             <div>
-              <h3 style="margin:0;">Шаблон ДКП и чек-лист выдачи</h3>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                Генератор договора купли-продажи и акта приёма-передачи
-              </div>
+              <h3 style="margin:0;">Договор розничной купли-продажи транспортного средства</h3>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">Одностраничный бланк A4 по образцу PITSTOP MX. Перед подписанием проверьте все сведения и реквизиты.</div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-blue" type="button" id="copyDkpBtn">Скопировать бланк</button>
-              <button class="btn btn-primary" type="button" id="printDkpBtn">Печать ДКП и акта</button>
+            <div class="dkp-toolbar">
+              <button class="btn btn-blue" type="button" id="copyDkpBtn">Скопировать данные</button>
+              <button class="btn btn-primary" type="button" id="printDkpBtn">Печать / Сохранить PDF</button>
             </div>
           </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="dkpBikeSelect">Модель техники для ДКП</label>
-              <select id="dkpBikeSelect"></select>
-            </div>
-            <div class="field">
-              <label for="dkpOrderSelect">Подставить данные из заявки (опционально)</label>
-              <select id="dkpOrderSelect">
-                <option value="">— Выберите заявку или заполните вручную —</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dkpBuyerName">ФИО / Имя покупателя *</label>
-              <input id="dkpBuyerName" type="text" placeholder="Иванов Иван Иванович" />
-            </div>
-            <div class="field">
-              <label for="dkpBuyerPhone">Телефон покупателя *</label>
-              <input id="dkpBuyerPhone" type="tel" placeholder="+7 921 123-45-67" />
-            </div>
-            <div class="field">
-              <label for="dkpBuyerPassport">Паспорт покупателя (серия, номер, кем/когда)</label>
-              <input id="dkpBuyerPassport" type="text" placeholder="4015 123456, выдан..." />
-            </div>
-            <div class="field">
-              <label for="dkpBuyerTg">Telegram покупателя</label>
-              <input id="dkpBuyerTg" type="text" placeholder="@username" />
-            </div>
-            <div class="field">
-              <label for="dkpDealPrice">Цена сделки по ДКП, ₽</label>
-              <input id="dkpDealPrice" type="number" min="0" step="100" />
-            </div>
-            <div class="field">
-              <label for="dkpFrameOrVin">Номер рамы / мотора / серийный №</label>
-              <input id="dkpFrameOrVin" type="text" placeholder="Уточняется при осмотре / по акту" />
-            </div>
-            <div class="field">
-              <label for="dkpHandoverDate">Дата оформления и передачи</label>
-              <input id="dkpHandoverDate" type="date" />
-            </div>
+          <div class="form-grid dkp-main-fields">
+            <div class="field"><label for="dkpCity">Город оформления</label><input id="dkpCity" type="text" placeholder="Москва" /></div>
+            <div class="field"><label for="dkpHandoverDate">Дата оформления и передачи</label><input id="dkpHandoverDate" type="date" /></div>
+            <div class="field"><label for="dkpBikeSelect">Модель техники</label><select id="dkpBikeSelect"></select></div>
+            <div class="field"><label for="dkpOrderSelect">Подставить завершённую заявку</label><select id="dkpOrderSelect"><option value="">— Выберите заявку —</option></select></div>
+            <div class="field"><label for="dkpBuyerName">ФИО покупателя *</label><input id="dkpBuyerName" type="text" placeholder="Фамилия Имя Отчество" /></div>
+            <div class="field"><label for="dkpBuyerBirthDate">Дата рождения</label><input id="dkpBuyerBirthDate" type="date" /></div>
+            <div class="field"><label for="dkpBuyerPassport">Паспорт: серия и номер</label><input id="dkpBuyerPassport" type="text" placeholder="0000 000000" /></div>
+            <div class="field"><label for="dkpBuyerIssueDate">Дата выдачи паспорта</label><input id="dkpBuyerIssueDate" type="date" /></div>
+            <div class="field full"><label for="dkpBuyerIssuer">Кем выдан паспорт</label><input id="dkpBuyerIssuer" type="text" placeholder="Наименование подразделения МВД" /></div>
+            <div class="field"><label for="dkpBuyerDivisionCode">Код подразделения</label><input id="dkpBuyerDivisionCode" type="text" placeholder="000-000" /></div>
+            <div class="field"><label for="dkpBuyerPhone">Телефон покупателя</label><input id="dkpBuyerPhone" type="tel" placeholder="+7 …" /></div>
+            <div class="field full"><label for="dkpBuyerAddress">Адрес регистрации покупателя</label><input id="dkpBuyerAddress" type="text" placeholder="Индекс, регион, город, улица, дом, квартира" /></div>
+            <div class="field"><label for="dkpDealPrice">Стоимость сделки, ₽</label><input id="dkpDealPrice" type="number" min="0" step="0.01" /></div>
+            <div class="field"><label for="dkpFrameOrVin">Идентификационный № / VIN / рама</label><input id="dkpFrameOrVin" type="text" placeholder="Номер рамы / VIN / серийный номер" /></div>
+            <div class="field"><label for="dkpVehicleBody">Номер кузова</label><input id="dkpVehicleBody" type="text" placeholder="Отсутствует / номер" /></div>
+            <div class="field"><label for="dkpVehicleChassis">№ шасси / рамы</label><input id="dkpVehicleChassis" type="text" placeholder="Номер шасси / рамы" /></div>
+            <div class="field"><label for="dkpVehicleEngineNumber">№ двигателя</label><input id="dkpVehicleEngineNumber" type="text" placeholder="Номер двигателя" /></div>
+            <div class="field"><label for="dkpVehicleColor">Цвет</label><input id="dkpVehicleColor" type="text" placeholder="Цвет техники" /></div>
+            <div class="field"><label for="dkpVehiclePts">Паспорт ТС / документ</label><input id="dkpVehiclePts" type="text" placeholder="Серия, номер или отсутствует" /></div>
+            <div class="field"><label for="dkpVehiclePtsDate">Дата выдачи документа</label><input id="dkpVehiclePtsDate" type="date" /></div>
           </div>
 
-          <div class="field full" style="margin-top:10px;">
-            <label>Чек-лист выдачи техники и комплекта</label>
+          <details class="dkp-seller-settings" open>
+            <summary>Реквизиты продавца и основание полномочий</summary>
+            <div class="form-grid" style="margin-top:10px;">
+              <div class="field full"><label for="dkpSellerName">Продавец: полное наименование / ФИО *</label><input id="dkpSellerName" type="text" placeholder="ООО «…» / ИП … / ФИО продавца" /></div>
+              <div class="field"><label for="dkpSellerRepresentative">Представитель / директор</label><input id="dkpSellerRepresentative" type="text" placeholder="ФИО подписанта" /></div>
+              <div class="field"><label for="dkpSellerBasis">Действует на основании</label><input id="dkpSellerBasis" type="text" placeholder="Устава / доверенности / лично" /></div>
+              <div class="field"><label for="dkpSellerOgrn">ОГРН / ОГРНИП</label><input id="dkpSellerOgrn" type="text" /></div>
+              <div class="field"><label for="dkpSellerInn">ИНН</label><input id="dkpSellerInn" type="text" /></div>
+              <div class="field"><label for="dkpSellerKpp">КПП</label><input id="dkpSellerKpp" type="text" /></div>
+              <div class="field full"><label for="dkpSellerAddress">Адрес продавца</label><input id="dkpSellerAddress" type="text" placeholder="Юридический / почтовый адрес" /></div>
+              <div class="field full"><label for="dkpSellerBank">Банк</label><input id="dkpSellerBank" type="text" /></div>
+              <div class="field"><label for="dkpSellerBik">БИК</label><input id="dkpSellerBik" type="text" /></div>
+              <div class="field"><label for="dkpSellerAccount">Расчётный счёт</label><input id="dkpSellerAccount" type="text" /></div>
+              <div class="field full"><label for="dkpSellerCorrAccount">Корреспондентский счёт</label><input id="dkpSellerCorrAccount" type="text" /></div>
+            </div>
+            <div class="dkp-seller-save-row"><span>Реквизиты продавца можно сохранить локально в этом браузере для следующих договоров.</span><button class="btn btn-blue" type="button" id="saveDkpSellerSettingsBtn">Сохранить реквизиты</button></div>
+          </details>
+
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field full"><label for="dkpKnownDefects">Известные недостатки (переносится в договор)</label><textarea id="dkpKnownDefects" rows="2" maxlength="1800" placeholder="Укажите каждый известный недостаток. Если недостатки не выявлены при проверке, укажите это корректно и без гарантии отсутствия скрытых дефектов."></textarea></div>
+            <div class="field full"><label for="dkpEquipment">Комплектность и передаваемые принадлежности</label><textarea id="dkpEquipment" rows="2" maxlength="1200" placeholder="Фактически передаваемые ключи, зарядное устройство, документы, аксессуары…"></textarea></div>
+          </div>
+
+          <div class="field full" style="margin-top:12px;">
+            <label>Чек-лист передачи (для внутреннего контроля)</label>
             <div class="dkp-checklist-grid" id="dkpHandoverChecklist">
-              <label class="work-check-toggle">
-                <input type="checkbox" id="dkpChkGrips" />
-                <span>Комплект грипс выдан</span>
-              </label>
-              <label class="work-check-toggle">
-                <input type="checkbox" id="dkpChkStrap" />
-                <span>Резинка для держателя телефона на сидушку выдана</span>
-              </label>
-              <label class="work-check-toggle">
-                <input type="checkbox" id="dkpChkRevision" />
-                <span>Ревизия, запуск и осмотр узлов проверены</span>
-              </label>
-              <label class="work-check-toggle">
-                <input type="checkbox" id="dkpChkKeys" />
-                <span>Ключи / зарядное устройство / чек переданы</span>
-              </label>
-              <label class="work-check-toggle">
-                <input type="checkbox" id="dkpChkDkpSigned" />
-                <span>Экземпляры ДКП и акта передачи подписаны</span>
-              </label>
+              <label class="work-check-toggle"><input type="checkbox" id="dkpChkGrips" /><span>Комплект грипс выдан</span></label>
+              <label class="work-check-toggle"><input type="checkbox" id="dkpChkStrap" /><span>Резинка держателя телефона выдана</span></label>
+              <label class="work-check-toggle"><input type="checkbox" id="dkpChkRevision" /><span>Ревизия и осмотр узлов проверены</span></label>
+              <label class="work-check-toggle"><input type="checkbox" id="dkpChkKeys" /><span>Ключи / зарядное / документы переданы</span></label>
+              <label class="work-check-toggle"><input type="checkbox" id="dkpChkDkpSigned" /><span>ДКП подписан обеими сторонами</span></label>
             </div>
           </div>
-
-          <pre class="dkp-sheet" id="dkpPreviewText"></pre>
+          <div class="dkp-preview-heading"><strong>Предпросмотр договора A4</strong><span>Автоматически обновляется при изменении полей</span></div>
+          <iframe id="dkpPreviewFrame" class="dkp-preview-frame" title="Предпросмотр договора купли-продажи A4" sandbox="" referrerpolicy="no-referrer"></iframe>
+          <p class="dkp-legal-note">Перед печатью сверьте паспортные данные, номера агрегатов, фактическое состояние и реквизиты продавца. Не оставляйте пустые или предположительные сведения в подписываемом документе. Отметка об осмотре не отменяет права покупателя по скрытым недостаткам, о которых продавец не сообщил.</p>
         </div>
       </div>
 
@@ -4584,6 +4921,7 @@
       </div>
 
       <div id="adminSystemTab" style="display:none;">
+        <div class="info-box admin-server-status-card"><div class="rev-title">Статус синхронизации</div><div id="adminSyncStatusLabel" role="status" aria-live="polite">Проверяем соединение с Supabase…</div></div>
         <div class="info-box" style="margin-bottom:12px;">
           <h3>Единая серверная база Supabase</h3>
           <p style="margin-bottom:12px;">
@@ -5203,10 +5541,12 @@
       }
 
       function setSyncStatusLabel(text, color = 'var(--muted)') {
-        const label = document.getElementById('syncStatusLabel');
-        if (!label) return;
-        label.textContent = text;
-        label.style.color = color;
+        ['syncStatusLabel', 'adminSyncStatusLabel'].forEach((id) => {
+          const label = document.getElementById(id);
+          if (!label) return;
+          label.textContent = text;
+          label.style.color = color;
+        });
       }
 
       function updateCloudStatusBadge() {
@@ -7426,11 +7766,11 @@
             const safeId = escapeHtml(b.id);
             const weekDeal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(b.id) : null;
             const displayPrice = weekDeal && !isSold ? weekDeal.dealPrice : (Number(b.price) || 0);
-            const crossedPrice = weekDeal && !isSold ? (Number(b.price) || 0) : (Number(b.oldPrice) > Number(b.price) ? Number(b.oldPrice) : 0);
+            const crossedPrice = weekDeal && !isSold ? (Number(b.price) || 0) : 0;
             const badgeHtml = [
               b.isNew ? '<span class="bike-tag bike-tag-new">Новинка</span>' : '',
               b.isHit ? '<span class="bike-tag bike-tag-hit">Хит</span>' : '',
-              ((weekDeal && !isSold) || Number(b.oldPrice) > Number(b.price)) ? '<span class="bike-tag bike-tag-sale">Скидка</span>' : ''
+              (weekDeal && !isSold) ? '<span class="bike-tag bike-tag-sale">Байк недели</span>' : ''
             ].filter(Boolean).join('');
 
             const engineDisplay = [b.bikeType, b.engine, b.power].filter(Boolean).join(' • ') || '—';
@@ -7473,7 +7813,8 @@
                 </div>
 
                 <div class="slider" data-slider-id="${safeId}">
-                  <img src="${photos[idx]}" alt="${escapeHtml(b.title)}" loading="lazy" />
+                  <img src="${photos[idx]}" alt="${escapeHtml(b.title)}" loading="lazy" data-open-bike-gallery="${safeId}" data-start-index="${idx}" />
+                  <button class="image-viewer-trigger" type="button" data-open-bike-gallery="${safeId}" data-start-index="${idx}" aria-label="Открыть фотографии: ${escapeHtml(b.title)}" title="Открыть фото на весь экран">⛶</button>
                   ${photos.length > 1 ? `
                     <button class="sl-arrow sl-prev" type="button" data-dir="-1" aria-label="Назад">&#8249;</button>
                     <button class="sl-arrow sl-next" type="button" data-dir="1" aria-label="Вперёд">&#8250;</button>
@@ -7605,14 +7946,19 @@
         const card = document.getElementById('profileSummaryCard');
         if (card) {
           card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:15px; color:#f9fafb;">${escapeHtml(p.name || 'Покупатель')}</strong>
+            <div class="profile-summary-head">
+              <div><strong>${escapeHtml(p.name || 'Покупатель')}</strong><div class="profile-summary-email">${escapeHtml(p.email || p.authEmail || 'Email не добавлен')}</div></div>
               <span class="status-badge st-avail">${p.telegramVerified ? 'Telegram подтверждён' : (p.profileProvider === 'email' ? 'Email подтверждён • нужен Telegram' : 'Telegram не привязан')}</span>
             </div>
-            <div style="font-size:12.5px; color:#e5e7eb;">${escapeHtml(p.email || '')}</div>
-            <div style="font-size:12px; color:var(--muted);">Телефон: ${escapeHtml(p.phone || 'не указан')} • Telegram: ${escapeHtml(p.tg || 'не указан')}</div>
-            <div style="font-size:11px; color:var(--muted);">Профиль привязан к защищённому Supabase Auth user ID.</div>
+            <div class="profile-summary-meta"><span>Телефон: ${escapeHtml(p.phone || 'не указан')}</span><span>Telegram: ${escapeHtml(p.tg || 'подтверждённый аккаунт')}</span></div>
           `;
+        }
+        const telegramLink = document.querySelector('#profileActiveView > a.btn-tg');
+        const telegramLinkHint = telegramLink?.nextElementSibling;
+        if (telegramLink && p.telegramVerified) {
+          telegramLink.textContent = 'Включить уведомления в Telegram';
+          telegramLink.setAttribute('aria-label', 'Открыть Telegram-бота для включения уведомлений');
+          if (telegramLinkHint) telegramLinkHint.textContent = 'Для уведомлений о заявках и покупке один раз нажмите Start в чате с ботом.';
         }
         const emailSettings = document.getElementById('profileEmailSettings');
         const authEmail = String(p.authEmail || '');
@@ -8066,11 +8412,14 @@ await restoreProfileSession();
                 const isSold = b.status === 'Продан' || b.publicationStatus === 'sold';
                 const isBooked = b.status === 'Забронирован';
                 const safeId = escapeHtml(b.id);
+                const historyDeal = !isSold && window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(b.id) : null;
+                const historyPrice = historyDeal ? historyDeal.dealPrice : (Number(b.price) || 0);
                 return `
                   <article class="history-card">
                     <div>
-                      <div class="history-thumb">
-                        <img src="${photoSrc}" alt="${escapeHtml(b.title)}" loading="lazy" />
+                      <div class="history-thumb" data-history-bike-id="${safeId}">
+                        <img src="${photoSrc}" alt="${escapeHtml(b.title)}" loading="lazy" data-open-bike-gallery="${safeId}" data-start-index="0" />
+                        <button class="image-viewer-trigger" type="button" data-open-bike-gallery="${safeId}" data-start-index="0" aria-label="Открыть фотографии: ${escapeHtml(b.title)}" title="Открыть фото на весь экран">⛶</button>
                       </div>
                       <div class="card-top-meta" style="margin-top:8px;">
                         <span class="history-time">${formatRelativeViewTime(entry.viewedAt)}</span>
@@ -8078,7 +8427,8 @@ await restoreProfileSession();
                       </div>
                       <h3 class="bike-title" style="margin-top:6px;">${escapeHtml(b.title)}</h3>
                       <div class="bike-sub">${escapeHtml(b.brand || 'Бренд не указан')} • ${escapeHtml(b.engine || '—')}</div>
-                      <div class="price-main" style="margin-top:6px;">${formatRub(b.price)}</div>
+                      <div class="price-main ${historyDeal ? 'price-week-deal' : ''}" style="margin-top:6px;">${formatRub(historyPrice)}</div>
+                      ${historyDeal ? `<div class="week-deal-note">Байк недели −${historyDeal.pct}% · ${formatRub(b.price)} обычно</div>` : ''}
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                       <button class="btn" style="flex:1; padding:7px 10px; font-size:12px;" type="button" data-hist-detail="${safeId}">Открыть</button>
@@ -8388,6 +8738,91 @@ await restoreProfileSession();
         openModal('compareModal');
       }
 
+      // Full-screen bike gallery: data is read from the current authoritative in-memory snapshot.
+      const bikeImageViewer = (() => {
+        const overlay = document.getElementById('imageLightbox');
+        const image = document.getElementById('imageLightboxImg');
+        const caption = document.getElementById('imageLightboxCaption');
+        const countLabel = document.getElementById('imageLightboxCount');
+        const prev = document.getElementById('imageLightboxPrev');
+        const next = document.getElementById('imageLightboxNext');
+        const close = document.getElementById('imageLightboxClose');
+        let gallery = { bikeId: '', title: '', photos: [], index: 0 };
+        let previousFocus = null;
+
+        function render() {
+          if (!overlay || !image || !gallery.photos.length) return;
+          gallery.index = (gallery.index + gallery.photos.length) % gallery.photos.length;
+          image.src = gallery.photos[gallery.index];
+          image.alt = `${gallery.title || 'Байк'} — фото ${gallery.index + 1}`;
+          if (caption) caption.textContent = gallery.title || 'Фотографии байка';
+          if (countLabel) countLabel.textContent = `${gallery.index + 1} / ${gallery.photos.length}`;
+          if (prev) prev.hidden = gallery.photos.length < 2;
+          if (next) next.hidden = gallery.photos.length < 2;
+        }
+
+        function open(bikeId, startIndex = 0, fallbackSrc = '', fallbackTitle = '') {
+          if (!overlay || !image) return;
+          const bike = (state.bikes || []).find((item) => String(item.id) === String(bikeId));
+          const photos = bike && Array.isArray(bike.photos)
+            ? bike.photos.map((src) => sanitizeImageUrl(src, true)).filter(Boolean)
+            : [];
+          const safePhotos = photos.length ? photos : (fallbackSrc ? [sanitizeImageUrl(fallbackSrc, true)].filter(Boolean) : []);
+          if (!safePhotos.length) {
+            notify('Фотографии этой позиции пока недоступны.', 'info');
+            return;
+          }
+          gallery = {
+            bikeId: String(bikeId || ''),
+            title: String(bike?.title || fallbackTitle || 'Фотографии байка'),
+            photos: safePhotos,
+            index: Math.max(0, Math.min(safePhotos.length - 1, Number(startIndex) || 0))
+          };
+          previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          render();
+          overlay.classList.add('is-open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('image-viewer-open');
+          close?.focus({ preventScroll: true });
+        }
+
+        function shut() {
+          if (!overlay) return;
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('image-viewer-open');
+          if (image) image.removeAttribute('src');
+          previousFocus?.focus?.({ preventScroll: true });
+          previousFocus = null;
+        }
+
+        prev?.addEventListener('click', () => { gallery.index -= 1; render(); });
+        next?.addEventListener('click', () => { gallery.index += 1; render(); });
+        close?.addEventListener('click', shut);
+        overlay?.addEventListener('click', (event) => { if (event.target === overlay) shut(); });
+        document.addEventListener('keydown', (event) => {
+          if (!overlay?.classList.contains('is-open')) return;
+          if (event.key === 'Escape') { event.preventDefault(); shut(); }
+          else if (event.key === 'ArrowLeft') { event.preventDefault(); gallery.index -= 1; render(); }
+          else if (event.key === 'ArrowRight') { event.preventDefault(); gallery.index += 1; render(); }
+        });
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          const trigger = target?.closest('[data-open-bike-gallery]');
+          if (!trigger) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const bikeId = trigger.getAttribute('data-open-bike-gallery') || '';
+          const slider = trigger.closest('[data-slider-id],[data-det-slider-id]');
+          const startIndex = slider
+            ? (Number(slideIdxMap[bikeId]) || 0)
+            : Number(trigger.getAttribute('data-start-index') || 0);
+          const img = trigger instanceof HTMLImageElement ? trigger : trigger.parentElement?.querySelector('img');
+          open(bikeId, startIndex, img?.currentSrc || img?.src || '', img?.alt || '');
+        });
+        return { open, close: shut };
+      })();
+
       function renderDetailSlider(bike) {
         const box = document.getElementById('detSliderBox');
         if (!box || !bike) return;
@@ -8400,7 +8835,8 @@ await restoreProfileSession();
 
         box.innerHTML = `
           <div class="slider" data-det-slider-id="${escapeHtml(bike.id)}">
-            <img src="${photos[idx]}" alt="${escapeHtml(bike.title)}" />
+            <img src="${photos[idx]}" alt="${escapeHtml(bike.title)}" data-open-bike-gallery="${escapeHtml(bike.id)}" data-start-index="${idx}" />
+            <button class="image-viewer-trigger" type="button" data-open-bike-gallery="${escapeHtml(bike.id)}" data-start-index="${idx}" aria-label="Открыть фотографии: ${escapeHtml(bike.title)}" title="Открыть фото на весь экран">⛶</button>
             ${photos.length > 1 ? `
               <button class="sl-arrow sl-prev" type="button" data-det-dir="-1" aria-label="Назад">&#8249;</button>
               <button class="sl-arrow sl-next" type="button" data-det-dir="1" aria-label="Вперёд">&#8250;</button>
@@ -8428,7 +8864,7 @@ await restoreProfileSession();
         }
         const detailDeal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(bike.id) : null;
         const detailPrice = detailDeal ? detailDeal.dealPrice : (Number(bike.price) || 0);
-        const detailOldPrice = detailDeal ? (Number(bike.price) || 0) : (Number(bike.oldPrice) > Number(bike.price) ? Number(bike.oldPrice) : 0);
+        const detailOldPrice = detailDeal ? (Number(bike.price) || 0) : 0;
         const totalEl = document.getElementById('detTotalPrice');
         if (totalEl) totalEl.textContent = formatRub(detailPrice);
         const oldEl = document.getElementById('detOldPrice');
@@ -9301,16 +9737,24 @@ await restoreProfileSession();
           if (cfg.mode === 'off') return null;
           let b;
           let end = wk.end;
+          // Weekly promotion is valid only for a public, available item. A manual admin
+          // selection must never expose a draft, booked, made-to-order or sold bike as discounted.
+          const isEligibleForWeekDeal = (bike) => bike
+            && bike.status === 'В наличии'
+            && (bike.publicationStatus || 'published') === 'published';
           if (cfg.mode === 'manual') {
-            b = state.bikes.find((x) => x.id === cfg.bikeId && x.status !== 'Продан');
+            b = state.bikes.find((x) => x.id === cfg.bikeId && isEligibleForWeekDeal(x));
             if (cfg.endsAt) end = cfg.endsAt;
           } else {
-            const list = state.bikes.filter((x) => x.status === 'В наличии');
+            const list = state.bikes.filter(isEligibleForWeekDeal);
             b = list.length ? list[Math.floor(wk.start / (7 * 86400000)) % list.length] : null;
           }
           if (!b || end <= now) return null;
           const pct = Math.min(50, Math.max(1, Number(cfg.percent) || 5));
-          const dealPrice = Math.round(b.price * (1 - pct / 100) / 500) * 500;
+          const basePrice = Math.max(0, Number(b.price) || 0);
+          if (basePrice <= 1) return null;
+          const dealPrice = Math.max(0, Math.min(basePrice - 1, Math.round(basePrice * (1 - pct / 100))));
+          if (!Number.isFinite(dealPrice) || dealPrice >= basePrice) return null;
           return { bike: b, pct, dealPrice, end };
         }
 
@@ -9338,7 +9782,7 @@ await restoreProfileSession();
             shownKey = key;
             const bookDisabled = isBooked || isSold;
             const bookLabel = isSold ? 'Продан' : isBooked ? 'Забронирован' : 'Забронировать';
-            root.innerHTML = '<div class="bw-img"><span class="bw-badge">−' + pct + '% на неделю</span><img src="' + img + '" alt="' + escapeHtml(b.title) + '" /></div>'
+            root.innerHTML = '<div class="bw-img" data-bike-image-id="' + escapeHtml(b.id) + '"><span class="bw-badge">−' + pct + '% на неделю</span><img src="' + img + '" alt="' + escapeHtml(b.title) + '" data-open-bike-gallery="' + escapeHtml(b.id) + '" data-start-index="0" /><button class="image-viewer-trigger" type="button" data-open-bike-gallery="' + escapeHtml(b.id) + '" data-start-index="0" aria-label="Открыть фотографии: ' + escapeHtml(b.title) + '" title="Открыть фото на весь экран">⛶</button></div>'
               + '<div><h2>Байк недели: ' + escapeHtml(b.title) + '</h2>'
               + '<p class="bw-sub">' + escapeHtml(b.bikeType || categoryLabel(b.category)) + ' • ' + escapeHtml(b.engine) + ' • ' + escapeHtml(b.status) + '</p>'
               + '<div class="bw-price"><span class="bw-new">' + formatRub(dealPrice) + '</span><span class="bw-old">' + formatRub(b.price) + '</span></div>'
@@ -10558,139 +11002,311 @@ await restoreProfileSession();
         }
       }
 
-      // Генерация текста ДКП
-      function buildDkpDocumentText() {
-        const bikeId = document.getElementById('dkpBikeSelect')?.value || '';
-        const bike = state.bikes.find((x) => x.id === bikeId) || state.bikes[0] || null;
-        const buyerName = (document.getElementById('dkpBuyerName')?.value || '').trim() || '___________________________';
-        const buyerPhone = (document.getElementById('dkpBuyerPhone')?.value || '').trim() || '___________________________';
-        const buyerPassport = (document.getElementById('dkpBuyerPassport')?.value || '').trim() || 'серия ________ № ____________, выдан _______________________';
-        const buyerTg = normalizeTg(document.getElementById('dkpBuyerTg')?.value || '') || '—';
-        const dealPriceNum = Number(document.getElementById('dkpDealPrice')?.value);
-        const priceVal = Number.isFinite(dealPriceNum) && dealPriceNum > 0 ? dealPriceNum : (bike?.price || 0);
-        const frameOrVin = (document.getElementById('dkpFrameOrVin')?.value || '').trim() || 'уточняется при осмотре и сверке по акту';
-        const dateVal = document.getElementById('dkpHandoverDate')?.value || new Date().toISOString().slice(0, 10);
+      // Генератор ДКП по структуре предоставленного одностраничного образца.
+      // Персональные данные покупателя не сохраняются в браузере автоматически.
+      const DKP_SELLER_SETTINGS_KEY = 'pitstop_dkp_seller_settings_v1';
+      const DKP_SELLER_FIELD_IDS = [
+        'dkpSellerName','dkpSellerRepresentative','dkpSellerBasis','dkpSellerOgrn','dkpSellerInn',
+        'dkpSellerKpp','dkpSellerAddress','dkpSellerBank','dkpSellerBik','dkpSellerAccount','dkpSellerCorrAccount'
+      ];
+      const DKP_ALL_FIELD_IDS = [
+        'dkpCity','dkpHandoverDate','dkpBuyerName','dkpBuyerBirthDate','dkpBuyerPassport','dkpBuyerIssueDate',
+        'dkpBuyerIssuer','dkpBuyerDivisionCode','dkpBuyerPhone','dkpBuyerAddress','dkpDealPrice','dkpFrameOrVin',
+        'dkpVehicleBody','dkpVehicleChassis','dkpVehicleEngineNumber','dkpVehicleColor','dkpVehiclePts','dkpVehiclePtsDate',
+        'dkpKnownDefects','dkpEquipment', ...DKP_SELLER_FIELD_IDS
+      ];
 
-        const chief = getChiefManagerContact();
-        const sellerName = `${chief.name} (PITSTOP MX, TG ${chief.tg})`;
+      function dkpValue(id, fallback = '') {
+        return String(document.getElementById(id)?.value || '').trim() || fallback;
+      }
 
-        const checkStates = [
-          { checked: !!document.getElementById('dkpChkGrips')?.checked, text: 'Комплект грипс выдан' },
-          { checked: !!document.getElementById('dkpChkStrap')?.checked, text: 'Резинка для держателя телефона на сидушку выдана' },
-          { checked: !!document.getElementById('dkpChkRevision')?.checked, text: 'Ревизия, запуск и осмотр узлов проверены' },
-          { checked: !!document.getElementById('dkpChkKeys')?.checked, text: 'Ключи / зарядное устройство / чек переданы' },
-          { checked: !!document.getElementById('dkpChkDkpSigned')?.checked, text: 'Экземпляры ДКП и акта передачи подписаны сторонами' }
+      function dkpFormatDate(value) {
+        if (!value) return '________________';
+        const d = new Date(`${value}T12:00:00`);
+        return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleDateString('ru-RU');
+      }
+
+      function dkpPlural(n, forms) {
+        const v = Math.abs(Number(n)) % 100;
+        const v1 = v % 10;
+        if (v > 10 && v < 20) return forms[2];
+        if (v1 > 1 && v1 < 5) return forms[1];
+        if (v1 === 1) return forms[0];
+        return forms[2];
+      }
+
+      function dkpTriadWords(value, female = false) {
+        const n = Math.max(0, Math.min(999, Math.floor(Number(value) || 0)));
+        const h = Math.floor(n / 100);
+        const t = Math.floor((n % 100) / 10);
+        const u = n % 10;
+        const hundreds = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+        const teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+        const tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+        const unitsMale = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const unitsFemale = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const parts = [];
+        if (h) parts.push(hundreds[h]);
+        if (t === 1) parts.push(teens[u]);
+        else {
+          if (t > 1) parts.push(tens[t]);
+          if (u) parts.push((female ? unitsFemale : unitsMale)[u]);
+        }
+        return parts.join(' ');
+      }
+
+      function dkpNumberToWordsRu(amount) {
+        const centsTotal = Math.round(Math.max(0, Number(amount) || 0) * 100);
+        const rubles = Math.floor(centsTotal / 100);
+        const kopecks = centsTotal % 100;
+        if (rubles > 999999999) return `${formatRub(rubles)} ${String(kopecks).padStart(2, '0')} копеек`;
+        const groups = [
+          { value: Math.floor(rubles / 1000000) % 1000, forms: ['миллион','миллиона','миллионов'], female: false },
+          { value: Math.floor(rubles / 1000) % 1000, forms: ['тысяча','тысячи','тысяч'], female: true },
+          { value: rubles % 1000, forms: ['рубль','рубля','рублей'], female: false }
         ];
+        const parts = [];
+        groups.forEach((g) => {
+          if (!g.value) return;
+          parts.push(dkpTriadWords(g.value, g.female));
+          parts.push(dkpPlural(g.value, g.forms));
+        });
+        const first = rubles === 0 ? 'ноль рублей' : parts.join(' ');
+        return `${first} ${String(kopecks).padStart(2, '0')} ${dkpPlural(kopecks, ['копейка','копейки','копеек'])}`;
+      }
 
-        const checklistLines = checkStates
-          .map((item) => `  [${item.checked ? 'X' : ' '}] ${item.text}`)
-          .join('\n');
+      function getDkpData() {
+        const bikeId = document.getElementById('dkpBikeSelect')?.value || '';
+        const bike = (state.bikes || []).find((x) => String(x.id) === String(bikeId)) || null;
+        const dealText = String(document.getElementById('dkpDealPrice')?.value || '').trim();
+        const dealRaw = dealText === '' ? NaN : Number(dealText);
+        const price = Number.isFinite(dealRaw) && dealRaw >= 0 ? dealRaw : Number(bike?.price || 0);
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const seller = Object.fromEntries(DKP_SELLER_FIELD_IDS.map((id) => [id, dkpValue(id)]));
+        return {
+          city: dkpValue('dkpCity', '________________'), date: dkpValue('dkpHandoverDate', today),
+          buyerName: dkpValue('dkpBuyerName', '________________________________'),
+          buyerBirthDate: dkpFormatDate(dkpValue('dkpBuyerBirthDate')),
+          buyerPassport: dkpValue('dkpBuyerPassport', 'серия __________ № __________'),
+          buyerIssueDate: dkpFormatDate(dkpValue('dkpBuyerIssueDate')),
+          buyerIssuer: dkpValue('dkpBuyerIssuer', '________________________________'),
+          buyerDivisionCode: dkpValue('dkpBuyerDivisionCode', '__________'),
+          buyerPhone: dkpValue('dkpBuyerPhone', '________________'),
+          buyerAddress: dkpValue('dkpBuyerAddress', '________________________________________________'),
+          bike, price, priceWords: dkpNumberToWordsRu(price),
+          idNumber: dkpValue('dkpFrameOrVin', bike?.serialNumber || '________________'),
+          bodyNumber: dkpValue('dkpVehicleBody', 'отсутствует'),
+          chassisNumber: dkpValue('dkpVehicleChassis', bike?.serialNumber || '________________'),
+          engineNumber: dkpValue('dkpVehicleEngineNumber', '________________'),
+          color: dkpValue('dkpVehicleColor', '________________'),
+          pts: dkpValue('dkpVehiclePts', bike?.documents || bike?.ptsOwners || '________________'),
+          ptsDate: dkpFormatDate(dkpValue('dkpVehiclePtsDate')),
+          vehicleType: bike ? (bike.category === 'electric' ? 'Электробайк' : bike.category === 'stunt' ? 'Стант-техника' : 'Питбайк') : 'Транспортное средство',
+          model: bike ? `${bike.brand ? bike.brand + ' ' : ''}${bike.title}` : '________________',
+          year: bike?.year ? String(bike.year) : '________',
+          engineSpec: bike?.engine || '________________',
+          knownDefects: dkpValue('dkpKnownDefects', bike?.knownDefects || 'Не указаны; требуется сверка с фактическим состоянием.'),
+          equipment: dkpValue('dkpEquipment', bike?.equipment || 'Согласно фактической комплектации, указанной сторонами при передаче.'),
+          seller
+        };
+      }
 
+      function buildDkpDocumentText() {
+        const d = getDkpData();
         return [
-          '====================================================================',
-          'ДОГОВОР КУПЛИ-ПРОДАЖИ ТЕХНИКИ И АКТ ПРИЁМА-ПЕРЕДАЧИ (PITSTOP MX)',
-          '====================================================================',
-          `Дата оформления: ${dateVal}`,
-          `Продавец:        ${sellerName}`,
-          `Покупатель:      ${buyerName} | Тел.: ${buyerPhone} | TG: ${buyerTg}`,
-          `Паспорт:         ${buyerPassport}`,
+          'ДОГОВОР', 'Розничной купли-продажи транспортного средства',
+          `${d.city}                                                               ${dkpFormatDate(d.date)}`,
           '',
-          '1. ПРЕДМЕТ ДОГОВОРА И СТОИМОСТЬ',
-          `Модель / бренд:  ${bike ? `${bike.title} (${bike.brand || 'Бренд не указан'}, ${bike.bikeType || categoryLabel(bike.category)}, ${bike.year ? bike.year + ' г.' : 'год не указан'})` : 'Модель уточняется'}`,
-          `Двигатель / АКБ: ${bike?.engine || '—'}${bike?.power ? ' (' + bike.power + ')' : ''}`,
-          `Колёса / пробег: ${bike?.wheels || '—'} • ${bike?.mileage || '—'}`,
-          `ПТС / учёт:      ${bike?.ptsOwners || 'Не указано'}`,
-          `Номер рамы/мотора/серийный №: ${frameOrVin}`,
-          `Стоимость по ДКП: ${formatRub(priceVal)}`,
-          '',
-          '2. СОСТОЯНИЕ, КОМПЛЕКТНОСТЬ И ДОКУМЕНТЫ',
-          `- Комплектность: ${bike?.equipment || 'не указано; уточнить и вписать при передаче'}.`,
-          `- Состояние: ${bike?.condition || 'не указано'}.`,
-          `- Известные недостатки: ${bike?.knownDefects || 'не указано'}.`,
-          `- Документы и регистрационный статус: ${bike?.documents || bike?.ptsOwners || 'не указано'}.`,
-          `- Условия получения и доставки: согласуются сторонами отдельно.`,
-          '',
-          '3. ЧЕК-ЛИСТ ВЫДАЧИ ТЕХНИКИ И КОМПЛЕКТА',
-          checklistLines,
-          '',
-          'Подпись Продавца: _____________________   Подпись Покупателя: _____________________',
-          '===================================================================='
+          `${d.seller.dkpSellerName || 'Продавец: ______________________________'}, ОГРН/ОГРНИП: ${d.seller.dkpSellerOgrn || '____________'}, в лице ${d.seller.dkpSellerRepresentative || '________________'}, действующего на основании ${d.seller.dkpSellerBasis || '________________'}, с одной стороны, и Покупатель ${d.buyerName}, с другой стороны.`,
+          `Паспорт: ${d.buyerPassport}; дата рождения: ${d.buyerBirthDate}; выдан: ${d.buyerIssuer}; дата выдачи: ${d.buyerIssueDate}; код: ${d.buyerDivisionCode}; адрес: ${d.buyerAddress}.`,
+          '', 'Продавец продаёт транспортное средство / номерной агрегат:',
+          `Идентификационный №: ${d.idNumber}; № кузова: ${d.bodyNumber}; Марка, модель: ${d.model}; № шасси/рамы: ${d.chassisNumber}; Год выпуска: ${d.year}; Цвет: ${d.color}; № двигателя: ${d.engineNumber}; Паспорт ТС: ${d.pts}; Тип: ${d.vehicleType}.`,
+          `Стоимость: ${formatRub(d.price)} (${d.priceWords}).`,
+          `Известные недостатки: ${d.knownDefects}. Комплектность: ${d.equipment}.`,
+          '', `Продавец: ${d.seller.dkpSellerName || '________________'}    Покупатель: ${d.buyerName}`,
+          `Адрес продавца: ${d.seller.dkpSellerAddress || '________________'}    Телефон покупателя: ${d.buyerPhone}`,
+          `ИНН: ${d.seller.dkpSellerInn || '________'} КПП: ${d.seller.dkpSellerKpp || '________'} ОГРН: ${d.seller.dkpSellerOgrn || '________'}`,
+          `Банк: ${d.seller.dkpSellerBank || '________________'} БИК: ${d.seller.dkpSellerBik || '________'} р/с: ${d.seller.dkpSellerAccount || '________________'} к/с: ${d.seller.dkpSellerCorrAccount || '________________'}`,
+          '', 'Транспортное средство / номерной агрегат получил, претензий к комплектности и указанным недостаткам не имею (подпись покупателя): __________________'
         ].join('\n');
       }
 
+      function buildDkpPrintHtml(preview = false) {
+        const d = getDkpData();
+        const esc = escapeHtml;
+        const seller = d.seller;
+        const sellerIntro = `Продавец ${seller.dkpSellerName || '________________________________'}${seller.dkpSellerOgrn ? `, ОГРН/ОГРНИП ${seller.dkpSellerOgrn}` : ''}${seller.dkpSellerInn ? `, ИНН ${seller.dkpSellerInn}` : ''}${seller.dkpSellerRepresentative ? `, в лице ${seller.dkpSellerRepresentative}${seller.dkpSellerBasis ? `, действующего на основании ${seller.dkpSellerBasis}` : ''}` : ''} (далее — «Продавец»), с одной стороны, и Покупатель ${d.buyerName} (далее — «Покупатель»), с другой стороны.`;
+        const sellerDetails = [
+          seller.dkpSellerName,
+          seller.dkpSellerInn ? `ИНН: ${seller.dkpSellerInn}` : '',
+          seller.dkpSellerKpp ? `КПП: ${seller.dkpSellerKpp}` : '',
+          seller.dkpSellerOgrn ? `ОГРН/ОГРНИП: ${seller.dkpSellerOgrn}` : '',
+          seller.dkpSellerAddress ? `Адрес: ${seller.dkpSellerAddress}` : '',
+          seller.dkpSellerBank ? `Банк: ${seller.dkpSellerBank}` : '',
+          seller.dkpSellerBik ? `БИК: ${seller.dkpSellerBik}` : '',
+          seller.dkpSellerAccount ? `р/с: ${seller.dkpSellerAccount}` : '',
+          seller.dkpSellerCorrAccount ? `к/с: ${seller.dkpSellerCorrAccount}` : ''
+        ].filter(Boolean).map(esc).join('<br>') || 'Реквизиты продавца не заполнены';
+        const modelText = `${d.model}${d.year !== '________' ? `, ${d.year} г.` : ''}`;
+        const dateLong = dkpFormatDate(d.date);
+        const body = `
+          <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Договор купли-продажи — PITSTOP MX</title>
+          <style>
+            @page{size:A4;margin:10mm 14mm 10mm}
+            *{box-sizing:border-box}
+            body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:8.8pt;line-height:1.24;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .paper{width:100%;max-width:178mm;margin:0 auto}
+            .doc-title{text-align:center;font-size:12.5pt;font-weight:700;letter-spacing:.03em;margin:0 0 2px;text-transform:uppercase}
+            .doc-subtitle{text-align:center;font-size:9.2pt;margin:0 0 7mm}
+            .city-date{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8mm}
+            .seller-intro{margin:0 0 4mm;text-align:justify;min-height:0}
+            .buyer-block{margin-bottom:5mm}
+            .buyer-name{font-weight:700;text-decoration:underline;text-underline-offset:2px;display:inline-block;min-width:55mm;margin-right:6mm}
+            .buyer-grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:7mm 2.5mm;margin:2mm 0 5mm -7mm}
+            .buyer-grid td{width:50%;vertical-align:bottom;padding:0 0 1mm;border-bottom:1px solid #d5d5d5;min-height:5mm;overflow-wrap:anywhere}
+            .buyer-grid td[colspan="2"]{width:100%}
+            .fieldline b{font-weight:700}
+            .section-lead{margin:0 0 1.5mm}
+            .vehicle-grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:7mm 1.4mm;margin:0 0 3mm -7mm}
+            .vehicle-grid td{width:50%;vertical-align:bottom;padding:0;}
+            .vehicle-row{display:table;width:100%;table-layout:fixed;min-height:5.1mm}
+            .vehicle-row strong,.vehicle-row span{display:table-cell;vertical-align:bottom}
+            .vehicle-row strong{width:34mm;font-size:8.7pt;padding-right:2mm}
+            .vehicle-row span{border-bottom:1px solid #d6d6d6;min-height:4.7mm;overflow-wrap:anywhere}
+            .handover{margin:2mm 0 1mm;text-align:justify}
+            .price-line{margin:1mm 0 4mm;display:grid;grid-template-columns:68mm 1fr;gap:3mm;align-items:end}
+            .price-line strong{white-space:nowrap}
+            .price-words{border-bottom:1px solid #d4d4d4;min-height:5.5mm;overflow-wrap:anywhere}
+            .defects{margin:0 0 2mm;font-size:8.2pt;line-height:1.25}
+            .buyer-ack{margin:0 0 3mm;font-size:7.4pt;color:#333;line-height:1.18}
+            .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm;align-items:end;margin-top:1mm;break-inside:avoid;page-break-inside:avoid}
+            .seller-receipt{font-size:7.9pt;line-height:1.18;min-height:18mm;overflow-wrap:anywhere}
+            .buyer-receipt{text-align:right;font-size:8.5pt;line-height:1.18;min-height:18mm;display:flex;flex-direction:column;justify-content:flex-end}
+            .signature{margin-top:4mm;border-top:1px solid #222;padding-top:1mm;text-align:center;font-size:7.5pt;min-height:6mm}
+            .stamp-area{height:5mm}
+            .print-actions{position:fixed;top:10px;right:10px;display:flex;gap:8px}
+            .print-actions button{border:1px solid #222;border-radius:6px;padding:8px 12px;background:#fff;color:#111;font-weight:700;cursor:pointer}
+            @media print{.print-actions{display:none}.paper{max-width:none}}
+            @media screen{body{padding:10px;background:#eef0f4}.paper{min-height:270mm;padding:12mm 13mm;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.14);max-width:178mm}.print-actions button{box-shadow:0 2px 9px #0002}}
+            body.preview-mode{padding:8px;background:#f4f5f8}body.preview-mode .paper{min-height:0;box-shadow:none;padding:9mm 10mm}body.preview-mode .print-actions{display:none}
+          
+    </style></head><body class="${preview ? 'preview-mode' : ''}">
+          ${preview ? '' : '<div class="print-actions"><button onclick="window.print()">Печать / Сохранить PDF</button><button onclick="window.close()">Закрыть</button></div>'}
+          <main class="paper">
+            <h1 class="doc-title">ДОГОВОР</h1><p class="doc-subtitle">Розничной купли-продажи транспортного средства</p>
+            <div class="city-date"><span>г. ${esc(d.city)}</span><span>${esc(dateLong)}</span></div>
+            <p class="seller-intro">${esc(sellerIntro)}</p>
+            <section class="buyer-block">
+              <div><span class="buyer-name">${esc(d.buyerName)}</span> паспорт <span>${esc(d.buyerPassport)}</span> &nbsp; дата рождения &nbsp; <span>${esc(d.buyerBirthDate)}</span></div>
+              <div style="margin-top:2mm">${esc(d.buyerIssuer)}</div>
+              <table class="buyer-grid"><tbody>
+                <tr><td>Дата выдачи: <b>${esc(dkpFormatDate(d.buyerIssueDate))}</b></td><td>Код: <b>${esc(d.buyerDivisionCode)}</b></td></tr>
+                <tr><td colspan="2">Зарегистрирован по адресу: <b>${esc(d.buyerAddress)}</b></td></tr>
+              </tbody></table>
+            </section>
+            <p class="section-lead">Продавец продаёт транспортное средство / номерной агрегат:</p>
+            <table class="vehicle-grid"><tbody>
+              <tr><td><div class="vehicle-row"><strong>Идент. №</strong><span>${esc(d.idNumber)}</span></div></td><td><div class="vehicle-row"><strong>№ кузова</strong><span>${esc(d.bodyNumber)}</span></div></td></tr>
+              <tr><td><div class="vehicle-row"><strong>Марка, модель</strong><span>${esc(modelText)}</span></div></td><td><div class="vehicle-row"><strong>№ шасси, рамы</strong><span>${esc(d.chassisNumber)}</span></div></td></tr>
+              <tr><td><div class="vehicle-row"><strong>Год выпуска</strong><span>${esc(d.year)}</span></div></td><td><div class="vehicle-row"><strong>Цвет кузова</strong><span>${esc(d.color)}</span></div></td></tr>
+              <tr><td><div class="vehicle-row"><strong>№ двигателя</strong><span>${esc(d.engineNumber)}</span></div></td><td><div class="vehicle-row"><strong>Паспорт ТС</strong><span>${esc(d.pts)}</span></div></td></tr>
+              <tr><td><div class="vehicle-row"><strong>Наименование (тип ТС)</strong><span>${esc(d.vehicleType)}</span></div></td><td><div class="vehicle-row"><strong>Дата выдачи</strong><span>${esc(d.ptsDate)}</span></div></td></tr>
+            </tbody></table>
+            <p class="handover">и передаёт его Покупателю, а Покупатель принимает данное транспортное средство / номерной агрегат и уплачивает его стоимость в</p>
+            <div class="price-line"><strong>${esc(formatRub(d.price))}</strong><div class="price-words">${esc(d.priceWords)}</div></div>
+            <p class="defects"><strong>Известные недостатки:</strong> ${esc(d.knownDefects)}<br><strong>Комплектность:</strong> ${esc(d.equipment)}</p>
+            <p class="buyer-ack">Покупатель подтверждает, что ему предоставлена возможность осмотреть фактический экземпляр до передачи и сообщены перечисленные выше известные недостатки. Данная запись не ограничивает права покупателя в отношении скрытых недостатков, о которых продавец не сообщил.</p>
+            <section class="bottom-grid">
+              <div class="seller-receipt"><div>Средства получены</div><div style="margin-top:1mm">${sellerDetails}</div><div class="stamp-area"></div><div class="signature">(подпись продавца / уполномоченного лица)</div></div>
+              <div class="buyer-receipt"><div>Транспортное средство /<br>номерной агрегат получил,<br>претензий к комплектности<br>и указанным недостаткам не имею</div><div class="signature">(подпись покупателя)</div></div>
+            </section>
+          </main></body></html>`;
+        return body;
+      }
+
       function renderDkpPreview() {
-        const pre = document.getElementById('dkpPreviewText');
-        if (!pre) return;
-        pre.textContent = buildDkpDocumentText();
+        const frame = document.getElementById('dkpPreviewFrame');
+        if (!frame) return;
+        // Isolated sandboxed document: buyer/seller values are HTML-escaped by the template.
+        frame.srcdoc = buildDkpPrintHtml(true);
+      }
+
+      function loadDkpSellerSettings() {
+        try {
+          const data = JSON.parse(localStorage.getItem(DKP_SELLER_SETTINGS_KEY) || '{}');
+          DKP_SELLER_FIELD_IDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !el.value && data[id]) el.value = String(data[id]);
+          });
+        } catch (_) { /* corrupted local preferences are ignored */ }
+      }
+
+      function saveDkpSellerSettings() {
+        try {
+          const data = Object.fromEntries(DKP_SELLER_FIELD_IDS.map((id) => [id, dkpValue(id)]));
+          localStorage.setItem(DKP_SELLER_SETTINGS_KEY, JSON.stringify(data));
+          notify('Реквизиты продавца сохранены только в этом браузере.', 'ok');
+        } catch (error) { notify(`Не удалось сохранить реквизиты: ${error.message || 'ошибка хранилища'}`, 'err'); }
+      }
+
+      function fillDkpFromOrder(order) {
+        if (!order) return;
+        const orderSelect = document.getElementById('dkpOrderSelect');
+        const bikeSelect = document.getElementById('dkpBikeSelect');
+        if (orderSelect) orderSelect.value = String(order.id);
+        if (bikeSelect && order.bikeId && (state.bikes || []).some((b) => String(b.id) === String(order.bikeId))) bikeSelect.value = String(order.bikeId);
+        const values = {
+          dkpBuyerName: order.name || '', dkpBuyerPhone: order.phone || '', dkpBuyerTg: order.tg || '',
+          dkpDealPrice: Number(order.price) > 0 ? String(Number(order.price)) : '',
+          dkpFrameOrVin: state.bikes.find((b) => String(b.id) === String(order.bikeId))?.serialNumber || ''
+        };
+        Object.entries(values).forEach(([id, value]) => { const el = document.getElementById(id); if (el && value) el.value = value; });
+        const bike = state.bikes.find((b) => String(b.id) === String(order.bikeId));
+        if (bike) {
+          const defects = document.getElementById('dkpKnownDefects');
+          const equipment = document.getElementById('dkpEquipment');
+          if (defects && !defects.value) defects.value = bike.knownDefects || '';
+          if (equipment && !equipment.value) equipment.value = bike.equipment || '';
+        }
+        renderDkpPreview();
       }
 
       function renderDkpGenerator() {
         const bikeSel = document.getElementById('dkpBikeSelect');
         const orderSel = document.getElementById('dkpOrderSelect');
         if (!bikeSel || !orderSel) return;
-
         const prevBikeId = bikeSel.value;
         bikeSel.innerHTML = (state.bikes || []).length
           ? state.bikes.map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${formatRub(b.price)} (${escapeHtml(b.status)})</option>`).join('')
-          : `<option value="">— Каталог пуст —</option>`;
-        if (prevBikeId && state.bikes.some((b) => b.id === prevBikeId)) {
-          bikeSel.value = prevBikeId;
-        }
-
+          : '<option value="">— Каталог пуст —</option>';
+        if (prevBikeId && state.bikes.some((b) => String(b.id) === String(prevBikeId))) bikeSel.value = prevBikeId;
         const prevOrderId = orderSel.value;
-        const bookingOrders = (state.orders || []).filter((o) => o.type !== 'buyout');
-        orderSel.innerHTML = `<option value="">— Выбрать заявку —</option>` +
-          bookingOrders
-            .map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.bikeTitle)} • ${escapeHtml(o.name)} (${escapeHtml(o.phone)}) — ${escapeHtml(o.createdAt)}</option>`)
-            .join('');
-        if (prevOrderId && bookingOrders.some((o) => o.id === prevOrderId)) {
-          orderSel.value = prevOrderId;
-        }
-
-        // Покупатель, дата и цена не подставляются автоматически: поля ввода пустые.
-
-        const nameInp = document.getElementById('dkpBuyerName');
-        const phoneInp = document.getElementById('dkpBuyerPhone');
-        const tgInp = document.getElementById('dkpBuyerTg');
-        if (state.profile?.verified) {
-          if (nameInp && !nameInp.value && state.profile.name) nameInp.value = state.profile.name;
-          if (phoneInp && !phoneInp.value && state.profile.phone) phoneInp.value = state.profile.phone;
-          if (tgInp && !tgInp.value && state.profile.tg) tgInp.value = state.profile.tg;
-        }
-
+        const orders = (state.orders || []).filter((o) => o.type === 'booking' && o.orderStatus === 'Закрыта');
+        orderSel.innerHTML = '<option value="">— Выберите завершённую продажу —</option>' + orders.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.bikeTitle)} • ${escapeHtml(o.name)} (${escapeHtml(o.phone)}) — ${escapeHtml(o.createdAt)}</option>`).join('');
+        if (prevOrderId && orders.some((o) => String(o.id) === String(prevOrderId))) orderSel.value = prevOrderId;
+        loadDkpSellerSettings();
         renderDkpPreview();
       }
 
       function printDkpDocument() {
-        const text = buildDkpDocumentText();
-        const escaped = escapeHtml(text);
-        const html = `
-          <!DOCTYPE html>
-          <html lang="ru">
-          <head>
-            <meta charset="UTF-8" />
-            <title>ДКП и акт приёма-передачи — PITSTOP MX</title>
-            <style>
-              body { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #111827; padding: 24px; background: #fff; }
-              pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; line-height: 1.5; margin: 0; }
-              @media print { body { padding: 10px; } }
-            
-  </style>
-          </head>
-          <body>
-            <pre>${escaped}</pre>
-            <script>window.onload = function(){ window.print(); };<\/script>
-          </body>
-          </html>
-        `;
-        const win = window.open('', '_blank', 'width=880,height=720');
-        if (win) {
-          win.document.open();
-          win.document.write(html);
-          win.document.close();
-        } else {
-          notify('Разрешите всплывающие окна для печати ДКП.', 'err');
-        }
+        const popup = window.open('', '_blank', 'width=980,height=820');
+        if (!popup) { notify('Разрешите всплывающие окна для печати ДКП.', 'err'); return; }
+        let printed = false;
+        const triggerPrint = () => {
+          if (printed || popup.closed) return;
+          printed = true;
+          try { popup.focus(); popup.print(); }
+          catch (error) { notify(`Не удалось открыть печать ДКП: ${error.message || 'ошибка браузера'}`, 'err'); }
+        };
+        // Handler is attached before document.write: the load event can fire immediately after close().
+        popup.addEventListener('load', () => setTimeout(triggerPrint, 300), { once: true });
+        popup.document.open();
+        popup.document.write(buildDkpPrintHtml(false));
+        popup.document.close();
+        // Fallback for browsers that finish document.write before attaching the load event.
+        setTimeout(triggerPrint, 900);
       }
 
       function fillBikeEditor(bike) {
@@ -10712,7 +11328,7 @@ await restoreProfileSession();
           document.getElementById('edDocuments').value = '';
           document.getElementById('edBikeVideoUrl').value = '';
           document.getElementById('edPrice').value = '';
-          document.getElementById('edOldPrice').value = '';
+          // Поле старой цены удалено: скидка управляется только акцией «Байк недели».
           document.getElementById('edPurchasePrice').value = '';
           document.getElementById('edRepairCost').value = '';
           document.getElementById('edBikeType').value = '';
@@ -10757,7 +11373,6 @@ await restoreProfileSession();
         document.getElementById('edDocuments').value = bike.documents || '';
         document.getElementById('edBikeVideoUrl').value = bike.videoUrl || '';
         document.getElementById('edPrice').value = String(Number(bike.price) || 0);
-        document.getElementById('edOldPrice').value = bike.oldPrice ? String(Number(bike.oldPrice)) : '';
         document.getElementById('edPurchasePrice').value = String(Number(bike.purchasePrice) || 0);
         document.getElementById('edRepairCost').value = String(Number(bike.repairCost) || 0);
         document.getElementById('edBikeType').value = avito.bikeType;
@@ -10879,7 +11494,7 @@ await restoreProfileSession();
                     ${o.delivery ? `<div>${o.type === 'buyout' ? 'Описание / комментарий' : o.type === 'tradein' ? 'Параметры обмена' : 'Получение'}: ${escapeHtml(o.delivery)}</div>` : ''}
                     ${timerLine}
                     ${o.type === 'booking' ? `<label class="order-inspection-check"><input type="checkbox" data-order-inspection="${safeOrderId}" ${o.buyerInspected ? 'checked' : ''}> <span>Фактический осмотр покупателем проведён при передаче</span></label>` : ''}
-                    ${o.type === 'booking' && curOrderStatus === 'Закрыта' ? `<div style="margin-top:9px;"><button class="btn btn-primary" type="button" data-send-purchase-email="${safeOrderId}" ${o.email ? '' : 'disabled title="В заявке не указан email покупателя"'}>Отправить поздравление и PDF-инструкцию</button></div>` : ''}
+                    ${o.type === 'booking' && curOrderStatus === 'Закрыта' ? `<div class="order-completion-actions" style="margin-top:9px;"><button class="btn btn-primary" type="button" data-order-open-dkp="${safeOrderId}">Сформировать ДКП</button><button class="btn" type="button" data-send-purchase-email="${safeOrderId}" ${o.email ? '' : 'disabled title="В заявке не указан email покупателя"'}>Отправить поздравление и PDF-инструкцию</button></div>` : ''}
                     ${o.type === 'booking' ? `<div class="field" style="margin-top:8px;"><label>Email для поздравления и инструкции</label><input type="email" data-order-email-input="${safeOrderId}" value="${escapeHtml(o.email || '')}" placeholder="email покупателя" /></div>` : ''}
                     <div class="order-controls-grid">
                       <div class="field">
@@ -11032,6 +11647,23 @@ await restoreProfileSession();
         pullAdminOrdersAndFinance(false);
       });
 
+      document.getElementById('ordersList')?.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest('[data-order-open-dkp]');
+        if (!button) return;
+        const orderId = button.getAttribute('data-order-open-dkp');
+        const order = (state.orders || []).find((item) => String(item.id) === String(orderId));
+        if (!order || order.type !== 'booking' || order.orderStatus !== 'Закрыта') {
+          notify('ДКП можно сформировать по завершённой продаже.', 'err');
+          return;
+        }
+        if (typeof fillDkpFromOrder === 'function') fillDkpFromOrder(order);
+        switchAdminTab('dkp');
+        document.getElementById('adminModal')?.scrollTo?.({ top: 0, behavior: 'smooth' });
+        notify('Данные завершённой продажи подставлены в шаблон ДКП. Проверьте паспортные данные и реквизиты перед печатью.', 'info');
+      });
+
       document.getElementById('ordersList')?.addEventListener('click', async (event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
@@ -11176,37 +11808,30 @@ await restoreProfileSession();
       document.getElementById('printAccountingSummaryBtn')?.addEventListener('click', printAccountingSummary);
 
       [
-        'dkpBikeSelect', 'dkpOrderSelect', 'dkpBuyerName', 'dkpBuyerPhone', 'dkpBuyerPassport',
-        'dkpBuyerTg', 'dkpDealPrice', 'dkpFrameOrVin', 'dkpHandoverDate',
-        'dkpChkGrips', 'dkpChkStrap', 'dkpChkRevision', 'dkpChkKeys', 'dkpChkDkpSigned'
+        ...DKP_ALL_FIELD_IDS, 'dkpBikeSelect', 'dkpOrderSelect', 'dkpChkGrips', 'dkpChkStrap',
+        'dkpChkRevision', 'dkpChkKeys', 'dkpChkDkpSigned'
       ].forEach((id) => {
         const el = document.getElementById(id);
         el?.addEventListener('input', renderDkpPreview);
         el?.addEventListener('change', () => {
           if (id === 'dkpBikeSelect') {
-            const b = state.bikes.find((x) => x.id === el.value);
+            const b = state.bikes.find((x) => String(x.id) === String(el.value));
             const priceInp = document.getElementById('dkpDealPrice');
+            const frameInp = document.getElementById('dkpFrameOrVin');
+            const defectsInp = document.getElementById('dkpKnownDefects');
+            const equipmentInp = document.getElementById('dkpEquipment');
             if (b && priceInp) priceInp.value = String(Number(b.price) || 0);
+            if (b && frameInp && !frameInp.value && b.serialNumber) frameInp.value = b.serialNumber;
+            if (b && defectsInp && !defectsInp.value) defectsInp.value = b.knownDefects || '';
+            if (b && equipmentInp && !equipmentInp.value) equipmentInp.value = b.equipment || '';
           } else if (id === 'dkpOrderSelect' && el.value) {
-            const ord = state.orders.find((x) => x.id === el.value);
-            if (ord) {
-              if (ord.bikeId && state.bikes.some((b) => b.id === ord.bikeId)) {
-                const bSel = document.getElementById('dkpBikeSelect');
-                if (bSel) bSel.value = ord.bikeId;
-              }
-              const nInp = document.getElementById('dkpBuyerName');
-              const pInp = document.getElementById('dkpBuyerPhone');
-              const tInp = document.getElementById('dkpBuyerTg');
-              const prInp = document.getElementById('dkpDealPrice');
-                  if (nInp && ord.name) nInp.value = ord.name;
-              if (pInp && ord.phone) pInp.value = ord.phone;
-              if (tInp && ord.tg) tInp.value = ord.tg;
-              if (prInp && ord.price) prInp.value = String(Number(ord.price) || 0);
-            }
+            const ord = state.orders.find((x) => String(x.id) === String(el.value));
+            if (ord) fillDkpFromOrder(ord);
           }
           renderDkpPreview();
         });
       });
+      document.getElementById('saveDkpSellerSettingsBtn')?.addEventListener('click', saveDkpSellerSettings);
 
       document.getElementById('copyDkpBtn')?.addEventListener('click', () => {
         const text = buildDkpDocumentText();
@@ -11518,7 +12143,7 @@ await restoreProfileSession();
         const category = document.getElementById('edCategory')?.value || 'unknown';
         const status = document.getElementById('edStatus')?.value || 'В наличии';
         const price = Math.max(0, Number(document.getElementById('edPrice')?.value) || 0);
-        const oldPrice = Math.max(0, Number(document.getElementById('edOldPrice')?.value) || 0);
+        const oldPrice = 0; // Устаревшее поле не участвует в расчёте скидок; скидка только у активного «Байка недели».
         const purchasePrice = Math.max(0, Number(document.getElementById('edPurchasePrice')?.value) || 0);
         const repairCost = Math.max(0, Number(document.getElementById('edRepairCost')?.value) || 0);
         const avito = normalizeBikeAvitoFields({
@@ -11916,10 +12541,20 @@ await restoreProfileSession();
         startSiteSnow();
 
         const buttonFlakeMap = new WeakMap();
+        const snowControlSelector = 'button:not(.brand):not([data-no-snow]), a.btn:not([data-no-snow]), a.nav-btn:not([data-no-snow]), .nav-btn:not([data-no-snow])';
 
         function ensureButtonSnow(btn) {
           if (!(btn instanceof HTMLElement)) return null;
-          if (btn.closest('#snowfallCanvas')) return null;
+          if (btn.closest('#snowfallCanvas') || btn.matches('[data-no-snow]')) return null;
+          // Wrap plain text nodes so the snow layer can animate above the button surface without ever shifting/covering its label.
+          [...btn.childNodes].forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+              const label = document.createElement('span');
+              label.className = 'btn-snow-label';
+              label.textContent = node.textContent;
+              btn.replaceChild(label, node);
+            }
+          });
           let entry = buttonFlakeMap.get(btn);
           if (entry && btn.contains(entry.layer)) return entry;
 
@@ -11972,7 +12607,7 @@ await restoreProfileSession();
         }
 
         function refreshAllButtonsSnow() {
-          document.querySelectorAll('button, a.btn').forEach((el) => {
+          document.querySelectorAll(snowControlSelector).forEach((el) => {
             ensureButtonSnow(el);
           });
         }
@@ -12049,9 +12684,14 @@ await restoreProfileSession();
         });
         observer.observe(document.body, { childList: true, subtree: true });
 
-        document.addEventListener('pointerdown', (e) => {
-          const btn = e.target.closest('button, a.btn');
-          if (btn) dropButtonSnow(btn);
+        const animatePressedControl = (target) => {
+          if (!(target instanceof Element)) return;
+          const btn = target.closest(snowControlSelector);
+          if (btn && !btn.matches(':disabled,[aria-disabled="true"]')) dropButtonSnow(btn);
+        };
+        document.addEventListener('pointerdown', (event) => animatePressedControl(event.target), { passive: true });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') animatePressedControl(event.target);
         }, { passive: true });
       }
 
@@ -12185,6 +12825,8 @@ await restoreProfileSession();
           setReviewStatus('Фото должно быть JPG, PNG или WebP и не больше 5 МБ.', true); return;
         }
         if (submit) submit.disabled = true;
+        let uploadedReviewPhotoPath = null;
+        let reviewInsertCommitted = false;
         try {
           let photoPath = null;
           if (file) {
@@ -12193,6 +12835,7 @@ await restoreProfileSession();
             const { error: uploadError } = await profileSdk.storage.from('pitstop-review-photos').upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
             if (uploadError) throw uploadError;
             photoPath = path;
+            uploadedReviewPhotoPath = path;
           }
           const { error } = await profileSdk.from('pitstop_reviews').insert({
             user_id: session.user.id, bike_id: String(bike.id), bike_title: bike.title,
@@ -12200,42 +12843,82 @@ await restoreProfileSession();
             publish_consent_at: new Date().toISOString(), status: 'pending'
           });
           if (error) throw error;
+          reviewInsertCommitted = true;
           reviewForm.reset();
           setReviewStatus('Спасибо! Отзыв отправлен на модерацию.');
+          if (adminUnlocked) renderAdminReviews(true);
         } catch (error) {
+          if (uploadedReviewPhotoPath && !reviewInsertCommitted) {
+            try { await profileSdk.storage.from('pitstop-review-photos').remove([uploadedReviewPhotoPath]); }
+            catch (cleanupError) { console.warn('PITSTOP orphan review photo:', cleanupError); }
+          }
           setReviewStatus(`Не удалось отправить отзыв: ${error.message || 'ошибка'}`, true);
         } finally { if (submit) submit.disabled = false; }
       });
 
       let adminReviewRows = [];
       let adminReviewsLoading = false;
-      async function renderAdminReviews() {
+      let adminReviewsReloadQueued = false;
+      let reviewRealtimeChannel = null;
+
+      // Every administrative review operation goes through a server function.
+      // The function validates the user's Supabase JWT + is_pitstop_admin(),
+      // then performs DB changes in a security-definer transaction and cleans Storage.
+      async function pitstopReviewAdminRequest(action, payload = {}) {
+        if (!supabaseIsConfigured()) throw new Error('Supabase не настроен.');
+        const token = await getAdminAccessToken();
+        if (!token) throw new Error('Сессия администратора завершилась. Войдите заново.');
+        const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/functions/v1/pitstop-review-admin`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ action, ...payload }),
+          cache: 'no-store'
+        });
+        const raw = await response.text();
+        let data = {};
+        if (raw) { try { data = JSON.parse(raw); } catch (_) { data = { error: raw }; } }
+        if (!response.ok || data?.ok === false) {
+          const detail = data?.error || data?.message || `HTTP ${response.status}`;
+          const error = new Error(detail);
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      }
+
+      function reviewEditBikeOptions(selectedId) {
+        const found = (state.bikes || []).some((bike) => String(bike.id) === String(selectedId));
+        const current = found ? '' : `<option value="${escapeHtml(selectedId || '')}" selected>${escapeHtml('Текущая модель (нет в каталоге)')}</option>`;
+        return current + (state.bikes || []).map((bike) => `<option value="${escapeHtml(bike.id)}" ${String(bike.id) === String(selectedId) ? 'selected' : ''}>${escapeHtml(bike.title || 'Без названия')}</option>`).join('');
+      }
+
+      async function renderAdminReviews(force = false) {
         const host = document.getElementById('adminReviewsList');
-        if (!host || !adminUnlocked || !createSupabaseClients() || adminReviewsLoading) return;
+        if (!host || !adminUnlocked || !createSupabaseClients()) return;
+        if (adminReviewsLoading) { if (force) adminReviewsReloadQueued = true; return; }
         adminReviewsLoading = true;
         try {
-          const rows = [];
-          const pageSize = 1000;
-          for (let offset = 0; offset < 10000; offset += pageSize) {
-            const page = await supabaseRequest(`/rest/v1/pitstop_reviews?select=id,bike_id,bike_title,rating,review_text,photo_path,created_at,user_id,status&order=created_at.desc&limit=${pageSize}&offset=${offset}`, { admin: true });
-            const batch = Array.isArray(page) ? page : [];
-            rows.push(...batch);
-            if (batch.length < pageSize) break;
-            if (offset >= 9000) throw new Error('В таблице больше 10 000 отзывов; сброс/удаление остановлено, чтобы не выполнить неполную операцию.');
-          }
-          adminReviewRows = rows;
+          const result = await pitstopReviewAdminRequest('list');
+          adminReviewRows = Array.isArray(result?.reviews) ? result.reviews : [];
           const counts = {
             pending: adminReviewRows.filter((r) => r.status === 'pending').length,
             published: adminReviewRows.filter((r) => r.status === 'published').length,
             rejected: adminReviewRows.filter((r) => r.status === 'rejected').length
           };
+          const cleanupCount = Number(result?.photo_cleanup_pending || 0);
           const toolbar = `<div class="admin-review-toolbar">
             <div class="review-meta">Всего: ${adminReviewRows.length} • На модерации: ${counts.pending} • Опубликовано: ${counts.published} • Отклонено: ${counts.rejected}</div>
             <div class="admin-review-actions">
+              ${cleanupCount ? `<button class="btn" type="button" data-review-cleanup>Повторить очистку фото (${cleanupCount})</button>` : ''}
               <button class="btn" type="button" data-review-reset-all ${adminReviewRows.length ? '' : 'disabled'}>Сбросить статусы</button>
               <button class="btn" type="button" data-review-delete-all ${adminReviewRows.length ? '' : 'disabled'} style="color:#fca5a5;">Удалить все отзывы</button>
             </div>
-          </div>`;
+          </div>
+          <div class="admin-review-sync-note">Изменения записываются на сервер Supabase. Список автоматически обновляется; удалённые отзывы и связанные фото очищаются отдельно с повторными попытками.</div>`;
           if (!adminReviewRows.length) {
             host.innerHTML = toolbar + '<p style="font-size:12px;color:var(--muted);">Отзывов пока нет.</p>';
             return;
@@ -12253,6 +12936,15 @@ await restoreProfileSession();
               <p style="white-space:pre-wrap;font-size:12px;">${escapeHtml(row.review_text || '')}</p>
               ${photo ? `<img class="review-photo-preview" src="${escapeHtml(photo)}" alt="Фото отзыва" loading="lazy" />` : ''}
               <div class="review-meta">${escapeHtml(new Date(row.created_at).toLocaleString('ru-RU'))} • ${escapeHtml(row.id)}</div>
+              <details class="admin-review-edit">
+                <summary>Редактировать текст, оценку или модель</summary>
+                <div class="review-edit-fields">
+                  <label>Модель<select data-review-edit-bike>${reviewEditBikeOptions(row.bike_id)}</select></label>
+                  <label>Оценка<select data-review-edit-rating>${[5,4,3,2,1].map((n) => `<option value="${n}" ${Number(row.rating) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label>
+                  <label style="grid-column:1/-1;">Текст отзыва<textarea data-review-edit-text maxlength="3000" required>${escapeHtml(row.review_text || '')}</textarea></label>
+                  <button class="btn btn-primary" type="button" data-review-save="${escapeHtml(row.id)}">Сохранить изменения</button>
+                </div>
+              </details>
               <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
                 ${row.status !== 'published' ? `<button class="btn btn-primary" type="button" data-review-moderate="published" data-review-id="${escapeHtml(row.id)}">Опубликовать</button>` : ''}
                 ${row.status !== 'pending' ? `<button class="btn" type="button" data-review-reset="${escapeHtml(row.id)}">На модерацию</button>` : ''}
@@ -12262,28 +12954,36 @@ await restoreProfileSession();
             </div>`;
           }).join('');
         } catch (error) {
-          host.textContent = `Не удалось загрузить отзывы: ${error.message || 'ошибка'}. Проверьте новую SQL-миграцию и роль администратора.`;
+          host.innerHTML = `<div class="info-box">Не удалось загрузить отзывы: ${escapeHtml(error.message || 'ошибка')}.<br><small>Проверьте применение миграции <code>202612190002_pitstop_review_server_sync.sql</code> и развёртывание Edge Function <code>pitstop-review-admin</code>.</small></div>`;
         } finally {
           adminReviewsLoading = false;
+          if (adminReviewsReloadQueued) {
+            adminReviewsReloadQueued = false;
+            queueMicrotask(() => renderAdminReviews(true));
+          }
         }
       }
 
-      async function deleteAdminReview(row) {
-        if (!row?.id) return false;
-        await supabaseRequest(`/rest/v1/pitstop_reviews?id=eq.${encodeURIComponent(row.id)}`, {
-          method: 'DELETE', admin: true, headers: { Prefer: 'return=minimal' }
-        });
-        if (row.photo_path) {
-          try {
-            await supabaseRequest('/storage/v1/object/pitstop-review-photos', {
-              method: 'DELETE', admin: true, body: { prefixes: [String(row.photo_path)] }
-            });
-          } catch (storageError) {
-            console.warn('PITSTOP review photo orphan cleanup:', storageError);
-            notify('Отзыв удалён, но файл фото не удалось удалить из Storage. Проверьте права Storage.', 'err');
+      async function runReviewAdminAction(button, action, payload = {}, successMessage = '') {
+        const oldText = button?.textContent || '';
+        if (button) { button.disabled = true; button.textContent = 'Сохраняем…'; }
+        const card = button?.closest('[data-review-card]');
+        card?.classList.add('is-saving');
+        try {
+          const result = await pitstopReviewAdminRequest(action, payload);
+          if (successMessage) notify(successMessage, 'ok');
+          if (result?.photo_cleanup?.pending) {
+            notify(`Записи удалены. Фото поставлены в очередь очистки (${result.photo_cleanup.pending}); повторная очистка будет выполнена автоматически.`, 'err');
           }
+          await renderAdminReviews(true);
+          await loadPublicReviews();
+          return result;
+        } catch (error) {
+          notify(`Изменение не сохранено на сервере: ${error.message || 'ошибка'}`, 'err');
+          if (button) { button.disabled = false; button.textContent = oldText; }
+          card?.classList.remove('is-saving');
+          return null;
         }
-        return true;
       }
 
       document.getElementById('adminReviewsList')?.addEventListener('click', async (event) => {
@@ -12294,75 +12994,69 @@ await restoreProfileSession();
         const deleteOne = target.closest('[data-review-delete]');
         const resetAll = target.closest('[data-review-reset-all]');
         const deleteAll = target.closest('[data-review-delete-all]');
-        const button = moderate || resetOne || deleteOne || resetAll || deleteAll;
-        if (!button) return;
-        if (button.disabled) return;
-        const id = moderate?.getAttribute('data-review-id') || resetOne?.getAttribute('data-review-reset') || deleteOne?.getAttribute('data-review-delete');
+        const saveEdit = target.closest('[data-review-save]');
+        const cleanup = target.closest('[data-review-cleanup]');
+        const button = moderate || resetOne || deleteOne || resetAll || deleteAll || saveEdit || cleanup;
+        if (!button || button.disabled) return;
+        const id = moderate?.getAttribute('data-review-id') || resetOne?.getAttribute('data-review-reset') || deleteOne?.getAttribute('data-review-delete') || saveEdit?.getAttribute('data-review-save');
         const row = id ? adminReviewRows.find((r) => String(r.id) === String(id)) : null;
-        const previousText = button.textContent;
-        if (deleteOne && !window.confirm('Удалить этот отзыв без возможности восстановления?')) return;
-        if (resetAll && !window.confirm('Вернуть ВСЕ отзывы в статус «На модерации»? Публичная лента временно скроет их до повторной публикации.')) return;
-        if (deleteAll && !window.confirm(`Удалить все ${adminReviewRows.length} отзывов вместе с фото? Это действие необратимо.`)) return;
-        button.disabled = true;
-        try {
-          if (moderate) {
-            const status = moderate.getAttribute('data-review-moderate');
-            await supabaseRequest(`/rest/v1/pitstop_reviews?id=eq.${encodeURIComponent(id)}`, {
-              method: 'PATCH', body: { status, moderated_at: new Date().toISOString() }, admin: true,
-              headers: { Prefer: 'return=minimal' }
-            });
-            notify(status === 'published' ? 'Отзыв опубликован.' : 'Отзыв отклонён.', 'ok');
-          } else if (resetOne) {
-            await supabaseRequest(`/rest/v1/pitstop_reviews?id=eq.${encodeURIComponent(id)}`, {
-              method: 'PATCH', body: { status: 'pending', moderated_at: null }, admin: true,
-              headers: { Prefer: 'return=minimal' }
-            });
-            notify('Статус отзыва сброшен: он снова ожидает модерации.', 'ok');
-          } else if (deleteOne) {
-            await deleteAdminReview(row);
-            notify('Отзыв удалён.', 'ok');
-          } else if (resetAll) {
-            // A single PostgREST update is atomic and avoids one request per review.
-            await supabaseRequest('/rest/v1/pitstop_reviews?status=neq.pending', {
-              method: 'PATCH', body: { status: 'pending', moderated_at: null }, admin: true,
-              headers: { Prefer: 'return=minimal' }
-            });
-            notify('Статусы всех отзывов сброшены на «На модерации».', 'ok');
-          } else if (deleteAll) {
-            const photoPaths = adminReviewRows.map((review) => String(review.photo_path || '')).filter(Boolean);
-            // Delete rows first; RLS only permits this to admins.
-            await supabaseRequest('/rest/v1/pitstop_reviews?id=not.is.null', {
-              method: 'DELETE', admin: true, headers: { Prefer: 'return=minimal' }
-            });
-            let photoCleanupFailed = false;
-            for (let offset = 0; offset < photoPaths.length; offset += 100) {
-              try {
-                await supabaseRequest('/storage/v1/object/pitstop-review-photos', {
-                  method: 'DELETE', admin: true, body: { prefixes: photoPaths.slice(offset, offset + 100) }
-                });
-              } catch (storageError) {
-                photoCleanupFailed = true;
-                console.warn('PITSTOP bulk review photo cleanup:', storageError);
-              }
-            }
-            notify(photoCleanupFailed
-              ? 'Отзывы удалены, но некоторые фото остались в Storage — проверьте права удаления.'
-              : 'Все отзывы и фотографии удалены.', photoCleanupFailed ? 'err' : 'ok');
-          }
-          await renderAdminReviews();
-          await loadPublicReviews();
-        } catch (error) {
-          button.disabled = false;
-          button.textContent = previousText;
-          notify(`Действие с отзывом не выполнено: ${error.message || 'ошибка'}`, 'err');
+        if ((deleteOne && !window.confirm('Удалить этот отзыв из базы Supabase и поставить его фото в очередь удаления?'))
+          || (resetAll && !window.confirm('Вернуть ВСЕ отзывы в статус «На модерации»? Публичная лента скроет их до повторной публикации.'))
+          || (deleteAll && !window.confirm(`Удалить все ${adminReviewRows.length} отзывов из базы и очистить связанные фото?`))) return;
+        if (moderate) {
+          const status = moderate.getAttribute('data-review-moderate');
+          await runReviewAdminAction(button, 'update', { id, fields: { status } }, status === 'published' ? 'Отзыв опубликован на сайте.' : 'Отзыв отклонён.');
+        } else if (resetOne) {
+          await runReviewAdminAction(button, 'reset_one', { id }, 'Отзыв возвращён на модерацию.');
+        } else if (deleteOne) {
+          await runReviewAdminAction(button, 'delete_one', { id }, 'Отзыв удалён из базы данных.');
+        } else if (resetAll) {
+          await runReviewAdminAction(button, 'reset_all', {}, 'Все отзывы возвращены на модерацию.');
+        } else if (deleteAll) {
+          await runReviewAdminAction(button, 'delete_all', {}, 'Все отзывы удалены из базы данных.');
+        } else if (cleanup) {
+          await runReviewAdminAction(button, 'cleanup_pending', {}, 'Очередь фотографий обработана.');
+        } else if (saveEdit) {
+          const card = button.closest('[data-review-card]');
+          const text = String(card?.querySelector('[data-review-edit-text]')?.value || '').trim();
+          const rating = Number(card?.querySelector('[data-review-edit-rating]')?.value || 5);
+          const bikeId = String(card?.querySelector('[data-review-edit-bike]')?.value || '');
+          const bike = (state.bikes || []).find((item) => String(item.id) === bikeId);
+          if (text.length < 5 || text.length > 3000) { notify('Текст отзыва должен содержать от 5 до 3000 символов.', 'err'); return; }
+          if (!Number.isInteger(rating) || rating < 1 || rating > 5) { notify('Оценка должна быть от 1 до 5.', 'err'); return; }
+          const bikeTitle = bike?.title || row?.bike_title || 'Модель не указана';
+          await runReviewAdminAction(button, 'update', { id, fields: { review_text: text, rating, bike_id: bikeId, bike_title: bikeTitle } }, 'Изменения отзыва сохранены в Supabase.');
         }
       });
+
+      function setupReviewRealtimeSync() {
+        if (!createSupabaseClients() || reviewRealtimeChannel) return;
+        reviewRealtimeChannel = realtimeClient.channel('pitstop-reviews-public-sync')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'pitstop_reviews' }, () => {
+            loadPublicReviews();
+            if (adminUnlocked) renderAdminReviews(true);
+          })
+          .subscribe((status) => {
+            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              console.warn('PITSTOP review realtime status:', status);
+            }
+          });
+      }
+
+      // Polling is a fallback for admin-only pending/rejected rows, which anon Realtime cannot see.
+      setInterval(() => {
+        if (document.hidden) return;
+        loadPublicReviews();
+        const tab = document.getElementById('adminReviewsTab');
+        if (adminUnlocked && tab && tab.style.display !== 'none') renderAdminReviews(true);
+      }, 20000);
 
       renderAll();
       initSnowfall();
       setupCloudConnection().then(() => {
         renderPublicPassportRoute();
         loadPublicReviews();
+        setupReviewRealtimeSync();
         refreshReviewBikeOptions();
         if (new URLSearchParams(location.search).get('admin') === '1') {
           document.getElementById('openAdminBtn')?.click();
