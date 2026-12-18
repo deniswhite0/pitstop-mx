@@ -2926,12 +2926,12 @@
         <button class="nav-btn cat-gas" data-sec="gas" type="button">Бензиновые</button>
         <button class="nav-btn cat-electric" data-sec="electric" type="button">Электрички</button>
         <button class="nav-btn cat-stunt" data-sec="stunt" type="button">Стант</button>
-        <button class="nav-btn cat-bonus" id="openBonusNavBtn" type="button">Регистрация и бонусы</button>
+        
         <button class="nav-btn" id="openFavoritesNavBtn" type="button" style="color:#fde68a; border-color:rgba(251, 191, 36, 0.45); background:rgba(251, 191, 36, 0.14);">
           Избранное: <span id="navFavCount">0</span>
         </button>
-        <a class="btn btn-call btn-compact" id="topCallBtn" href="tel:+79522675853">Позвонить: 79522675853</a>
-        <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
+        <a class="btn btn-call btn-compact" id="topCallBtn" href="#sellBikeSection">Контакт не указан</a>
+        
         <button class="btn btn-compact" id="openAdminBtn" type="button">Админ</button>
       </div>
     </div>
@@ -3040,12 +3040,11 @@
 
       <section class="bonus-banner" id="bonusBanner">
         <div>
-          <h2>Регистрация и бонусы (2FA)</h2>
+          <h2>Бонусная программа временно недоступна</h2>
           <p id="bonusStatusText">
-            Подтвердите телефон и Telegram кодом 2FA, чтобы выбрать один подарок к покупке (применяется 1 раз).
+            Подключение подтверждения телефона/Telegram ещё не настроено. Заявки на покупку и бронирование работают без профиля и бонусов.
           </p>
         </div>
-        <button class="btn btn-blue" id="openBonusBtn" type="button">Регистрация и бонусы</button>
       </section>
     </div>
 
@@ -3159,62 +3158,10 @@
       </div>
 
       <div id="profileGuestView">
-        <div class="prof-tabs">
-          <button class="adm-tab-btn active" id="profTabRegBtn" type="button" data-prof-tab="register">Регистрация профиля</button>
-          <button class="adm-tab-btn" id="profTabLoginBtn" type="button" data-prof-tab="login">Вход в профиль</button>
+        <div class="info-box" style="margin-bottom:12px; border-color:rgba(250,204,21,.45);">
+          <strong>Профили временно отключены.</strong>
+          <p style="margin:6px 0 0;">Для защиты аккаунтов нужен настоящий серверный код подтверждения SMS или Telegram. Имя, телефон и ник сами по себе не подтверждают владение аккаунтом. Заявку на покупку или бронирование можно оставить без регистрации.</p>
         </div>
-
-        <form id="profileRegisterForm">
-          <div class="form-grid">
-            <div class="field full">
-              <label for="profRegName">Имя покупателя *</label>
-              <input id="profRegName" type="text" required placeholder="Например: Алексей" />
-            </div>
-            <div class="field">
-              <label for="profRegPhone">Номер телефона *</label>
-              <input id="profRegPhone" type="tel" required placeholder="+7 921 123-45-67" />
-            </div>
-            <div class="field">
-              <label for="profRegTg">Telegram *</label>
-              <input id="profRegTg" type="text" required placeholder="@username" />
-            </div>
-            <div class="field full">
-              <label for="profRegGift">Выбор бонуса к первому заказу (по 2FA, 1 раз)</label>
-              <select id="profRegGift">
-                <option value="grips">Грипсы в комплекте</option>
-                <option value="strap">Резинка для держателя телефона на сидушку</option>
-                <option value="oil_10w40">Литр масла 10W-40</option>
-                <option value="chain_lube">Смазка цепи</option>
-              </select>
-            </div>
-          </div>
-          <div id="profRegError" style="margin-top:8px; font-size:12px; color:#fca5a5; display:none;"></div>
-          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" style="flex:1;" type="submit">Создать профиль</button>
-            <button class="btn btn-blue" id="profOpenBonusRegBtn" type="button">Подтвердить 2FA</button>
-          </div>
-        </form>
-
-        <form id="profileLoginForm" style="display:none;">
-          <div class="form-grid">
-            <div class="field full">
-              <label for="profLoginName">Имя (если вход с нового устройства)</label>
-              <input id="profLoginName" type="text" placeholder="Ваше имя" />
-            </div>
-            <div class="field">
-              <label for="profLoginPhone">Номер телефона *</label>
-              <input id="profLoginPhone" type="tel" required placeholder="+7 921 123-45-67" />
-            </div>
-            <div class="field">
-              <label for="profLoginTg">Telegram *</label>
-              <input id="profLoginTg" type="text" required placeholder="@username" />
-            </div>
-          </div>
-          <div id="profLoginError" style="margin-top:8px; font-size:12px; color:#fca5a5; display:none;"></div>
-          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" style="flex:1;" type="submit">Войти в профиль</button>
-          </div>
-        </form>
       </div>
 
       <div id="profileActiveView" style="display:none;">
@@ -3340,7 +3287,7 @@
         <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Получатель заявки на трейд-ин</div>
           <div id="tiReqMgrInfo" style="font-size:12px; color:var(--text); margin-top:4px;">
-            Главный менеджер: Денис Дровосеков (@denis_whitee)
+            Контакт менеджера не настроен.
           </div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
             Заявка фиксируется отдельно от выкупа техники и открывает чат в Telegram с готовым расчётом доплаты.
@@ -3349,7 +3296,7 @@
 
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1; min-width:170px;" type="submit">Отправить в TG по трейд-ин</button>
-          <a class="btn btn-tg" id="tiReqDirectTgBtn" href="https://t.me/denis_whitee" target="_blank" rel="noopener">Открыть TG</a>
+          <a class="btn btn-tg" id="tiReqDirectTgBtn" href="#" hidden target="_blank" rel="noopener">Открыть TG</a>
           <button class="btn" id="cancelTradeInReqBtn" type="button">Отмена</button>
         </div>
       </form>
@@ -3485,7 +3432,7 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <a class="btn btn-tg" id="detTgManagerBtn" href="https://t.me/denis_whitee" target="_blank" rel="noopener">Написать менеджеру в TG</a>
+            <a class="btn btn-tg" id="detTgManagerBtn" href="#" hidden target="_blank" rel="noopener">Написать менеджеру в TG</a>
             <button class="btn" id="closeDetailBottomBtn" type="button">Закрыть сводку</button>
           </div>
         </div>
@@ -3507,16 +3454,16 @@
       <form id="bookingForm">
         <div class="form-grid">
           <div class="field full">
-            <label for="bookName">Имя покупателя (из профиля) *</label>
+            <label for="bookName">Имя покупателя *</label>
             <input id="bookName" type="text" required placeholder="Как к вам обращаться" />
           </div>
           <div class="field">
-            <label for="bookPhone">Номер телефона (профиль) *</label>
-            <input id="bookPhone" type="tel" required readonly />
+            <label for="bookPhone">Номер телефона *</label>
+            <input id="bookPhone" type="tel" required autocomplete="tel" placeholder="+7 900 000-00-00" />
           </div>
           <div class="field">
-            <label for="bookTg">Telegram (профиль) *</label>
-            <input id="bookTg" type="text" required readonly />
+            <label for="bookTg">Telegram *</label>
+            <input id="bookTg" type="text" required autocomplete="off" placeholder="@username" />
           </div>
           <div class="field full">
             <label for="bookPayment">Способ оплаты *</label>
@@ -3553,7 +3500,7 @@
 
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1; min-width:160px;" type="submit">Подтвердить бронь (24ч)</button>
-          <a class="btn btn-tg" id="bookTgManagerBtn" href="https://t.me/denis_whitee" target="_blank" rel="noopener">Написать менеджеру в TG</a>
+          <a class="btn btn-tg" id="bookTgManagerBtn" href="#" hidden target="_blank" rel="noopener">Написать менеджеру в TG</a>
           <button class="btn" id="cancelBookingBtn" type="button">Отмена</button>
         </div>
       </form>
@@ -3578,8 +3525,12 @@
             <input id="buyoutModel" type="text" required placeholder="Например: Kayo 140 / Talaria / Stunt 160" />
           </div>
           <div class="field full">
+            <label for="buyoutName">Ваше имя *</label>
+            <input id="buyoutName" type="text" required maxlength="120" placeholder="Как к вам обращаться" />
+          </div>
+          <div class="field full">
             <label for="buyoutPhone">Контактный телефон *</label>
-            <input id="buyoutPhone" type="tel" required placeholder="+7 991 990-03-30" />
+            <input id="buyoutPhone" type="tel" required placeholder="Введите номер телефона" />
           </div>
           <div class="field full">
             <label for="buyoutComment">Состояние / краткое описание (необязательно)</label>
@@ -3590,7 +3541,7 @@
         <div class="rev-box" style="margin-top:12px;">
           <div class="rev-title">Получатель заявки</div>
           <div id="buyoutTechMgrInfo" style="font-size:12px; color:var(--text); margin-top:4px;">
-            Менеджер по технической части: Кирилл Мильто (@Millquezz)
+            Контакт технического менеджера не настроен.
           </div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
             При отправке заявка сохранится в журнале и сразу откроется чат в Telegram с готовым текстом.
@@ -3599,7 +3550,7 @@
 
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1; min-width:170px;" type="submit">Отправить тех. менеджеру в TG</button>
-          <a class="btn btn-tg" id="buyoutDirectTgBtn" href="https://t.me/Millquezz" target="_blank" rel="noopener">Открыть TG</a>
+          <a class="btn btn-tg" id="buyoutDirectTgBtn" href="#" target="_blank" rel="noopener" hidden>Открыть TG</a>
           <button class="btn" id="cancelBuyoutBtn" type="button">Отмена</button>
         </div>
       </form>
@@ -3694,29 +3645,21 @@
     <div class="modal-card sm">
       <div class="win-garland" aria-hidden="true"></div>
       <div class="modal-head">
-        <h2>Вход в панель управления</h2>
+        <h2>Вход администратора</h2>
         <button class="close-x" id="closePinBtn" type="button" aria-label="Закрыть">&times;</button>
       </div>
-      <form id="pinForm">
+      <form id="pinForm" autocomplete="on">
         <div class="form-grid">
           <div class="field full">
-            <label for="pinInput">PIN-код администратора *</label>
-            <input id="pinInput" type="password" inputmode="numeric" required placeholder="Введите PIN" autocomplete="current-password" />
+            <label for="adminSupabaseEmailInput">Email администратора Supabase</label>
+            <input id="adminSupabaseEmailInput" type="email" required autocomplete="username" placeholder="admin@example.com" />
           </div>
           <div class="field full">
-            <label for="adminCloudTokenInput">Серверный Secret API / Worker Token (для REST API / Worker)</label>
-            <input id="adminCloudTokenInput" type="password" placeholder="Хранится только в памяти текущей вкладки" autocomplete="off" />
-          </div>
-          <div class="field">
-            <label for="adminSupabaseEmailInput">Supabase Admin Email (если вход через Supabase Auth)</label>
-            <input id="adminSupabaseEmailInput" type="email" placeholder="admin@pitstop.mx" autocomplete="username" />
-          </div>
-          <div class="field">
-            <label for="adminSupabasePassInput">Supabase Admin Пароль</label>
-            <input id="adminSupabasePassInput" type="password" placeholder="Пароль админа" autocomplete="current-password" />
+            <label for="adminSupabasePassInput">Пароль</label>
+            <input id="adminSupabasePassInput" type="password" required autocomplete="current-password" placeholder="Пароль учётной записи" />
           </div>
         </div>
-        <div id="pinLockoutMsg" style="margin-top:8px; font-size:12px; color:#fca5a5; display:none;"></div>
+        <p id="pinLockoutMsg" style="margin-top:8px; font-size:12px; color:#fca5a5; display:none;"></p>
         <div style="margin-top:12px; display:flex; gap:10px;">
           <button class="btn btn-primary" style="flex:1;" type="submit">Войти</button>
           <button class="btn" id="cancelPinBtn" type="button">Отмена</button>
@@ -3733,7 +3676,7 @@
           <h2>Панель управления PITSTOP</h2>
           <div style="font-size:12px; color:var(--muted); margin-top:2px;">Управление техникой, параметрами Авито, видеоплеером, заявками и шаблоном ДКП</div>
         </div>
-        <button class="close-x" id="closeAdminBtn" type="button" aria-label="Закрыть">&times;</button>
+        <div style="display:flex;gap:8px;align-items:center;"><button class="btn btn-compact" id="adminLogoutBtn" type="button">Выйти</button><button class="close-x" id="closeAdminBtn" type="button" aria-label="Закрыть">&times;</button></div>
       </div>
 
       <div class="adm-tabs">
@@ -3798,11 +3741,11 @@
               </div>
               <div class="field">
                 <label for="edPurchasePrice">Закупка питбайка, ₽</label>
-                <input id="edPurchasePrice" type="number" min="0" step="100" value="0" />
+                <input id="edPurchasePrice" type="number" min="0" step="100" />
               </div>
               <div class="field">
                 <label for="edRepairCost">Затраты на ремонт, ₽</label>
-                <input id="edRepairCost" type="number" min="0" step="100" value="0" />
+                <input id="edRepairCost" type="number" min="0" step="100" />
               </div>
 
               <!-- Раздельные параметры техники (как на Авито) -->
@@ -4194,53 +4137,53 @@
           <div class="form-grid">
             <div class="field">
               <label for="mgr0Name">Главный менеджер — Имя</label>
-              <input id="mgr0Name" type="text" placeholder="Денис Дровосеков" />
+              <input id="mgr0Name" type="text" />
             </div>
             <div class="field">
               <label for="mgr0Role">Роль главного менеджера</label>
-              <input id="mgr0Role" type="text" placeholder="Главный менеджер" />
+              <input id="mgr0Role" type="text" />
             </div>
             <div class="field">
               <label for="mgr0Phone">Телефон главного менеджера</label>
-              <input id="mgr0Phone" type="text" placeholder="79522675853" />
+              <input id="mgr0Phone" type="text" />
             </div>
             <div class="field">
               <label for="mgr0Tg">Telegram главного менеджера</label>
-              <input id="mgr0Tg" type="text" placeholder="@denis_whitee" />
+              <input id="mgr0Tg" type="text" />
             </div>
 
             <div class="field">
               <label for="mgr1Name">Технический специалист — Имя</label>
-              <input id="mgr1Name" type="text" placeholder="Кирилл Мильто" />
+              <input id="mgr1Name" type="text" />
             </div>
             <div class="field">
               <label for="mgr1Role">Роль технического специалиста</label>
-              <input id="mgr1Role" type="text" placeholder="Менеджер по технической части" />
+              <input id="mgr1Role" type="text" />
             </div>
             <div class="field">
               <label for="mgr1Phone">Телефон технического специалиста</label>
-              <input id="mgr1Phone" type="text" placeholder="+7 (991) 990-03-30" />
+              <input id="mgr1Phone" type="text" />
             </div>
             <div class="field">
               <label for="mgr1Tg">Telegram технического специалиста</label>
-              <input id="mgr1Tg" type="text" placeholder="@Millquezz" />
+              <input id="mgr1Tg" type="text" />
             </div>
 
             <div class="field">
               <label for="mgr2Name">Главный программист — Имя</label>
-              <input id="mgr2Name" type="text" placeholder="Александр Муркин" />
+              <input id="mgr2Name" type="text" />
             </div>
             <div class="field">
               <label for="mgr2Role">Роль главного программиста</label>
-              <input id="mgr2Role" type="text" placeholder="Главный программист" />
+              <input id="mgr2Role" type="text" />
             </div>
             <div class="field">
               <label for="mgr2Phone">Телефон главного программиста</label>
-              <input id="mgr2Phone" type="text" placeholder="+7 950 220 4730" />
+              <input id="mgr2Phone" type="text" />
             </div>
             <div class="field">
               <label for="mgr2Tg">Telegram главного программиста</label>
-              <input id="mgr2Tg" type="text" placeholder="@username" />
+              <input id="mgr2Tg" type="text" />
             </div>
           </div>
           <div style="margin-top:12px;">
@@ -4274,59 +4217,21 @@
 
       <div id="adminSystemTab" style="display:none;">
         <div class="info-box" style="margin-bottom:12px;">
-          <h3>Общий серверный бэкенд (Supabase / REST API / Worker / Firebase)</h3>
+          <h3>Единая серверная база Supabase</h3>
           <p style="margin-bottom:12px;">
-            Для глобальной синхронизации на GitHub Pages пропишите публичный URL и публичный API Key в блоке <code>PUBLIC_CLOUD_DEFAULTS</code> в коде перед загрузкой на GitHub. Для синхронизации заявок у всех админов входите в Админку с вашим <strong>Supabase Admin Email + Пароль</strong> либо через <strong>Cloudflare Worker / REST API Secret</strong>.
+            Каталог и настройки сайта загружаются с сервера. Заявки и финансовые данные доступны только авторизованным администраторам. Локальный JSON-кэш и секретные API-ключи в браузере не используются.
           </p>
-          <form id="cloudBackendForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="cloudProviderSelect">Провайдер бэкенда</label>
-                <select id="cloudProviderSelect">
-                  <option value="none">Только локально (localStorage + вкладки)</option>
-                  <option value="supabase">Supabase (REST + Realtime)</option>
-                  <option value="custom_api">Свой REST API / Cloudflare Worker</option>
-                  <option value="firebase_rtdb">Firebase Realtime Database (REST)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="cloudPollSecInput">Интервал авто-опроса, сек</label>
-                <input id="cloudPollSecInput" type="number" min="3" max="120" step="1" value="6" />
-              </div>
-              <div class="field full">
-                <label for="cloudEndpointUrlInput">URL проекта / публичный эндпоинт</label>
-                <input id="cloudEndpointUrlInput" type="url" placeholder="https://xxxx.supabase.co или https://your-api.example.com/state" />
-              </div>
-              <div class="field">
-                <label for="cloudApiKeyInput">Public API / Publishable / Anon Key</label>
-                <input id="cloudApiKeyInput" type="password" placeholder="Публичный API ключ (НЕ sb_secret_!)" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="cloudTableDocInput">Путь публичного каталога (таблица/id)</label>
-                <input id="cloudTableDocInput" type="text" placeholder="pitstop_state/main" value="pitstop_state/main" />
-              </div>
-              <div class="field">
-                <label for="cloudOrdersEndpointInput">Путь заявок (таблица или URL)</label>
-                <input id="cloudOrdersEndpointInput" type="text" placeholder="pitstop_orders или https://.../orders" />
-              </div>
-              <div class="field">
-                <label for="cloudAdminTableDocInput">Приватный путь финансов (таблица/id или URL)</label>
-                <input id="cloudAdminTableDocInput" type="text" placeholder="pitstop_admin/main" value="pitstop_admin/main" />
-              </div>
-            </div>
-            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button class="btn btn-primary" type="submit">Сохранить и подключить</button>
-              <button class="btn btn-blue" type="button" id="cloudPullNowBtn">Загрузить с сервера</button>
-              <button class="btn" type="button" id="cloudPushNowBtn">Отправить на сервер</button>
-              <span id="cloudConnectionStatusText" style="font-size:12px; color:var(--muted);">Облако отключено • используется localStorage</span>
-            </div>
-          </form>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-blue" type="button" id="cloudPullNowBtn">Обновить с сервера</button>
+            <button class="btn btn-primary" type="button" id="cloudPushNowBtn">Сохранить на сервер</button>
+            <span id="cloudConnectionStatusText" style="font-size:12px;color:var(--muted);">Проверка соединения…</span>
+          </div>
         </div>
 
         <div class="info-box" style="margin-bottom:12px;">
           <h3>Резервное копирование базы (JSON)</h3>
           <p style="margin-bottom:12px;">
-            Сохраните полный снапшот каталога, фото, видео, заявок, избранного, истории просмотров и контактов в JSON-файл, либо восстановите данные из бэкапа.
+            Сохраните серверный снимок каталога, фото, видео, заявок, контактов и финансов в JSON-файл, либо восстановите базу на сервере из бэкапа.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-primary" id="downloadBackupJsonBtn" type="button">Скачать бэкап</button>
@@ -4341,7 +4246,7 @@
         <div class="info-box">
           <h3>Полный сброс базы в ноль</h3>
           <p style="margin-bottom:12px;">
-            Полностью очищает весь каталог, заявки, избранное, историю просмотров и видео до полной пустоты (нажмите дважды для подтверждения).
+            Полностью очищает общую серверную базу: каталог, заявки, финансы, видеоролики и закрытый индекс профилей (нажмите дважды для подтверждения).
           </p>
           <button class="btn" id="resetDemoStateBtn" type="button" style="color:#fca5a5;">Сбросить базу в ноль</button>
         </div>
@@ -4353,50 +4258,6 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'pitstop_mx_state_v13';
-      const META_SYNC_KEY = 'pitstop_mx_meta_v13';
-      const CHANNEL_NAME = 'pitstop_mx_sync_channel_v13';
-      const CLOUD_CONFIG_KEY = 'pitstop_mx_cloud_cfg_v4';
-      const PIN_LOCK_KEY = 'pitstop_mx_pin_lock_v1';
-      const SESSION_ADMIN_TOKEN_KEY = 'pitstop_mx_admin_secret_ss';
-      const SESSION_ADMIN_JWT_KEY = 'pitstop_mx_admin_jwt_ss';
-      const PENDING_2FA_KEY = 'pitstop_mx_pending_2fa_v1';
-      const LEGACY_STORAGE_KEYS = ['pitstop_mx_state_v12', 'pitstop_mx_state_v11', 'pitstop_mx_state_v10'];
-      const LEGACY_BOW_KEY = 'pitstop_bow_v1';
-      const BOOKING_DURATION_MS = 24 * 60 * 60 * 1000;
-      const MAX_VIEWED_HISTORY = 16;
-
-      /*
-        =====================================================================
-        НАСТРОЙКА СЕРВЕРНОЙ СИНХРОНИЗАЦИИ ДЛЯ GITHUB PAGES:
-        Вставьте сюда ТОЛЬКО публичный URL и публичный API / Publishable / Anon Key.
-        НЕ вставляйте сюда Secret Key (sb_secret_... или service_role) —
-        секрет вводите при входе в Админку (или через Supabase Admin Email+Пароль / Worker)!
-        =====================================================================
-      */
-      const PUBLIC_CLOUD_DEFAULTS = {
-        provider: 'supabase', // 'none' | 'supabase' | 'custom_api' | 'firebase_rtdb'
-        endpointUrl: 'https://hnxlzlzirexzsmnakeah.supabase.co',  // Например: 'https://your-project.supabase.co' или URL вашего API
-        apiKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3',       // Например: публичный 'anon' key (или публичный API key)
-        tableDoc: 'pitstop_state/main',
-        ordersEndpoint: 'pitstop_orders',
-        adminTableDoc: 'pitstop_admin/main',
-        pollSec: 6
-      };
-
-      const ADMIN_PIN_OBF = [66, 71, 78, 80, 85, 85];
-      const ADMIN_PIN_OFF = [17, 19, 23, 29, 31, 37];
-
-      function verifyLocalAdminPin(input) {
-        const s = String(input || '').trim();
-        if (s.length !== ADMIN_PIN_OBF.length) return false;
-        let diff = 0;
-        for (let i = 0; i < ADMIN_PIN_OBF.length; i++) {
-          diff |= s.charCodeAt(i) ^ (ADMIN_PIN_OBF[i] - ADMIN_PIN_OFF[i]);
-        }
-        return diff === 0;
-      }
-
       function escapeHtml(value) {
         return String(value ?? '')
           .replace(/&/g, '&amp;')
@@ -4406,19 +4267,54 @@
           .replace(/'/g, '&#39;');
       }
 
+      function generateUniqueId(prefix = 'id') {
+        let suffix = '';
+        try {
+          const bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          suffix = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) {
+          suffix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+        }
+        return `${String(prefix).replace(/[^a-z0-9_-]/gi, '')}-${suffix}`;
+      }
+
+      function sanitizeHttpUrl(value) {
+        const raw = String(value || '').trim();
+        if (!/^https?:\/\//i.test(raw)) return '';
+        try {
+          const parsed = new URL(raw);
+          if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) return '';
+          // URL.href percent-encodes quotes/spaces and prevents HTML-attribute breakout.
+          return parsed.href;
+        } catch (e) {
+          return '';
+        }
+      }
+
       function sanitizeImageUrl(url, allowTrustedSvg = false) {
         const s = String(url || '').trim();
         if (!s) return '';
-        if (/^https?:\/\//i.test(s)) return s;
+        const httpUrl = sanitizeHttpUrl(s);
+        if (httpUrl) return httpUrl;
         if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)) return s;
-        if (allowTrustedSvg && /^data:image\/svg\+xml;charset=utf-8,/i.test(s)) return s;
+        if (allowTrustedSvg && /^data:image\/svg\+xml;charset=utf-8,/i.test(s)) {
+          try {
+            const decoded = decodeURIComponent(s.slice(s.indexOf(',') + 1));
+            if (/<\s*script|<\s*foreignObject|\bon[a-z]+\s*=|javascript\s*:/i.test(decoded)) return '';
+            return s;
+          } catch (e) {
+            return '';
+          }
+        }
         return '';
       }
 
       function sanitizeVideoUrl(url) {
         const s = String(url || '').trim();
         if (!s) return '';
-        if (/^https?:\/\//i.test(s)) return s;
+        const httpUrl = sanitizeHttpUrl(s);
+        if (httpUrl) return httpUrl;
         if (/^data:video\/(mp4|webm|ogg|quicktime);base64,[a-z0-9+/=]+$/i.test(s)) return s;
         return '';
       }
@@ -4524,679 +4420,529 @@
         return normalizeTg(tg).toLowerCase();
       }
 
-      let bc = null;
-      try {
-        if ('BroadcastChannel' in window) {
-          bc = new BroadcastChannel(CHANNEL_NAME);
-        }
-      } catch (e) {
-        bc = null;
-      }
+      let bc = null; // Локальная синхронизация вкладок отключена: единственный источник — Supabase.
 
-      function defaultCloudConfig() {
-        return {
-          provider: ['none', 'custom_api', 'supabase', 'firebase_rtdb'].includes(PUBLIC_CLOUD_DEFAULTS.provider)
-            ? PUBLIC_CLOUD_DEFAULTS.provider
-            : 'none',
-          endpointUrl: String(PUBLIC_CLOUD_DEFAULTS.endpointUrl || '').trim(),
-          apiKey: String(PUBLIC_CLOUD_DEFAULTS.apiKey || '').trim(),
-          tableDoc: String(PUBLIC_CLOUD_DEFAULTS.tableDoc || 'pitstop_state/main').trim() || 'pitstop_state/main',
-          ordersEndpoint: String(PUBLIC_CLOUD_DEFAULTS.ordersEndpoint || 'pitstop_orders').trim(),
-          adminTableDoc: String(PUBLIC_CLOUD_DEFAULTS.adminTableDoc || 'pitstop_admin/main').trim() || 'pitstop_admin/main',
-          pollSec: Math.max(3, Math.min(120, Number(PUBLIC_CLOUD_DEFAULTS.pollSec) || 6))
-        };
-      }
+      /*
+       * Единственный источник общих данных — Supabase.
+       * В браузере указываются только URL проекта и публичный Publishable/Anon key.
+       * service_role / sb_secret никогда не помещается в HTML.
+       */
+      const SUPABASE_CONFIG = Object.freeze({
+        url: 'https://hnxlzlzirexzsmnakeah.supabase.co',
+        anonKey: 'sb_publishable_dx7oy0lh2TEOwbObe08KpA_5h2816d3',
+        stateTable: 'pitstop_state',
+        ordersTable: 'pitstop_orders',
+        financeTable: 'pitstop_admin',
+        stateId: 'main',
+        financeId: 'main',
+        pollMs: 5000
+      });
+      const ADMIN_SESSION_KEY = 'pitstop_mx_admin_session_v2';
+      const PENDING_2FA_KEY = 'pitstop_mx_pending_2fa_v2';
+      const APP_OLD_STORAGE_KEYS = [
+        'pitstop_mx_state_v13', 'pitstop_mx_state_v12', 'pitstop_mx_state_v11',
+        'pitstop_mx_state_v10', 'pitstop_mx_meta_v13', 'pitstop_mx_cloud_cfg_v4',
+        'pitstop_mx_admin_secret_ss', 'pitstop_mx_admin_jwt_ss',
+        'pitstop_mx_pin_lock_v1', 'pitstop_mx_pending_2fa_v1', 'pitstop_bow_v1'
+      ];
+      const BOOKING_DURATION_MS = 24 * 60 * 60 * 1000;
+      const MAX_VIEWED_HISTORY = 16;
 
-      function loadCloudConfig() {
-        const base = defaultCloudConfig();
+      // Удаляем устаревшие локальные копии PITSTOP, чтобы старый кэш не перезаписывал сервер.
+      function clearLegacyAppStorage() {
         try {
-          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
-          if (!raw) return base;
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return base;
-          const poll = Math.max(3, Math.min(120, Number(parsed.pollSec) || base.pollSec));
-          return {
-            provider: ['none', 'custom_api', 'supabase', 'firebase_rtdb'].includes(parsed.provider)
-              ? parsed.provider
-              : base.provider,
-            endpointUrl: String(parsed.endpointUrl || base.endpointUrl).trim(),
-            apiKey: String(parsed.apiKey || base.apiKey).trim(),
-            tableDoc: String(parsed.tableDoc || base.tableDoc).trim() || 'pitstop_state/main',
-            ordersEndpoint: String(parsed.ordersEndpoint || base.ordersEndpoint).trim(),
-            adminTableDoc: String(parsed.adminTableDoc || base.adminTableDoc).trim() || 'pitstop_admin/main',
-            pollSec: poll
-          };
+          APP_OLD_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+          sessionStorage.removeItem(PENDING_2FA_KEY);
+          for (let i = localStorage.length - 1; i >= 0; i--) {
+            const key = localStorage.key(i);
+            if (key && /^(?:pitstop_mx_|pitstop_bow_)/i.test(key)) localStorage.removeItem(key);
+          }
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const key = sessionStorage.key(i);
+            if (key && /^(?:pitstop_mx_|pitstop_bow_)/i.test(key)
+              && key !== ADMIN_SESSION_KEY && key !== PENDING_2FA_KEY) {
+              sessionStorage.removeItem(key);
+            }
+          }
         } catch (e) {
-          return base;
+          // Storage may be disabled; the application continues without local persistence.
+        }
+      }
+      clearLegacyAppStorage();
+
+      function isSafeSupabasePublicKey(value) {
+        const key = String(value || '').trim();
+        if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return true;
+        if (!isJwtLike(key)) return false;
+        try {
+          const segment = key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+          const payload = JSON.parse(atob(segment.padEnd(Math.ceil(segment.length / 4) * 4, '=')));
+          return payload?.role === 'anon';
+        } catch (e) {
+          return false;
         }
       }
 
-      let cloudConfig = loadCloudConfig();
-      let cloudPollTimer = null;
-      let cloudRealtimeWs = null;
-      let cloudSyncInFlight = false;
-      let lastCloudError = '';
-      let lastCloudSyncAt = 0;
-
-      function getSessionAdminSecret() {
-        try {
-          return sessionStorage.getItem(SESSION_ADMIN_TOKEN_KEY) || '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function setSessionAdminSecret(token) {
-        try {
-          const val = String(token || '').trim();
-          if (val) sessionStorage.setItem(SESSION_ADMIN_TOKEN_KEY, val);
-          else sessionStorage.removeItem(SESSION_ADMIN_TOKEN_KEY);
-        } catch (e) {
-          // ignore
-        }
-      }
-
-      function getSessionAdminJwt() {
-        try {
-          return sessionStorage.getItem(SESSION_ADMIN_JWT_KEY) || '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function setSessionAdminJwt(jwt) {
-        try {
-          const val = String(jwt || '').trim();
-          if (val) sessionStorage.setItem(SESSION_ADMIN_JWT_KEY, val);
-          else sessionStorage.removeItem(SESSION_ADMIN_JWT_KEY);
-        } catch (e) {
-          // ignore
-        }
+      function supabaseIsConfigured() {
+        const url = String(SUPABASE_CONFIG.url || '').trim().replace(/\/+$/, '');
+        const key = String(SUPABASE_CONFIG.anonKey || '').trim();
+        return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)
+          && isSafeSupabasePublicKey(key);
       }
 
       function isJwtLike(str) {
         return /^eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/.test(String(str || '').trim());
       }
 
-      // Корректное формирование заголовков Supabase (поддерживает и новые sb_publishable_..., и классические anon JWT, и Admin Auth JWT)
-      function buildSupabaseHeaders(useAdminPrivilege = false, extraHeaders = {}) {
-        const pubKey = (cloudConfig.apiKey || '').trim();
-        const adminSecret = getSessionAdminSecret();
-        const adminJwt = getSessionAdminJwt();
+      function readAdminSession() {
+        try {
+          const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeAdminSession(session) {
+        try {
+          if (!session) sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          else sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+        } catch (e) {
+          // Do not fall back to localStorage for authentication tokens.
+        }
+      }
+
+      function clearAdminPrivateData(closePanel = true) {
+        adminUnlocked = false;
+        if (typeof state === 'object' && state) {
+          state.orders = [];
+          (state.bikes || []).forEach((bike) => {
+            delete bike.purchasePrice;
+            delete bike.repairCost;
+          });
+        }
+        if (closePanel) closeModal('adminModal');
+        if (typeof renderAll === 'function') renderAll();
+        if (typeof updateCloudStatusBadge === 'function') updateCloudStatusBadge();
+      }
+
+      let adminSession = readAdminSession();
+      let adminRefreshPromise = null;
+      let stateRevision = 0;
+      let cloudPollTimer = null;
+      let cloudSyncInFlight = false;
+      let cloudWriteQueue = Promise.resolve();
+      let cloudDirty = false;
+      let lastCloudError = '';
+      let lastCloudSyncAt = 0;
+      let initialCloudLoadComplete = false;
+
+      function supabaseErrorMessage(data, status) {
+        return String(data?.message || data?.msg || data?.error_description || data?.error || `HTTP ${status}`);
+      }
+
+      async function refreshAdminSession() {
+        if (!adminSession?.refresh_token) return '';
+        if (adminRefreshPromise) return adminRefreshPromise;
+        adminRefreshPromise = (async () => {
+          try {
+            const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/auth/v1/token?grant_type=refresh_token`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: SUPABASE_CONFIG.anonKey
+              },
+              body: JSON.stringify({ refresh_token: adminSession.refresh_token }),
+              cache: 'no-store'
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.access_token) {
+              writeAdminSession(null);
+              adminSession = null;
+              clearAdminPrivateData(true);
+              return '';
+            }
+            adminSession = {
+              access_token: data.access_token,
+              refresh_token: data.refresh_token || adminSession.refresh_token,
+              expires_at: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600),
+              user: data.user || adminSession.user || null
+            };
+            writeAdminSession(adminSession);
+            return adminSession.access_token;
+          } catch (e) {
+            writeAdminSession(null);
+            adminSession = null;
+            clearAdminPrivateData(true);
+            return '';
+          } finally {
+            adminRefreshPromise = null;
+          }
+        })();
+        return adminRefreshPromise;
+      }
+
+      async function getAdminAccessToken() {
+        if (!adminSession?.access_token) return '';
+        const expiresAt = Number(adminSession.expires_at) || 0;
+        if (expiresAt && expiresAt < Math.floor(Date.now() / 1000) + 60) {
+          return await refreshAdminSession();
+        }
+        return adminSession.access_token;
+      }
+
+      async function supabaseRequest(path, options = {}) {
+        if (!supabaseIsConfigured()) {
+          throw new Error('Укажите URL проекта Supabase и публичный ключ в SUPABASE_CONFIG в начале скрипта.');
+        }
+        const {
+          method = 'GET',
+          body,
+          admin = false,
+          accessToken = '',
+          headers: extraHeaders = {},
+          cache = 'no-store'
+        } = options;
         const headers = {
           Accept: 'application/json',
+          apikey: SUPABASE_CONFIG.anonKey,
           ...extraHeaders
         };
+        let bearer = accessToken;
+        if (admin && !bearer) bearer = await getAdminAccessToken();
+        if (admin && !bearer) throw new Error('Сессия администратора завершилась. Войдите заново.');
+        if (bearer) headers.Authorization = `Bearer ${bearer}`;
+        else if (isJwtLike(SUPABASE_CONFIG.anonKey)) headers.Authorization = `Bearer ${SUPABASE_CONFIG.anonKey}`;
+        if (body !== undefined && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
 
-        if (useAdminPrivilege && adminJwt && isJwtLike(adminJwt)) {
-          headers.apikey = pubKey;
-          headers.Authorization = `Bearer ${adminJwt}`;
-          return headers;
+        const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}${path}`, {
+          method,
+          headers,
+          body: body === undefined ? undefined : JSON.stringify(body),
+          cache
+        });
+        const raw = await response.text();
+        let data = null;
+        if (raw) {
+          try { data = JSON.parse(raw); }
+          catch (e) { data = raw; }
         }
+        if (!response.ok) throw new Error(supabaseErrorMessage(data, response.status));
+        return data;
+      }
 
-        if (useAdminPrivilege && adminSecret) {
-          if (adminSecret.startsWith('sb_secret_')) {
-            // Supabase блокирует прямой вызов с sb_secret_ из браузера (401)
-            headers.apikey = pubKey || adminSecret;
-            return headers;
-          }
-          headers.apikey = adminSecret;
-          if (isJwtLike(adminSecret)) {
-            headers.Authorization = `Bearer ${adminSecret}`;
-          }
-          return headers;
-        }
-
-        headers.apikey = pubKey;
-        if (isJwtLike(pubKey)) {
-          headers.Authorization = `Bearer ${pubKey}`;
-        }
-        return headers;
+      async function isCurrentUserPitstopAdmin(accessToken = '') {
+        const result = await supabaseRequest('/rest/v1/rpc/is_pitstop_admin', {
+          method: 'POST',
+          body: {},
+          admin: true,
+          accessToken
+        });
+        return result === true || result?.is_admin === true;
       }
 
       async function signInSupabaseAdmin(email, password) {
-        if (cloudConfig.provider !== 'supabase' || !cloudConfig.endpointUrl || !cloudConfig.apiKey) {
-          return { ok: false, error: 'Сначала укажите Supabase URL и Public Key в настройках.' };
+        if (!supabaseIsConfigured()) {
+          return { ok: false, error: 'Supabase ещё не настроен: заполните SUPABASE_CONFIG в HTML.' };
         }
+        if (!email || !password) return { ok: false, error: 'Введите email и пароль администратора.' };
         try {
-          const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-          const url = `${base}/auth/v1/token?grant_type=password`;
-          const resp = await fetch(url, {
+          const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/auth/v1/token?grant_type=password`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              apikey: cloudConfig.apiKey
+              apikey: SUPABASE_CONFIG.anonKey
             },
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ email, password }),
+            cache: 'no-store'
           });
-          const data = await resp.json().catch(() => ({}));
-          if (!resp.ok || !data.access_token) {
-            return { ok: false, error: data.error_description || data.msg || `HTTP ${resp.status}` };
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.access_token) {
+            return { ok: false, error: supabaseErrorMessage(data, response.status) };
           }
-          setSessionAdminJwt(data.access_token);
-          return { ok: true, token: data.access_token };
+          const nextSession = {
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || '',
+            expires_at: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600),
+            user: data.user || null
+          };
+          adminSession = nextSession;
+          writeAdminSession(nextSession);
+          let isAdmin = false;
+          try {
+            isAdmin = await isCurrentUserPitstopAdmin(data.access_token);
+          } catch (e) {
+            isAdmin = false;
+          }
+          if (!isAdmin) {
+            adminSession = null;
+            writeAdminSession(null);
+            return { ok: false, error: 'У этого аккаунта нет роли администратора PITSTOP. Добавьте его UUID в public.pitstop_admins.' };
+          }
+          return { ok: true };
         } catch (err) {
-          return { ok: false, error: err?.message || 'Ошибка сети при авторизации Supabase' };
+          adminSession = null;
+          writeAdminSession(null);
+          return { ok: false, error: err?.message || 'Ошибка авторизации Supabase.' };
         }
       }
 
-      function saveCloudConfig(nextCfg) {
-        const poll = Math.max(3, Math.min(120, Number(nextCfg.pollSec) || 6));
-        cloudConfig = {
-          provider: ['none', 'custom_api', 'supabase', 'firebase_rtdb'].includes(nextCfg.provider)
-            ? nextCfg.provider
-            : 'none',
-          endpointUrl: String(nextCfg.endpointUrl || '').trim(),
-          apiKey: String(nextCfg.apiKey || '').trim(),
-          tableDoc: String(nextCfg.tableDoc || 'pitstop_state/main').trim() || 'pitstop_state/main',
-          ordersEndpoint: String(nextCfg.ordersEndpoint || 'pitstop_orders').trim(),
-          adminTableDoc: String(nextCfg.adminTableDoc || 'pitstop_admin/main').trim() || 'pitstop_admin/main',
-          pollSec: poll
-        };
+      async function restoreAdminSession() {
+        if (!adminSession?.access_token && !adminSession?.refresh_token) return false;
         try {
-          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+          const token = await getAdminAccessToken();
+          if (!token) return false;
+          const isAdmin = await isCurrentUserPitstopAdmin(token);
+          adminUnlocked = !!isAdmin;
+          if (!isAdmin) {
+            adminSession = null;
+            writeAdminSession(null);
+            clearAdminPrivateData(true);
+          }
+          return adminUnlocked;
         } catch (e) {
-          // ignore
+          clearAdminPrivateData(true);
+          return false;
         }
-        updateCloudStatusBadge();
+      }
+
+      async function logoutSupabaseAdmin() {
+        const token = await getAdminAccessToken().catch(() => '');
+        if (token && supabaseIsConfigured()) {
+          try {
+            await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/auth/v1/logout`, {
+              method: 'POST',
+              headers: {
+                apikey: SUPABASE_CONFIG.anonKey,
+                Authorization: `Bearer ${token}`
+              },
+              cache: 'no-store'
+            });
+          } catch (e) {
+            // Локальный выход выполняется даже при недоступности сети.
+          }
+        }
+        adminSession = null;
+        writeAdminSession(null);
+        clearAdminPrivateData(true);
+        notify('Сеанс администратора завершён.', 'info');
       }
 
       function setSyncStatusLabel(text, color = 'var(--muted)') {
-        const lbl = document.getElementById('syncStatusLabel');
-        if (!lbl) return;
-        lbl.textContent = text;
-        lbl.style.color = color;
+        const label = document.getElementById('syncStatusLabel');
+        if (!label) return;
+        label.textContent = text;
+        label.style.color = color;
       }
 
       function updateCloudStatusBadge() {
         const statusEl = document.getElementById('cloudConnectionStatusText');
-        if (cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) {
+        const configured = supabaseIsConfigured();
+        if (!configured) {
           if (statusEl) {
-            statusEl.textContent = 'Облако отключено • используется localStorage';
-            statusEl.style.color = 'var(--muted)';
-          }
-          setSyncStatusLabel('Синхронизация статусов и таймера 24ч активна', 'var(--muted)');
-          return;
-        }
-        const providerNames = {
-          custom_api: 'REST API / Worker',
-          supabase: 'Supabase',
-          firebase_rtdb: 'Firebase RTDB'
-        };
-        const pName = providerNames[cloudConfig.provider] || cloudConfig.provider;
-        if (lastCloudError) {
-          if (statusEl) {
-            statusEl.textContent = `${pName}: ошибка (${lastCloudError})`;
+            statusEl.textContent = 'Supabase не настроен • заполните SUPABASE_CONFIG в HTML';
             statusEl.style.color = '#fca5a5';
           }
-          setSyncStatusLabel(`${pName}: ошибка связи • локальный режим`, '#fca5a5');
+          setSyncStatusLabel('Нет подключения к серверу', '#fca5a5');
           return;
         }
-        const timeStr = lastCloudSyncAt
-          ? new Date(lastCloudSyncAt).toLocaleTimeString('ru-RU')
-          : 'ожидание';
+        if (lastCloudError) {
+          if (statusEl) {
+            statusEl.textContent = `Supabase: ошибка (${lastCloudError})`;
+            statusEl.style.color = '#fca5a5';
+          }
+          setSyncStatusLabel(`Ошибка синхронизации: ${lastCloudError}`, '#fca5a5');
+          return;
+        }
+        const time = lastCloudSyncAt ? new Date(lastCloudSyncAt).toLocaleTimeString('ru-RU') : 'проверка…';
         if (statusEl) {
-          statusEl.textContent = `${pName} подключён • синхр.: ${timeStr}`;
+          statusEl.textContent = `Supabase подключён • серверная синхронизация • ${time}`;
           statusEl.style.color = '#86efac';
         }
-        setSyncStatusLabel(`Сервер (${pName}) активен • ${timeStr}`, '#86efac');
+        setSyncStatusLabel(`Единая база Supabase • ${time}`, '#86efac');
       }
 
       function parseTableAndDoc(rawPath, defaultTable, defaultId) {
-        const raw = (rawPath || `${defaultTable}/${defaultId}`).trim();
-        const parts = raw.split('/').map((s) => s.trim()).filter(Boolean);
-        return {
-          table: parts[0] || defaultTable,
-          docId: parts.slice(1).join('/') || defaultId
-        };
+        const parts = String(rawPath || `${defaultTable}/${defaultId}`).split('/').map((part) => part.trim()).filter(Boolean);
+        return { table: parts[0] || defaultTable, docId: parts.slice(1).join('/') || defaultId };
       }
 
-      function buildFirebaseJsonUrl(subPath = '') {
-        const base = (cloudConfig.endpointUrl || '').replace(/\/+$/, '');
-        if (!base) return '';
-        const cleanBase = base.replace(/\.json$/i, '');
-        const secret = getSessionAdminSecret();
-        const authQuery = secret ? `?auth=${encodeURIComponent(secret)}` : '';
-        if (!subPath) return cleanBase + '.json' + authQuery;
-        return cleanBase + '/' + subPath.replace(/^\/+/, '').replace(/\.json$/i, '') + '.json' + authQuery;
-      }
-
-      function buildCustomHeaders(useAdminSecret = false) {
-        const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
-        const pubKey = (cloudConfig.apiKey || '').trim();
-        const secKey = useAdminSecret ? getSessionAdminSecret() : '';
-        const bearer = secKey || pubKey;
-        if (bearer) {
-          headers.Authorization = `Bearer ${bearer}`;
-          headers['X-API-Key'] = bearer;
-        }
-        if (secKey) {
-          headers['X-Admin-Secret'] = secKey;
-        }
-        return headers;
-      }
-
-      // Безопасный публичный снимок каталога, статусов, видео и хэшей профилей (без телефонов, TG, заказов и закупок)
       function buildPublicCloudPayload() {
-        const sanitizedBikes = (state.bikes || []).map((b) => ({
-          id: b.id,
-          category: b.category,
-          bikeType: b.bikeType || defaultBikeTypeByCat(b.category),
-          year: Number(b.year) || 2024,
-          status: b.status,
-          editedAt: Number(b.editedAt) || Number(state.sharedUpdatedAt) || 0,
-          statusUpdatedAt: Number(b.statusUpdatedAt) || Number(state.sharedUpdatedAt) || Date.now(),
-          title: b.title,
-          brand: b.brand,
-          price: Number(b.price) || 0,
-          oldPrice: Number(b.oldPrice) || 0,
-          engine: b.engine || '',
-          power: b.power || '',
-          fuelSystem: b.fuelSystem || 'Карбюратор',
-          strokes: b.strokes || '4-тактный',
-          gears: b.gears || '4 передачи',
-          cooling: b.cooling || 'Масляное',
-          wheels: b.wheels || '',
-          mileage: b.mileage || '',
-          dryWeight: b.dryWeight || '',
-          ptsOwners: b.ptsOwners || 'Без ПТС (спортинвентарь)',
-          extraOptions: b.extraOptions || '',
-          condition: b.condition || '',
-          serviceNotes: b.serviceNotes || '',
-          checklist: normalizeChecklist(b.checklist, b.category),
-          bookedUntil: b.status === 'Забронирован' ? getBookingExpiresAt(b) : 0,
-          bookedOwnerHash: b.status === 'Забронирован' ? String(b.bookedOwnerHash || b.bookedBy?.ownerHash || '') : '',
-          photos: Array.isArray(b.photos) ? b.photos : []
+        const sanitizedBikes = (state.bikes || []).map((bike) => ({
+          id: String(bike.id),
+          category: bike.category,
+          bikeType: bike.bikeType || defaultBikeTypeByCat(bike.category),
+          year: Number(bike.year) || 2024,
+          status: bike.status,
+          editedAt: Number(bike.editedAt) || Number(state.sharedUpdatedAt) || Date.now(),
+          statusUpdatedAt: Number(bike.statusUpdatedAt) || Number(state.sharedUpdatedAt) || Date.now(),
+          title: bike.title,
+          brand: bike.brand,
+          price: Number(bike.price) || 0,
+          oldPrice: Number(bike.oldPrice) || 0,
+          engine: bike.engine || '',
+          power: bike.power || '',
+          fuelSystem: bike.fuelSystem || 'Карбюратор',
+          strokes: bike.strokes || '4-тактный',
+          gears: bike.gears || '4 передачи',
+          cooling: bike.cooling || 'Масляное',
+          wheels: bike.wheels || '',
+          mileage: bike.mileage || '',
+          dryWeight: bike.dryWeight || '',
+          ptsOwners: bike.ptsOwners || 'Без ПТС (спортинвентарь)',
+          extraOptions: bike.extraOptions || '',
+          condition: bike.condition || '',
+          serviceNotes: bike.serviceNotes || '',
+          checklist: normalizeChecklist(bike.checklist, bike.category),
+          bookedUntil: bike.status === 'Забронирован' ? getBookingExpiresAt(bike) : 0,
+          photos: Array.isArray(bike.photos) ? bike.photos : []
         }));
 
-        const safeProfileIndex = (Array.isArray(state.profileIndex) ? state.profileIndex : [])
-          .map((p) => ({
-            id: String(p.id || ''),
-            phoneHash: String(p.phoneHash || ''),
-            tgHash: String(p.tgHash || ''),
-            bonusClaimed: !!p.bonusClaimed,
-            bonusGift: String(p.bonusGift || ''),
-            bonusUsed: !!p.bonusUsed,
-            bonusUsedAt: Number(p.bonusUsedAt) || 0,
-            createdAt: Number(p.createdAt) || 0
-          }))
-          .filter((p) => p.phoneHash && p.tgHash);
-
         const safeVideos = (Array.isArray(state.demoVideos) ? state.demoVideos : [])
-          .map((v) => ({
-            id: String(v.id || ''),
-            title: String(v.title || 'Видео заезда'),
-            url: sanitizeVideoUrl(v.url),
-            addedAt: Number(v.addedAt) || 0
+          .map((video) => ({
+            id: String(video.id || ''),
+            title: String(video.title || 'Видео заезда'),
+            url: sanitizeVideoUrl(video.url),
+            addedAt: Number(video.addedAt) || 0
           }))
-          .filter((v) => v.url);
+          .filter((video) => video.url);
 
         return {
           app: 'PITSTOP_MX',
-          version: 4,
-          updatedAt: state.sharedUpdatedAt || Date.now(),
+          version: 5,
+          updatedAt: Number(state.sharedUpdatedAt) || Date.now(),
           state: {
-            sharedUpdatedAt: state.sharedUpdatedAt || Date.now(),
-            managersUpdatedAt: state.managersUpdatedAt || 0,
-            videosUpdatedAt: state.videosUpdatedAt || 0,
-            catalogClearedAt: state.catalogClearedAt || 0,
-            managers: state.managers || [],
+            sharedUpdatedAt: Number(state.sharedUpdatedAt) || Date.now(),
+            managersUpdatedAt: Number(state.managersUpdatedAt) || 0,
+            videosUpdatedAt: Number(state.videosUpdatedAt) || 0,
+            catalogClearedAt: Number(state.catalogClearedAt) || 0,
+            managers: Array.isArray(state.managers) ? state.managers : [],
             bikes: sanitizedBikes,
             deletedBikeIds: Array.isArray(state.deletedBikeIds) ? state.deletedBikeIds : [],
             bikeOfWeek: state.bikeOfWeek || defaultBikeOfWeek(),
-            demoVideos: safeVideos,
-            profileIndex: safeProfileIndex
+            demoVideos: safeVideos
           }
         };
       }
 
       function buildAdminPrivatePayload() {
         const financeByBikeId = {};
-        (state.bikes || []).forEach((b) => {
-          financeByBikeId[b.id] = {
-            purchasePrice: Number(b.purchasePrice) || 0,
-            repairCost: Number(b.repairCost) || 0
+        (state.bikes || []).forEach((bike) => {
+          financeByBikeId[bike.id] = {
+            purchasePrice: Number(bike.purchasePrice) || 0,
+            repairCost: Number(bike.repairCost) || 0
           };
         });
-        return {
-          updatedAt: Date.now(),
-          financeByBikeId
-        };
+        return { updatedAt: Date.now(), financeByBikeId };
       }
 
-      async function submitOrderToCloud(orderObj) {
-        if (cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return false;
-        const ordersTarget = (cloudConfig.ordersEndpoint || '').trim();
-        if (!ordersTarget) return false;
-        try {
-          if (cloudConfig.provider === 'supabase') {
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const tableName = ordersTarget.replace(/^\/+|\/+$/g, '');
-            const url = `${base}/rest/v1/${encodeURIComponent(tableName)}?on_conflict=id`;
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: buildSupabaseHeaders(false, {
-                'Content-Type': 'application/json',
-                Prefer: 'resolution=merge-duplicates,return=minimal'
-              }),
-              body: JSON.stringify([{
-                id: orderObj.id,
-                order_type: orderObj.type || 'booking',
-                payload: orderObj,
-                created_at: new Date().toISOString()
-              }])
-            });
-            return resp.ok;
-          }
-          if (cloudConfig.provider === 'custom_api') {
-            const url = /^https?:\/\//i.test(ordersTarget)
-              ? ordersTarget
-              : cloudConfig.endpointUrl.replace(/\/+$/, '') + '/' + ordersTarget.replace(/^\/+/, '');
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: buildCustomHeaders(false),
-              body: JSON.stringify(orderObj)
-            });
-            return resp.ok;
-          }
-          if (cloudConfig.provider === 'firebase_rtdb') {
-            const url = buildFirebaseJsonUrl(`${ordersTarget}/${encodeURIComponent(orderObj.id)}`);
-            const resp = await fetch(url, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(orderObj)
-            });
-            return resp.ok;
-          }
-        } catch (e) {
-          return false;
-        }
-        return false;
+      function preserveVisitorSessionData(nextState) {
+        nextState.orders = adminUnlocked ? (state.orders || []) : [];
+        nextState.favorites = Array.isArray(state.favorites) ? state.favorites : [];
+        nextState.viewedHistory = Array.isArray(state.viewedHistory) ? state.viewedHistory : [];
+        nextState.profile = state.profile || defaultProfile();
+        nextState.savedProfilesLocal = Array.isArray(state.savedProfilesLocal) ? state.savedProfilesLocal : [];
+        nextState.profileIndex = Array.isArray(state.profileIndex) ? state.profileIndex : [];
+        return nextState;
       }
 
-      async function pushOrderUpdateToCloud(orderObj) {
-        if (!adminUnlocked || cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return false;
-        const ordersTarget = (cloudConfig.ordersEndpoint || '').trim();
-        if (!ordersTarget) return false;
-        try {
-          if (cloudConfig.provider === 'supabase') {
-            const adminSecret = getSessionAdminSecret();
-            if (adminSecret.startsWith('sb_secret_') && !getSessionAdminJwt()) {
-              return false;
-            }
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const tableName = ordersTarget.replace(/^\/+|\/+$/g, '');
-            const url = `${base}/rest/v1/${encodeURIComponent(tableName)}?on_conflict=id`;
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: buildSupabaseHeaders(true, {
-                'Content-Type': 'application/json',
-                Prefer: 'resolution=merge-duplicates,return=minimal'
-              }),
-              body: JSON.stringify([{
-                id: orderObj.id,
-                order_type: orderObj.type || 'booking',
-                payload: orderObj
-              }])
-            });
-            return resp.ok;
-          }
-          if (cloudConfig.provider === 'custom_api') {
-            const url = /^https?:\/\//i.test(ordersTarget)
-              ? ordersTarget
-              : cloudConfig.endpointUrl.replace(/\/+$/, '') + '/' + ordersTarget.replace(/^\/+/, '');
-            const resp = await fetch(url, {
-              method: 'PUT',
-              headers: buildCustomHeaders(true),
-              body: JSON.stringify(orderObj)
-            });
-            return resp.ok;
-          }
-          if (cloudConfig.provider === 'firebase_rtdb') {
-            const url = buildFirebaseJsonUrl(`${ordersTarget}/${encodeURIComponent(orderObj.id)}`);
-            const resp = await fetch(url, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(orderObj)
-            });
-            return resp.ok;
-          }
-        } catch (e) {
-          return false;
+      function applyAuthoritativeServerSnapshot(payload, revision) {
+        const candidate = payload?.state && typeof payload.state === 'object' ? payload.state : payload;
+        if (!candidate || typeof candidate !== 'object' || !Array.isArray(candidate.bikes)) {
+          throw new Error('На сервере находится снимок базы неверного формата.');
         }
-        return false;
+        const normalized = normalizeImportedState({ state: candidate });
+        lastCommittedServerPayload = JSON.parse(JSON.stringify(candidate));
+        state = preserveVisitorSessionData(normalized);
+        stateRevision = Number(revision) || 0;
+        expireBookingsIfNeeded(Date.now());
+        initialCloudLoadComplete = true;
+        renderAll();
+        if (adminUnlocked) renderAdmin();
+        updateBackupMetaInfo();
       }
 
-      // Синхронизация заявок и приватных финансов у ВСЕХ админов
-      async function pullAdminOrdersAndFinance(quiet = true) {
-        if (!adminUnlocked || cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return false;
-        const ordersTarget = (cloudConfig.ordersEndpoint || '').trim();
-        const adminSecret = getSessionAdminSecret();
-        const adminJwt = getSessionAdminJwt();
-        let updated = false;
-
-        if (cloudConfig.provider === 'supabase' && adminSecret.startsWith('sb_secret_') && !adminJwt) {
-          if (!quiet) {
-            notify('Supabase блокирует прямой вызов sb_secret_ из браузера (401). Используйте вход через Supabase Admin Email + Пароль или Cloudflare Worker.', 'err');
-          }
-          return false;
-        }
-
-        try {
-          if (ordersTarget) {
-            let remoteOrders = [];
-            if (cloudConfig.provider === 'supabase') {
-              const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-              const tableName = ordersTarget.replace(/^\/+|\/+$/g, '');
-              const url = `${base}/rest/v1/${encodeURIComponent(tableName)}?select=id,payload,created_at&order=created_at.desc&limit=150`;
-              const resp = await fetch(url, {
-                method: 'GET',
-                headers: buildSupabaseHeaders(true),
-                cache: 'no-store'
-              });
-              if (!resp.ok) {
-                if (!quiet) notify(`Ошибка чтения заявок Supabase: HTTP ${resp.status}. Проверьте авторизацию/RLS.`, 'err');
-              } else {
-                const rows = await resp.json();
-                remoteOrders = (Array.isArray(rows) ? rows : [])
-                  .map((r) => r?.payload || r)
-                  .filter((o) => o && o.id);
-              }
-            } else if (cloudConfig.provider === 'custom_api') {
-              const url = /^https?:\/\//i.test(ordersTarget)
-                ? ordersTarget
-                : cloudConfig.endpointUrl.replace(/\/+$/, '') + '/' + ordersTarget.replace(/^\/+/, '');
-              const resp = await fetch(url, {
-                method: 'GET',
-                headers: buildCustomHeaders(true),
-                cache: 'no-store'
-              });
-              if (resp.ok) {
-                const data = await resp.json();
-                remoteOrders = Array.isArray(data) ? data : (Array.isArray(data?.orders) ? data.orders : []);
-              } else if (!quiet) {
-                notify(`Ошибка чтения заявок API: HTTP ${resp.status}`, 'err');
-              }
-            } else if (cloudConfig.provider === 'firebase_rtdb') {
-              const url = buildFirebaseJsonUrl(ordersTarget);
-              const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
-              if (resp.ok) {
-                const data = await resp.json();
-                if (data && typeof data === 'object') {
-                  remoteOrders = Object.values(data).filter((o) => o && o.id);
-                }
-              }
-            }
-
-            if (remoteOrders.length) {
-              const map = new Map((state.orders || []).map((o) => [String(o.id), o]));
-              remoteOrders.forEach((ro) => {
-                if (!ro || !ro.id) return;
-                const prev = map.get(String(ro.id));
-                const roTs = Number(ro.orderUpdatedAt) || 0;
-                const prevTs = Number(prev?.orderUpdatedAt) || 0;
-                if (!prev || roTs > prevTs) {
-                  map.set(String(ro.id), {
-                    ...ro,
-                    orderStatus: ORDER_STATUSES.includes(ro.orderStatus) ? ro.orderStatus : 'Новая',
-                    managerComment: typeof ro.managerComment === 'string' ? ro.managerComment : '',
-                    orderUpdatedAt: roTs
-                  });
-                  updated = true;
-                }
-              });
-              if (updated) {
-                state.orders = Array.from(map.values())
-                  .sort((a, b) => (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0))
-                  .slice(0, 200);
-              }
-            }
-          }
-
-          const adminDocPath = (cloudConfig.adminTableDoc || '').trim();
-          const hasAdminCreds = !!(adminJwt || (adminSecret && !adminSecret.startsWith('sb_secret_')));
-          if (adminDocPath && (cloudConfig.provider !== 'supabase' || hasAdminCreds)) {
-            let finData = null;
-            if (cloudConfig.provider === 'supabase') {
-              const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-              const { table, docId } = parseTableAndDoc(adminDocPath, 'pitstop_admin', 'main');
-              const url = `${base}/rest/v1/${encodeURIComponent(table)}?id=eq.${encodeURIComponent(docId)}&select=payload`;
-              const resp = await fetch(url, {
-                method: 'GET',
-                headers: buildSupabaseHeaders(true),
-                cache: 'no-store'
-              });
-              if (resp.ok) {
-                const rows = await resp.json();
-                if (Array.isArray(rows) && rows[0]?.payload) finData = rows[0].payload;
-              }
-            } else if (cloudConfig.provider === 'custom_api' && adminSecret) {
-              const url = /^https?:\/\//i.test(adminDocPath)
-                ? adminDocPath
-                : cloudConfig.endpointUrl.replace(/\/+$/, '') + '/' + adminDocPath.replace(/^\/+/, '');
-              const resp = await fetch(url, { method: 'GET', headers: buildCustomHeaders(true), cache: 'no-store' });
-              if (resp.ok) finData = await resp.json();
-            }
-
-            if (finData?.financeByBikeId && typeof finData.financeByBikeId === 'object') {
-              state.bikes.forEach((b) => {
-                const f = finData.financeByBikeId[b.id];
-                if (f && typeof f === 'object') {
-                  if (typeof f.purchasePrice === 'number') b.purchasePrice = f.purchasePrice;
-                  if (typeof f.repairCost === 'number') b.repairCost = f.repairCost;
-                  updated = true;
-                }
-              });
-            }
-          }
-
-          if (updated) {
-            saveLocalOnlyState();
-            renderAdmin();
-            if (!quiet) notify('Заявки и финансы синхронизированы с сервером.', 'ok');
-          } else if (!quiet) {
-            notify('Заявки на сервере актуальны.', 'info');
-          }
-          return updated;
-        } catch (err) {
-          if (!quiet) notify('Не удалось загрузить заявки с сервера.', 'err');
-          return false;
-        }
+      async function readServerStateRow() {
+        const rows = await supabaseRequest(
+          `/rest/v1/${encodeURIComponent(SUPABASE_CONFIG.stateTable)}?id=eq.${encodeURIComponent(SUPABASE_CONFIG.stateId)}&select=id,payload,updated_at,revision&limit=1`
+        );
+        return Array.isArray(rows) && rows.length ? rows[0] : null;
       }
 
-      async function pushAdminPrivateFinance() {
-        if (!adminUnlocked || cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return false;
-        const adminSecret = getSessionAdminSecret();
-        const adminJwt = getSessionAdminJwt();
-        const adminDocPath = (cloudConfig.adminTableDoc || '').trim();
-        if (!adminDocPath) return false;
-        try {
-          const payload = buildAdminPrivatePayload();
-          if (cloudConfig.provider === 'supabase') {
-            if (!adminJwt && (!adminSecret || adminSecret.startsWith('sb_secret_'))) return false;
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const { table, docId } = parseTableAndDoc(adminDocPath, 'pitstop_admin', 'main');
-            const url = `${base}/rest/v1/${encodeURIComponent(table)}?on_conflict=id`;
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: buildSupabaseHeaders(true, {
-                'Content-Type': 'application/json',
-                Prefer: 'resolution=merge-duplicates,return=minimal'
-              }),
-              body: JSON.stringify([{ id: docId, payload, updated_at: new Date().toISOString() }])
-            });
-            return resp.ok;
-          }
-          if (cloudConfig.provider === 'custom_api' && adminSecret) {
-            const url = /^https?:\/\//i.test(adminDocPath)
-              ? adminDocPath
-              : cloudConfig.endpointUrl.replace(/\/+$/, '') + '/' + adminDocPath.replace(/^\/+/, '');
-            const resp = await fetch(url, {
-              method: 'PUT',
-              headers: buildCustomHeaders(true),
-              body: JSON.stringify(payload)
-            });
-            return resp.ok;
-          }
-        } catch (e) {
-          return false;
-        }
-        return false;
+      function mergeLocalChangesWithServer(payload) {
+        const remote = payload?.state && typeof payload.state === 'object' ? payload.state : payload;
+        lastCommittedServerPayload = JSON.parse(JSON.stringify(remote));
+        const local = { ...state, sharedUpdatedAt: 0 };
+        const merged = mergeExternalSnapshot(local, remote);
+        const visitorProfile = state.profile;
+        const visitorFavorites = state.favorites;
+        const visitorHistory = state.viewedHistory;
+        const visitorSavedProfiles = state.savedProfilesLocal;
+        const visitorProfileIndex = state.profileIndex;
+        state = merged.state || state;
+        state.profileIndex = visitorProfileIndex || [];
+        state.profile = visitorProfile || defaultProfile();
+        state.favorites = visitorFavorites || [];
+        state.viewedHistory = visitorHistory || [];
+        state.savedProfilesLocal = visitorSavedProfiles || [];
+        state.orders = adminUnlocked ? (state.orders || []) : [];
       }
 
-      async function pullStateFromCloud(quiet = true) {
-        if (cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return null;
-        if (cloudSyncInFlight) return null;
+      async function pullStateFromCloud(quiet = true, force = false) {
+        if (!supabaseIsConfigured()) {
+          updateCloudStatusBadge();
+          return null;
+        }
+        if (cloudSyncInFlight || (cloudDirty && !force)) return null;
         cloudSyncInFlight = true;
         try {
-          let rawData = null;
-          if (cloudConfig.provider === 'custom_api') {
-            const resp = await fetch(cloudConfig.endpointUrl, {
-              method: 'GET',
-              headers: buildCustomHeaders(false),
-              cache: 'no-store'
+          // Expiration is authoritative on the server, not per-browser memory.
+          try {
+            await supabaseRequest('/rest/v1/rpc/release_expired_pitstop_bookings', {
+              method: 'POST',
+              body: {}
             });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            rawData = await resp.json();
-          } else if (cloudConfig.provider === 'firebase_rtdb') {
-            const url = buildFirebaseJsonUrl();
-            const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            rawData = await resp.json();
-          } else if (cloudConfig.provider === 'supabase') {
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const { table, docId } = parseTableAndDoc(cloudConfig.tableDoc, 'pitstop_state', 'main');
-            const url = `${base}/rest/v1/${encodeURIComponent(table)}?id=eq.${encodeURIComponent(docId)}&select=id,payload,updated_at`;
-            const resp = await fetch(url, {
-              method: 'GET',
-              headers: buildSupabaseHeaders(false),
-              cache: 'no-store'
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            const rows = await resp.json();
-            if (Array.isArray(rows) && rows.length > 0) {
-              rawData = rows[0].payload || rows[0];
-            }
+          } catch (releaseError) {
+            // A transient release error must not prevent reading the catalog.
           }
-
+          const row = await readServerStateRow();
+          if (!row) {
+            if (!initialCloudLoadComplete) {
+              const clean = defaultState();
+              clean.bikes = [];
+              clean.managers = [];
+              clean.demoVideos = [];
+              clean.profileIndex = [];
+              clean.orders = [];
+              clean.favorites = [];
+              clean.viewedHistory = [];
+              clean.sharedUpdatedAt = 0;
+              state = preserveVisitorSessionData(clean);
+              stateRevision = 0;
+              initialCloudLoadComplete = true;
+              renderAll();
+            }
+            lastCloudError = '';
+            lastCloudSyncAt = Date.now();
+            updateCloudStatusBadge();
+            if (!quiet) notify('В Supabase пока нет каталога. Войдите как администратор и восстановите JSON-бэкап либо добавьте позиции.', 'info');
+            return null;
+          }
+          const remoteRevision = Number(row.revision) || 0;
+          if (force || !initialCloudLoadComplete || remoteRevision !== stateRevision) {
+            applyAuthoritativeServerSnapshot(row.payload || {}, remoteRevision);
+            if (adminUnlocked) await pullAdminOrdersAndFinance(true);
+          }
           lastCloudError = '';
           lastCloudSyncAt = Date.now();
           updateCloudStatusBadge();
-
-          if (rawData && typeof rawData === 'object') {
-            const candidate = rawData.state && typeof rawData.state === 'object' ? rawData.state : rawData;
-            if (Array.isArray(candidate.bikes)) {
-              applyIncomingSnapshot(candidate);
-              if (!quiet) notify('Каталог загружен с сервера.', 'ok');
-              return candidate;
-            }
-          }
-          if (!quiet) notify('На сервере пока нет сохранённого каталога.', 'info');
-          return null;
+          if (!quiet) notify('Данные полностью загружены из Supabase. Локальные копии не используются.', 'ok');
+          return row.payload || null;
         } catch (err) {
           lastCloudError = err?.message || 'ошибка сети';
           updateCloudStatusBadge();
-          if (!quiet) notify(`Ошибка загрузки с сервера: ${lastCloudError}`, 'err');
+          if (!quiet) notify(`Не удалось загрузить базу с сервера: ${lastCloudError}`, 'err');
           return null;
         } finally {
           cloudSyncInFlight = false;
@@ -5204,146 +4950,231 @@
       }
 
       async function pushStateToCloud(quiet = true) {
-        if (cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return false;
-        try {
-          const payload = buildPublicCloudPayload();
-          const adminSecret = getSessionAdminSecret();
-          if (cloudConfig.provider === 'custom_api') {
-            const headers = buildCustomHeaders(!!adminSecret);
-            let resp = await fetch(cloudConfig.endpointUrl, {
-              method: 'PUT',
-              headers,
-              body: JSON.stringify(payload)
-            });
-            if (!resp.ok && (resp.status === 405 || resp.status === 404)) {
-              resp = await fetch(cloudConfig.endpointUrl, {
+        if (!adminUnlocked) {
+          if (!quiet) notify('Изменять общую базу может только авторизованный администратор.', 'err');
+          return false;
+        }
+        if (!supabaseIsConfigured()) {
+          if (!quiet) notify('Supabase не настроен. Заполните SUPABASE_CONFIG в HTML.', 'err');
+          return false;
+        }
+
+        const operation = async () => {
+          cloudDirty = true;
+          try {
+            for (let attempt = 0; attempt < 4; attempt++) {
+              const payload = buildPublicCloudPayload();
+              const result = await supabaseRequest('/rest/v1/rpc/save_pitstop_state', {
                 method: 'POST',
-                headers,
-                body: JSON.stringify(payload)
+                admin: true,
+                body: {
+                  p_payload: payload,
+                  p_expected_revision: stateRevision,
+                  p_finance: buildAdminPrivatePayload()
+                }
               });
+              if (result?.ok === true) {
+                stateRevision = Number(result.revision) || (stateRevision + 1);
+                lastCommittedServerPayload = JSON.parse(JSON.stringify(payload.state));
+                cloudDirty = false;
+                lastCloudError = '';
+                lastCloudSyncAt = Date.now();
+                updateCloudStatusBadge();
+                if (adminUnlocked) await pullAdminOrdersAndFinance(true);
+                if (!quiet) notify('Общая база успешно сохранена в Supabase.', 'ok');
+                return true;
+              }
+
+              if (result?.ok === false && result.payload) {
+                mergeLocalChangesWithServer(result.payload);
+                stateRevision = Number(result.revision) || 0;
+                continue;
+              }
+              throw new Error(result?.error || 'Конфликт версии серверной базы.');
             }
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          } else if (cloudConfig.provider === 'firebase_rtdb') {
-            const url = buildFirebaseJsonUrl();
-            const resp = await fetch(url, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          } else if (cloudConfig.provider === 'supabase') {
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const { table, docId } = parseTableAndDoc(cloudConfig.tableDoc, 'pitstop_state', 'main');
-            const url = `${base}/rest/v1/${encodeURIComponent(table)}?on_conflict=id`;
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: buildSupabaseHeaders(adminUnlocked, {
-                'Content-Type': 'application/json',
-                Prefer: 'resolution=merge-duplicates,return=minimal'
-              }),
-              body: JSON.stringify([{
-                id: docId,
-                payload,
-                updated_at: new Date(payload.updatedAt).toISOString()
-              }])
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            throw new Error('Не удалось согласовать одновременные изменения. Повторите сохранение.');
+          } catch (err) {
+            cloudDirty = false;
+            lastCloudError = err?.message || 'ошибка записи';
+            // Не оставляем неподтверждённое состояние в интерфейсе. Возвращаем последний снимок сервера.
+            if (lastCommittedServerPayload) {
+              try {
+                applyAuthoritativeServerSnapshot({ state: lastCommittedServerPayload }, stateRevision);
+              } catch (rollbackError) {
+                // Статус ошибки ниже сохранит диагностику, а следующий server pull восстановит базу.
+              }
+            }
+            updateCloudStatusBadge();
+            if (!quiet) notify(`Ошибка сохранения в Supabase: ${lastCloudError}`, 'err');
+            return false;
+          } finally {
+            renderAll();
+            if (adminUnlocked) renderAdmin();
           }
+        };
 
-          if (adminUnlocked) {
-            pushAdminPrivateFinance();
-          }
+        cloudWriteQueue = cloudWriteQueue.then(operation, operation);
+        return cloudWriteQueue;
+      }
 
-          lastCloudError = '';
-          lastCloudSyncAt = Date.now();
-          updateCloudStatusBadge();
-          if (!quiet) notify('Данные отправлены на сервер.', 'ok');
+      async function submitOrderToCloud(orderObj) {
+        if (!supabaseIsConfigured()) {
+          notify('Заявка не отправлена: сервер Supabase не настроен.', 'err');
+          return false;
+        }
+        try {
+          const result = await supabaseRequest('/rest/v1/rpc/create_pitstop_order', {
+            method: 'POST',
+            body: { p_order: orderObj }
+          });
+          if (result?.ok !== true) throw new Error(result?.error || 'Сервер не подтвердил создание заявки.');
+          if (adminUnlocked) await pullAdminOrdersAndFinance(true);
+          // Бронь меняет статус позиции на сервере внутри транзакции RPC.
+          if (orderObj.type === 'booking') await pullStateFromCloud(true, true);
           return true;
         } catch (err) {
-          lastCloudError = err?.message || 'ошибка сети';
-          updateCloudStatusBadge();
-          if (!quiet) notify(`Ошибка отправки на сервер: ${lastCloudError}`, 'err');
+          notify(`Не удалось сохранить заявку на сервере: ${err?.message || 'ошибка'}. Заявка не считается отправленной.`, 'err');
           return false;
         }
       }
 
-      function disconnectCloudRealtime() {
-        if (cloudPollTimer) {
-          clearInterval(cloudPollTimer);
-          cloudPollTimer = null;
-        }
-        if (cloudRealtimeWs) {
-          try {
-            cloudRealtimeWs.close();
-          } catch (e) {
-            // ignore
-          }
-          cloudRealtimeWs = null;
+      async function submitOrderFromForm(form, orderObj) {
+        const button = form?.querySelector('button[type="submit"]');
+        if (button?.disabled) return false;
+        if (button) button.disabled = true;
+        try {
+          return await submitOrderToCloud(orderObj);
+        } finally {
+          if (button) button.disabled = false;
         }
       }
 
-      function setupCloudConnection() {
-        disconnectCloudRealtime();
-        updateCloudStatusBadge();
-        if (cloudConfig.provider === 'none' || !cloudConfig.endpointUrl) return;
-
-        pullStateFromCloud(true);
-
-        const intervalMs = Math.max(3000, (Number(cloudConfig.pollSec) || 6) * 1000);
-        cloudPollTimer = setInterval(() => {
-          if (document.hidden) return;
-          pullStateFromCloud(true);
-          if (adminUnlocked) pullAdminOrdersAndFinance(true);
-        }, intervalMs);
-
-        if (cloudConfig.provider === 'supabase' && typeof WebSocket !== 'undefined') {
-          try {
-            const base = cloudConfig.endpointUrl.replace(/\/+$/, '');
-            const wsBase = base.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
-            const { table } = parseTableAndDoc(cloudConfig.tableDoc, 'pitstop_state', 'main');
-            const wsUrl = `${wsBase}/realtime/v1/websocket?apikey=${encodeURIComponent(cloudConfig.apiKey)}&vsn=1.0.0`;
-            const ws = new WebSocket(wsUrl);
-            cloudRealtimeWs = ws;
-            ws.onopen = () => {
-              ws.send(JSON.stringify({
-                topic: `realtime:public:${table}`,
-                event: 'phx_join',
-                payload: { config: { postgres_changes: [{ event: '*', schema: 'public', table }] } },
-                ref: '1'
-              }));
-            };
-            ws.onmessage = (ev) => {
-              try {
-                const msg = JSON.parse(String(ev.data || ''));
-                if (msg && (msg.event === 'postgres_changes' || msg.event === 'UPDATE' || msg.event === 'INSERT')) {
-                  pullStateFromCloud(true);
-                  if (adminUnlocked) pullAdminOrdersAndFinance(true);
-                }
-              } catch (e) {
-                // ignore
-              }
-            };
-          } catch (e) {
-            // polling fallback active
-          }
+      async function pushOrderUpdateToCloud(orderObj) {
+        if (!adminUnlocked || !orderObj?.id) return false;
+        try {
+          const result = await supabaseRequest('/rest/v1/rpc/update_pitstop_order', {
+            method: 'POST',
+            admin: true,
+            body: { p_order: orderObj }
+          });
+          if (result?.ok !== true) throw new Error(result?.error || 'Сервер отклонил изменение заявки.');
+          await pullAdminOrdersAndFinance(true);
+          await pullStateFromCloud(true);
+          return true;
+        } catch (err) {
+          // Возвращаем интерфейс к серверной версии, не оставляя неподтверждённый комментарий/статус.
+          try { await pullAdminOrdersAndFinance(true); } catch (reloadError) { /* следующее обновление повторит чтение */ }
+          notify(`Не удалось синхронизировать заявку: ${err?.message || 'ошибка'}`, 'err');
+          return false;
         }
+      }
+
+      let adminPullPromise = null;
+
+      async function pullAdminOrdersAndFinance(quiet = true) {
+        if (!adminUnlocked || !supabaseIsConfigured()) return false;
+        if (adminPullPromise) return await adminPullPromise;
+        adminPullPromise = pullAdminOrdersAndFinanceInternal(quiet);
+        try {
+          return await adminPullPromise;
+        } finally {
+          adminPullPromise = null;
+        }
+      }
+
+      async function pullAdminOrdersAndFinanceInternal(quiet = true) {
+        if (!adminUnlocked || !supabaseIsConfigured()) return false;
+        try {
+          const orderRows = [];
+          const pageSize = 1000;
+          for (let offset = 0; offset < 10000; offset += pageSize) {
+            const page = await supabaseRequest(
+              `/rest/v1/${encodeURIComponent(SUPABASE_CONFIG.ordersTable)}?select=id,order_type,payload,created_at,updated_at&order=created_at.desc&limit=${pageSize}&offset=${offset}`,
+              { admin: true }
+            );
+            const rows = Array.isArray(page) ? page : [];
+            orderRows.push(...rows);
+            if (rows.length < pageSize) break;
+            if (offset >= 9000) throw new Error('В таблице больше 10 000 заявок. Увеличьте лимит пагинации.');
+          }
+          const remoteOrders = orderRows
+            .map((row) => row?.payload && typeof row.payload === 'object'
+              ? { ...row.payload, id: String(row.id), type: row.order_type || row.payload.type || 'booking' }
+              : row)
+            .filter((order) => order && order.id)
+            .map((order) => ({
+              ...order,
+              orderStatus: ORDER_STATUSES.includes(order.orderStatus) ? order.orderStatus : 'Новая',
+              managerComment: typeof order.managerComment === 'string' ? order.managerComment : '',
+              orderUpdatedAt: Number(order.orderUpdatedAt) || Date.parse(order.updated_at || order.created_at || '') || 0
+            }));
+
+          const beforeOrders = JSON.stringify(state.orders || []);
+          state.orders = remoteOrders;
+
+          const financeRows = await supabaseRequest(
+            `/rest/v1/${encodeURIComponent(SUPABASE_CONFIG.financeTable)}?id=eq.${encodeURIComponent(SUPABASE_CONFIG.financeId)}&select=id,payload&limit=1`,
+            { admin: true }
+          );
+          const finance = Array.isArray(financeRows) && financeRows[0]?.payload
+            ? financeRows[0].payload
+            : null;
+          let financeChanged = false;
+          if (finance?.financeByBikeId && typeof finance.financeByBikeId === 'object') {
+            state.bikes.forEach((bike) => {
+              const values = finance.financeByBikeId[bike.id];
+              if (!values || typeof values !== 'object') return;
+              const purchasePrice = Math.max(0, Number(values.purchasePrice) || 0);
+              const repairCost = Math.max(0, Number(values.repairCost) || 0);
+              if (bike.purchasePrice !== purchasePrice || bike.repairCost !== repairCost) financeChanged = true;
+              bike.purchasePrice = purchasePrice;
+              bike.repairCost = repairCost;
+            });
+          }
+          const changed = beforeOrders !== JSON.stringify(state.orders) || financeChanged;
+          if (changed) {
+            renderAdmin();
+            renderOverviewTab();
+            updateBackupMetaInfo();
+          }
+          if (!quiet && !changed) notify('Все заявки уже актуальны по серверу.', 'info');
+          lastCloudError = '';
+          lastCloudSyncAt = Date.now();
+          updateCloudStatusBadge();
+          return true;
+        } catch (err) {
+          lastCloudError = err?.message || 'ошибка загрузки заявок';
+          updateCloudStatusBadge();
+          if (!quiet) notify(`Не удалось загрузить общие заявки: ${lastCloudError}`, 'err');
+          return false;
+        }
+      }
+
+      async function lookupPitstopProfileRecord() {
+        throw new Error('Вход по телефону и Telegram отключён до подключения настоящего серверного OTP.');
+      }
+
+      async function persistProfileIndexRecord() {
+        return false;
       }
 
       function fillCloudBackendForm() {
-        const provEl = document.getElementById('cloudProviderSelect');
-        const urlEl = document.getElementById('cloudEndpointUrlInput');
-        const keyEl = document.getElementById('cloudApiKeyInput');
-        const tblEl = document.getElementById('cloudTableDocInput');
-        const ordEl = document.getElementById('cloudOrdersEndpointInput');
-        const admEl = document.getElementById('cloudAdminTableDocInput');
-        const pollEl = document.getElementById('cloudPollSecInput');
-        if (provEl) provEl.value = cloudConfig.provider || 'none';
-        if (urlEl) urlEl.value = cloudConfig.endpointUrl || '';
-        if (keyEl) keyEl.value = cloudConfig.apiKey || '';
-        if (tblEl) tblEl.value = cloudConfig.tableDoc || 'pitstop_state/main';
-        if (ordEl) ordEl.value = cloudConfig.ordersEndpoint || 'pitstop_orders';
-        if (admEl) admEl.value = cloudConfig.adminTableDoc || 'pitstop_admin/main';
-        if (pollEl) pollEl.value = String(cloudConfig.pollSec || 6);
+        updateCloudStatusBadge();
+      }
+
+      async function setupCloudConnection() {
+        if (cloudPollTimer) clearInterval(cloudPollTimer);
+        if (!supabaseIsConfigured()) {
+          updateCloudStatusBadge();
+          return;
+        }
+        await restoreAdminSession();
+        await pullStateFromCloud(true, true);
+        cloudPollTimer = setInterval(async () => {
+          if (document.hidden) return;
+          // Заявки перечитываются внутри pullStateFromCloud только при изменении серверной ревизии.
+          await pullStateFromCloud(true);
+        }, Math.max(3000, Number(SUPABASE_CONFIG.pollMs) || 5000));
         updateCloudStatusBadge();
       }
 
@@ -5542,212 +5373,14 @@
       }
 
       function defaultState() {
-        const rawBikes = [
-          {
-            id: 'kews-k61-140e',
-            category: 'gas',
-            bikeType: 'Питбайк',
-            year: 2024,
-            status: 'В наличии',
-            title: 'Kews K61 140E',
-            brand: 'KEWS',
-            price: 82000,
-            oldPrice: 92000,
-            engine: '1P56FMG 140 см³',
-            power: '11 л.с.',
-            fuelSystem: 'Карбюратор',
-            strokes: '4-тактный',
-            gears: '4 передачи',
-            cooling: 'Масляное',
-            wheels: '19/16',
-            mileage: '85 м/ч',
-            dryWeight: '76 кг',
-            ptsOwners: 'Без ПТС (спортинвентарь)',
-            extraOptions: 'Электростартер, масляный радиатор, защита картера',
-            condition: 'Проведена глубокая ревизия: клапана и метки выставлены, свежее масло, новые сальники и подшипники. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          },
-          {
-            id: 'kayo-160-stunt',
-            category: 'stunt',
-            bikeType: 'Стант-байк',
-            year: 2024,
-            status: 'В наличии',
-            title: 'Kayo 160 Stunt Wheelie',
-            brand: 'KAYO',
-            price: 118000,
-            oldPrice: 132000,
-            engine: 'YX160E 160 см³',
-            power: '14 л.с.',
-            fuelSystem: 'Карбюратор',
-            strokes: '4-тактный',
-            gears: '4 передачи',
-            cooling: 'Масляное',
-            wheels: '17/14',
-            mileage: '45 м/ч',
-            dryWeight: '78 кг',
-            ptsOwners: 'Без ПТС (спортинвентарь)',
-            extraOptions: 'Дублёр заднего тормоза, усиленный бугель, тяговая звезда, пеги',
-            condition: 'Сборка под стант: дублёр заднего тормоза, усиленный бугель, тяговая звезда, перебрана вилка и заменены расходники. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          },
-          {
-            id: 'apollo-rfz-140-stunt',
-            category: 'stunt',
-            bikeType: 'Стант-байк',
-            year: 2023,
-            status: 'В наличии',
-            title: 'Apollo RFZ 140 Stunt',
-            brand: 'APOLLO',
-            price: 96000,
-            oldPrice: 108000,
-            engine: 'YX140 140 см³',
-            power: '11 л.с.',
-            fuelSystem: 'Карбюратор',
-            strokes: '4-тактный',
-            gears: '4 передачи',
-            cooling: 'Масляное',
-            wheels: '17/14',
-            mileage: '60 м/ч',
-            dryWeight: '75 кг',
-            ptsOwners: 'Без ПТС (спортинвентарь)',
-            extraOptions: 'Бугель, пеги, защита рук, стант-руль',
-            condition: 'Подготовлен под баланс: бугель, пеги, обслужен мотор и тормозная система, свежая резина. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          },
-          {
-            id: 'kews-e-cross-5000w',
-            category: 'electric',
-            bikeType: 'Электробайк',
-            year: 2025,
-            status: 'В наличии',
-            title: 'Kews E-Cross 5000W',
-            brand: 'KEWS E',
-            price: 164000,
-            oldPrice: 179000,
-            engine: '5000W (72V 40Ah)',
-            power: '8.5 кВт (11.5 л.с.)',
-            fuelSystem: 'Электро (АКБ)',
-            strokes: 'Электродвигатель',
-            gears: 'Прямой привод (Электро)',
-            cooling: 'Пассивное (Электро)',
-            wheels: '19/16',
-            mileage: '20 м/ч',
-            dryWeight: '64 кг',
-            ptsOwners: 'Без ПТС (спортинвентарь)',
-            extraOptions: 'Рекуперация, LED-фара, гидравлические тормоза, 3 режима мощности',
-            condition: 'Проверена батарея, контроллер, тормоза и подвеска; ревизия ходовой выполнена. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          },
-          {
-            id: 'talaria-pit-e-3000w',
-            category: 'electric',
-            bikeType: 'Электропитбайк',
-            year: 2025,
-            status: 'Под заказ',
-            title: 'Talaria / Pit-E 3000W',
-            brand: 'PIT-E',
-            price: 149000,
-            oldPrice: 162000,
-            engine: '3000W (60V 38Ah)',
-            power: '4 кВт (5.4 л.с.)',
-            fuelSystem: 'Электро (АКБ)',
-            strokes: 'Электродвигатель',
-            gears: 'Прямой привод (Электро)',
-            cooling: 'Пассивное (Электро)',
-            wheels: '19/17',
-            mileage: 'Новый',
-            dryWeight: '58 кг',
-            ptsOwners: 'Новый (без пробега)',
-            extraOptions: 'Дисплей, быстрая зарядка, усиленная рама',
-            condition: 'Предпродажная ревизия, проверка узлов и проводки перед выдачей. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          },
-          {
-            id: 'bse-ph10-125',
-            category: 'gas',
-            bikeType: 'Питбайк',
-            year: 2023,
-            status: 'В наличии',
-            title: 'BSE PH10 125cc',
-            brand: 'BSE',
-            price: 76000,
-            oldPrice: 85000,
-            engine: '1P52FMH 125 см³',
-            power: '9 л.с.',
-            fuelSystem: 'Карбюратор',
-            strokes: '4-тактный',
-            gears: '4 передачи',
-            cooling: 'Воздушное',
-            wheels: '17/14',
-            mileage: '55 м/ч',
-            dryWeight: '70 кг',
-            ptsOwners: 'Без ПТС (спортинвентарь)',
-            extraOptions: 'Электростартер, счётчик моточасов, буксатор',
-            condition: 'Глубокая ревизия: клапана, метки, масло, цепь и подшипники в порядке. Составляется ДКП.',
-            serviceNotes: 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.'
-          }
-        ];
-
-        const nowMs = Date.now();
-        const bikes = rawBikes.map((b, idx) => {
-          const p0 = makeBikeSvg({
-            title: b.title,
-            brand: b.brand,
-            category: b.category,
-            specLine: `${b.engine} • ${b.wheels}`,
-            idx
-          });
-          const p1 = makeBikeSvg({
-            title: b.title,
-            brand: b.brand,
-            category: b.category,
-            specLine: 'Ревизия выполнена • Оформление ДКП',
-            idx: idx + 1
-          });
-          return {
-            ...b,
-            editedAt: nowMs,
-            statusUpdatedAt: nowMs,
-            purchasePrice: Math.round(b.price * 0.62),
-            repairCost: 6500,
-            bookedUntil: 0,
-            bookedOwnerHash: '',
-            bookedBy: null,
-            checklist: normalizeChecklist(b.checklist, b.category),
-            photos: [p0, p1]
-          };
-        });
-
+        const now = Date.now();
         return {
-          sharedUpdatedAt: nowMs,
-          managersUpdatedAt: nowMs,
-          videosUpdatedAt: nowMs,
+          sharedUpdatedAt: 0,
+          managersUpdatedAt: 0,
+          videosUpdatedAt: 0,
           catalogClearedAt: 0,
-          managers: [
-            {
-              id: 'mgr-0',
-              name: 'Денис Дровосеков',
-              role: 'Главный менеджер',
-              phone: '79522675853',
-              tg: '@denis_whitee'
-            },
-            {
-              id: 'mgr-1',
-              name: 'Кирилл Мильто',
-              role: 'Менеджер по технической части',
-              phone: '+7 (991) 990-03-30',
-              tg: '@Millquezz'
-            },
-            {
-              id: 'mgr-2',
-              name: 'Александр Муркин',
-              role: 'Главный программист',
-              phone: '+7 950 220 4730',
-              tg: ''
-            }
-          ],
-          bikes,
+          managers: [],
+          bikes: [],
           deletedBikeIds: [],
           demoVideos: [],
           bikeOfWeek: defaultBikeOfWeek(),
@@ -5873,6 +5506,14 @@
                 photos: safePhotos.length ? safePhotos : [makeBikeSvg({ title: baseObj.title, brand: baseObj.brand, category: cat, specLine: baseObj.engine, idx })]
               };
             });
+          const mergedBikeIds = new Set(nextBikes.map((bike) => String(bike.id)));
+          (current.bikes || []).forEach((currentBike) => {
+            const id = String(currentBike?.id || '');
+            if (id && !incMap.has(id) && !deletedSet.has(id) && !mergedBikeIds.has(id)) {
+              nextBikes.push(currentBike);
+              mergedBikeIds.add(id);
+            }
+          });
           changed = true;
         } else {
           nextBikes = (current.bikes || [])
@@ -5903,7 +5544,7 @@
         let nextManagers = current.managers;
         let nextMgrTs = Number(current.managersUpdatedAt) || 0;
         const incMgrTs = Number(incoming.managersUpdatedAt) || incSharedTs;
-        if (incMgrTs > nextMgrTs && Array.isArray(incoming.managers) && incoming.managers.length) {
+        if (incMgrTs > nextMgrTs && Array.isArray(incoming.managers)) {
           nextManagers = incoming.managers;
           nextMgrTs = incMgrTs;
           changed = true;
@@ -6092,18 +5733,17 @@
             };
           });
 
-        const sanitizedManagers = Array.isArray(candidate.managers) && candidate.managers.length
-          ? base.managers.map((defMgr, idx) => {
-              const srcMgr = candidate.managers.find((m) => m && m.id === defMgr.id) || candidate.managers[idx] || {};
-              return {
-                id: defMgr.id,
-                name: String(srcMgr.name || defMgr.name).trim() || defMgr.name,
-                role: String(srcMgr.role || defMgr.role).trim() || defMgr.role,
-                phone: String(srcMgr.phone || defMgr.phone).trim() || defMgr.phone,
-                tg: normalizeTg(srcMgr.tg || defMgr.tg)
-              };
-            })
-          : base.managers;
+        const sanitizedManagers = Array.isArray(candidate.managers)
+          ? candidate.managers
+              .filter((manager) => manager && typeof manager === 'object')
+              .map((manager, idx) => ({
+                id: String(manager.id || `mgr-${idx}`),
+                name: String(manager.name || '').trim(),
+                role: String(manager.role || '').trim(),
+                phone: String(manager.phone || '').trim(),
+                tg: normalizeTg(manager.tg || '')
+              }))
+          : [];
 
         const sanitizedOrders = Array.isArray(candidate.orders)
           ? candidate.orders
@@ -6181,131 +5821,26 @@
 
       function loadInitialState() {
         const base = defaultState();
-        let saved = null;
-        try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            for (const k of LEGACY_STORAGE_KEYS) {
-              raw = localStorage.getItem(k);
-              if (raw) break;
-            }
-          }
-          if (raw) saved = JSON.parse(raw);
-        } catch (e) {
-          saved = null;
-        }
-
-        let legacyBow = null;
-        try {
-          const rBow = localStorage.getItem(LEGACY_BOW_KEY);
-          if (rBow) legacyBow = JSON.parse(rBow);
-        } catch (e) {
-          legacyBow = null;
-        }
-
-        const fallbackTs = Number(saved?.sharedUpdatedAt) || Number(saved?.updatedAt) || Date.now();
-        const hasSavedBikesArray = Array.isArray(saved?.bikes);
-        const mergedBikes = hasSavedBikesArray
-          ? saved.bikes.map((b, idx) => {
-              const fallback = base.bikes.find((fb) => fb.id === b.id) || base.bikes[idx] || {};
-              const cat = ['gas', 'electric', 'stunt'].includes(b.category) ? b.category : (fallback.category || 'gas');
-              const avito = normalizeBikeAvitoFields(b, fallback);
-              const safePhotos = Array.isArray(b.photos)
-                ? b.photos.map((p) => sanitizeImageUrl(p, true)).filter(Boolean)
-                : [];
-              const photos = safePhotos.length
-                ? safePhotos
-                : (fallback.photos || [makeBikeSvg({
-                    title: b.title || fallback.title || 'Модель',
-                    brand: b.brand || fallback.brand || 'PITSTOP',
-                    category: cat,
-                    specLine: `${avito.engine} • ${avito.wheels}`,
-                    idx
-                  })]);
-              return {
-                ...fallback,
-                ...b,
-                category: cat,
-                ...avito,
-                editedAt: Number(b.editedAt) || fallbackTs,
-                statusUpdatedAt: Number(b.statusUpdatedAt) || fallbackTs,
-                purchasePrice: typeof b.purchasePrice === 'number'
-                  ? b.purchasePrice
-                  : (typeof fallback.purchasePrice === 'number' ? fallback.purchasePrice : Math.round((Number(b.price) || 0) * 0.62)),
-                repairCost: typeof b.repairCost === 'number'
-                  ? b.repairCost
-                  : (typeof fallback.repairCost === 'number' ? fallback.repairCost : 6500),
-                bookedUntil: b.status === 'Забронирован' ? getBookingExpiresAt(b) : 0,
-                checklist: normalizeChecklist(b.checklist || fallback.checklist, cat),
-                photos
-              };
-            })
-          : base.bikes;
-
-        const bowSource = (saved?.bikeOfWeek && typeof saved.bikeOfWeek === 'object')
-          ? saved.bikeOfWeek
-          : (legacyBow && typeof legacyBow === 'object' ? legacyBow : base.bikeOfWeek);
-
-        return saved && typeof saved === 'object'
-          ? {
-              ...base,
-              ...saved,
-              sharedUpdatedAt: fallbackTs,
-              managersUpdatedAt: Number(saved.managersUpdatedAt) || fallbackTs,
-              videosUpdatedAt: Number(saved.videosUpdatedAt) || fallbackTs,
-              catalogClearedAt: Number(saved.catalogClearedAt) || 0,
-              managers: Array.isArray(saved.managers) && saved.managers.length
-                ? base.managers.map((defMgr, idx) => {
-                    const hasChief = saved.managers.some((x) => x && x.id === 'mgr-0');
-                    const srcMgr = hasChief
-                      ? saved.managers.find((x) => x && x.id === defMgr.id)
-                      : saved.managers[idx - 1];
-                    return {
-                      ...defMgr,
-                      ...(srcMgr || {}),
-                      id: defMgr.id,
-                      name: (srcMgr && srcMgr.name) ? srcMgr.name : defMgr.name,
-                      role: (srcMgr && srcMgr.role) ? srcMgr.role : defMgr.role,
-                      phone: (srcMgr && srcMgr.phone) ? srcMgr.phone : defMgr.phone,
-                      tg: (srcMgr && srcMgr.tg) ? srcMgr.tg : defMgr.tg
-                    };
-                  })
-                : base.managers,
-              bikes: mergedBikes,
-              deletedBikeIds: Array.isArray(saved.deletedBikeIds) ? saved.deletedBikeIds.map(String) : [],
-              demoVideos: Array.isArray(saved.demoVideos)
-                ? saved.demoVideos
-                    .map((v) => ({
-                      id: String(v.id || ''),
-                      title: String(v.title || 'Видео заезда'),
-                      url: sanitizeVideoUrl(v.url),
-                      addedAt: Number(v.addedAt) || 0
-                    }))
-                    .filter((v) => v.url)
-                : [],
-              bikeOfWeek: {
-                mode: ['auto', 'manual', 'off'].includes(bowSource.mode) ? bowSource.mode : 'auto',
-                bikeId: String(bowSource.bikeId || ''),
-                percent: Math.min(50, Math.max(1, Number(bowSource.percent) || 5)),
-                endsAt: Number(bowSource.endsAt) || 0,
-                updatedAt: Number(bowSource.updatedAt) || 0
-              },
-              orders: Array.isArray(saved.orders) ? saved.orders : [],
-              favorites: Array.isArray(saved.favorites) ? saved.favorites.map(String) : [],
-              viewedHistory: Array.isArray(saved.viewedHistory)
-                ? saved.viewedHistory
-                    .filter((h) => h && typeof h === 'object' && h.bikeId)
-                    .slice(0, MAX_VIEWED_HISTORY)
-                    .map((h) => ({ bikeId: String(h.bikeId), viewedAt: Number(h.viewedAt) || Date.now() }))
-                : [],
-              profileIndex: Array.isArray(saved.profileIndex) ? saved.profileIndex : [],
-              savedProfilesLocal: Array.isArray(saved.savedProfilesLocal) ? saved.savedProfilesLocal : [],
-              profile: { ...base.profile, ...(saved.profile || {}) }
-            }
-          : base;
+        return {
+          ...base,
+          sharedUpdatedAt: 0,
+          managersUpdatedAt: 0,
+          videosUpdatedAt: 0,
+          catalogClearedAt: 0,
+          managers: [],
+          bikes: [],
+          deletedBikeIds: [],
+          demoVideos: [],
+          orders: [],
+          favorites: [],
+          viewedHistory: [],
+          profileIndex: [],
+          savedProfilesLocal: [],
+          profile: defaultProfile()
+        };
       }
-
       let state = loadInitialState();
+      let lastCommittedServerPayload = null;
       let activeCategory = 'all';
       let currentDetailId = null;
       let currentBookingBikeId = null;
@@ -6392,10 +5927,10 @@
       }
 
       function openBuyoutModal() {
+        const nameInp = document.getElementById('buyoutName');
         const phoneInp = document.getElementById('buyoutPhone');
-        if (phoneInp && !phoneInp.value && state.profile?.phone) {
-          phoneInp.value = state.profile.phone;
-        }
+        if (nameInp && !nameInp.value && state.profile?.name) nameInp.value = state.profile.name;
+        if (phoneInp && !phoneInp.value && state.profile?.phone) phoneInp.value = state.profile.phone;
         syncBuyoutModalTg();
         openModal('buyoutModal');
         setTimeout(() => document.getElementById('buyoutModel')?.focus(), 60);
@@ -6438,17 +5973,17 @@
 
       function getChiefManagerContact() {
         const mgr = (Array.isArray(state.managers) ? state.managers[0] : null) || {};
-        const name = (mgr.name || '').trim() || 'Денис Дровосеков';
-        const tg = normalizeTg(mgr.tg) || '@denis_whitee';
-        const handle = tg.replace(/^@/, '') || 'denis_whitee';
+        const name = (mgr.name || '').trim();
+        const tg = normalizeTg(mgr.tg);
+        const handle = tg.replace(/^@/, '');
         return { name, tg, handle };
       }
 
       function getTechManagerContact() {
         const mgr = (Array.isArray(state.managers) ? state.managers.find((m) => m.id === 'mgr-1') : null) || {};
-        const name = (mgr.name || '').trim() || 'Кирилл Мильто';
-        const tg = normalizeTg(mgr.tg) || '@Millquezz';
-        const handle = tg.replace(/^@/, '') || 'Millquezz';
+        const name = (mgr.name || '').trim();
+        const tg = normalizeTg(mgr.tg);
+        const handle = tg.replace(/^@/, '');
         return { name, tg, handle };
       }
 
@@ -6458,30 +5993,37 @@
         const deal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(bike?.id) : null;
         const price = formatRub(deal ? deal.dealPrice : (bike?.price || 0));
         const text = `Здравствуйте! Интересует ${title} (${price}) на сайте PITSTOP MX.${extraInfo ? ' ' + extraInfo : ''}`;
-        return `https://t.me/${encodeURIComponent(chief.handle)}?text=${encodeURIComponent(text)}`;
+        return chief.handle ? `https://t.me/${encodeURIComponent(chief.handle)}?text=${encodeURIComponent(text)}` : '';
       }
 
-      function buildBuyoutTgUrl({ model = '', phone = '', comment = '' } = {}) {
+      function buildBuyoutTgUrl({ model = '', name = '', phone = '', comment = '' } = {}) {
         const tech = getTechManagerContact();
         const lines = ['Здравствуйте! Заявка на выкуп техники с сайта PITSTOP MX:'];
         if (model) lines.push(`Модель: ${model}`);
+        if (name) lines.push(`Имя: ${name}`);
         if (phone) lines.push(`Телефон: ${phone}`);
         if (comment) lines.push(`Описание: ${comment}`);
-        return `https://t.me/${encodeURIComponent(tech.handle)}?text=${encodeURIComponent(lines.join('\n'))}`;
+        return tech.handle ? `https://t.me/${encodeURIComponent(tech.handle)}?text=${encodeURIComponent(lines.join('\n'))}` : '';
       }
 
       function syncBuyoutModalTg() {
         const tech = getTechManagerContact();
         const infoEl = document.getElementById('buyoutTechMgrInfo');
         if (infoEl) {
-          infoEl.textContent = `Менеджер по технической части: ${tech.name} (${tech.tg})`;
+          infoEl.textContent = tech.name || tech.tg
+            ? `Менеджер по технической части: ${tech.name || 'Контакт'} (${tech.tg || 'Telegram не указан'})`
+            : 'Контакт технического менеджера не настроен. Заявка всё равно сохранится в общей базе.';
         }
         const tgBtn = document.getElementById('buyoutDirectTgBtn');
         if (tgBtn) {
           const model = (document.getElementById('buyoutModel')?.value || '').trim();
+          const name = (document.getElementById('buyoutName')?.value || '').trim();
           const phone = (document.getElementById('buyoutPhone')?.value || '').trim();
           const comment = (document.getElementById('buyoutComment')?.value || '').trim();
-          tgBtn.href = buildBuyoutTgUrl({ model, phone, comment });
+          const targetUrl = buildBuyoutTgUrl({ model, name, phone, comment });
+          tgBtn.href = targetUrl || '#';
+          tgBtn.hidden = !targetUrl;
+          tgBtn.setAttribute('aria-disabled', targetUrl ? 'false' : 'true');
         }
       }
 
@@ -6489,7 +6031,10 @@
         if (!bike) return;
         const detBtn = document.getElementById('detTgManagerBtn');
         if (detBtn) {
-          detBtn.href = buildManagerTgUrl(bike);
+          const targetUrl = buildManagerTgUrl(bike);
+          detBtn.href = targetUrl || '#';
+          detBtn.hidden = !targetUrl;
+          detBtn.setAttribute('aria-disabled', targetUrl ? 'false' : 'true');
         }
         const bookBtn = document.getElementById('bookTgManagerBtn');
         if (bookBtn) {
@@ -6502,7 +6047,10 @@
           if (clientPhone) parts.push(`Тел: ${clientPhone}`);
           if (clientTg) parts.push(`TG: ${clientTg}`);
           if (delivery) parts.push(`Получение: ${delivery}`);
-          bookBtn.href = buildManagerTgUrl(bike, parts.length ? parts.join(' • ') : '');
+          const targetUrl = buildManagerTgUrl(bike, parts.length ? parts.join(' • ') : '');
+          bookBtn.href = targetUrl || '#';
+          bookBtn.hidden = !targetUrl;
+          bookBtn.setAttribute('aria-disabled', targetUrl ? 'false' : 'true');
         }
         const bonusInfoEl = document.getElementById('bookModalBonusInfo');
         if (bonusInfoEl) {
@@ -6538,140 +6086,154 @@
         infoEl.textContent = `Позиций: ${bikesCount} • Фото: ${photosCount} • Видео: ${vidCount} • Заявок: ${ordersCount} • Избр.: ${favCount} • Истор.: ${histCount} • Синхр.: ${updatedStr}`;
       }
 
-      function downloadJsonBackup() {
+      async function downloadJsonBackup() {
+        if (!adminUnlocked) {
+          notify('Скачать полный бэкап может только администратор.', 'err');
+          return;
+        }
+        const serverData = await pullStateFromCloud(false, true);
+        if (!serverData) {
+          notify('Не удалось получить актуальный снимок из Supabase. Бэкап не создан.', 'err');
+          return;
+        }
+        if (!await pullAdminOrdersAndFinance(false)) {
+          notify('Не удалось загрузить заявки/финансы. Повторите экспорт после восстановления связи.', 'err');
+          return;
+        }
         try {
+          const profileRows = await supabaseRequest('/rest/v1/rpc/export_pitstop_profiles', {
+            method: 'POST',
+            admin: true,
+            body: {}
+          });
+          const exportState = {
+            ...state,
+            // Профиль посетителя не экспортируем; закрытый индекс профилей включён для полного восстановления.
+            profileIndex: Array.isArray(profileRows) ? profileRows : [],
+            profile: defaultProfile(),
+            savedProfilesLocal: [],
+            favorites: [],
+            viewedHistory: []
+          };
           const payload = {
             app: 'PITSTOP_MX',
-            version: 4,
+            version: 5,
             exportedAt: new Date().toISOString(),
-            state: {
-              ...state,
-              sharedUpdatedAt: state.sharedUpdatedAt || Date.now()
-            }
+            source: 'supabase',
+            state: exportState
           };
-          const jsonStr = JSON.stringify(payload, null, 2);
-          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
           const url = URL.createObjectURL(blob);
-          const d = new Date();
-          const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const date = new Date();
+          const stamp = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
           const link = document.createElement('a');
           link.href = url;
-          link.download = `pitstop-mx-backup-${stamp}.json`;
+          link.download = `pitstop-mx-server-backup-${stamp}.json`;
           document.body.appendChild(link);
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          notify('Резервная копия базы (JSON) скачана.', 'ok');
+          notify('Серверный бэкап JSON сформирован.', 'ok');
         } catch (err) {
-          notify('Не удалось сформировать файл бэкапа JSON.', 'err');
+          notify(`Не удалось сформировать JSON-бэкап: ${err?.message || 'ошибка'}`, 'err');
         }
       }
 
-      function handleJsonBackupUpload(file) {
+      async function handleJsonBackupUpload(file) {
         if (!file) return;
-        const reader = new FileReader();
-        reader.onerror = () => {
-          notify('Ошибка чтения файла резервной копии.', 'err');
-        };
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || ''));
-            const restored = normalizeImportedState(parsed);
-            state = restored;
-            Object.keys(slideIdxMap).forEach((k) => delete slideIdxMap[k]);
-            editingBikeId = state.bikes[0]?.id || null;
-            fillBikeEditor(state.bikes[0] || null);
-            persistState(true);
-            renderAll();
-            renderAdmin();
-            notify(`Бэкап загружен: ${state.bikes.length} поз., ${(state.orders || []).length} заяв.`, 'ok');
-          } catch (err) {
-            notify(err?.message ? `Ошибка бэкапа: ${err.message}` : 'Файл повреждён или имеет неверный формат JSON.', 'err');
+        if (!adminUnlocked) {
+          notify('Восстановление серверной базы доступно только администраторам.', 'err');
+          return;
+        }
+        if (file.size > 30 * 1024 * 1024) {
+          notify('Файл больше 30 МБ. Уменьшите изображения/видео в JSON-бэкапе.', 'err');
+          return;
+        }
+
+        const upload = document.getElementById('uploadBackupJsonInput');
+        if (upload) upload.disabled = true;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const restored = normalizeImportedState(parsed);
+
+          // Сбросить пользовательские данные текущего браузера: они не часть общей базы.
+          restored.profile = defaultProfile();
+          restored.profileIndex = Array.isArray(restored.profileIndex) ? restored.profileIndex : [];
+          restored.savedProfilesLocal = [];
+          restored.favorites = [];
+          restored.viewedHistory = [];
+          restored.orders = Array.isArray(restored.orders) ? restored.orders : [];
+
+          // Один серверный RPC заменяет каталог, заявки, финансы и закрытый индекс профилей
+          // в одной транзакции. При ошибке откатывается весь импорт, без частичного состояния.
+          const result = await supabaseRequest('/rest/v1/rpc/restore_pitstop_backup', {
+            method: 'POST',
+            admin: true,
+            body: {
+              p_backup: {
+                app: 'PITSTOP_MX',
+                version: 5,
+                exportedAt: new Date().toISOString(),
+                state: restored
+              }
+            }
+          });
+          if (result?.ok !== true) {
+            throw new Error(result?.error || 'Supabase не подтвердил атомарное восстановление.');
           }
-        };
-        reader.readAsText(file, 'utf-8');
+
+          cloudDirty = false;
+          stateRevision = Number(result.revision) || stateRevision;
+          const pulled = await pullStateFromCloud(true, true);
+          if (!pulled) throw new Error('Бэкап записан, но контрольное чтение с сервера не прошло.');
+          const adminDataLoaded = await pullAdminOrdersAndFinance(true);
+          if (!adminDataLoaded) throw new Error('Каталог восстановлен, но заявки/финансы не перечитались.');
+
+          Object.keys(slideIdxMap).forEach((key) => delete slideIdxMap[key]);
+          editingBikeId = null;
+          fillBikeEditor(null);
+          renderAll();
+          renderAdmin();
+          notify(
+            `Бэкап атомарно восстановлен в Supabase: ${state.bikes.length} поз., ${(state.orders || []).length} заяв.`,
+            'ok'
+          );
+        } catch (err) {
+          notify(`Ошибка восстановления бэкапа: ${err?.message || 'файл повреждён или сервер отклонил данные'}`, 'err');
+        } finally {
+          if (upload) upload.disabled = false;
+        }
       }
 
+      // Данные каталога и настроек больше не кешируются в localStorage.
       function saveLocalOnlyState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // ignore
-        }
         updateBackupMetaInfo();
       }
 
       function persistState(broadcast = true) {
         state.sharedUpdatedAt = Date.now();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(META_SYNC_KEY, String(state.sharedUpdatedAt));
-        } catch (e) {
-          notify('Хранилище браузера заполнено — удалите лишние фото/видео или скачайте бэкап.', 'err');
-        }
         updateBackupMetaInfo();
-        if (broadcast && bc) {
-          try {
-            bc.postMessage({ type: 'SYNC_STATE', payload: buildPublicCloudPayload().state });
-          } catch (e) {
-            // ignore
-          }
+        if (adminUnlocked && broadcast) {
+          cloudDirty = true;
+          return pushStateToCloud(true).then((saved) => {
+            if (saved) notify('Supabase подтвердил сохранение общей базы.', 'ok');
+            else notify('Сервер не подтвердил сохранение. Интерфейс возвращён к последнему серверному снимку.', 'err');
+            return saved;
+          });
         }
-        if (broadcast && cloudConfig.provider !== 'none' && cloudConfig.endpointUrl) {
-          pushStateToCloud(true);
-        }
+        return Promise.resolve(false);
       }
 
-      function applyIncomingSnapshot(snap) {
-        if (!snap || typeof snap !== 'object') return;
-        const res = mergeExternalSnapshot(state, snap);
-        if (!res.changed) return;
-        state = res.state;
-        expireBookingsIfNeeded(Date.now());
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(META_SYNC_KEY, String(state.sharedUpdatedAt));
-        } catch (e) {
-          // ignore
-        }
-        renderAll();
-        if (adminUnlocked) {
-          renderAdmin();
-        }
-        if (currentDetailId) {
-          const b = state.bikes.find((x) => x.id === currentDetailId);
-          if (b) renderDetailSummary(b);
-        }
+      function applyIncomingSnapshot(snapshot) {
+        const candidate = snapshot?.state && typeof snapshot.state === 'object' ? snapshot.state : snapshot;
+        if (!candidate || !Array.isArray(candidate.bikes)) return;
+        applyAuthoritativeServerSnapshot({ state: candidate }, stateRevision);
       }
 
-      function syncNow() {
-        try {
-          const metaTs = Number(localStorage.getItem(META_SYNC_KEY) || 0);
-          if (metaTs <= (Number(state.sharedUpdatedAt) || 0)) return;
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) applyIncomingSnapshot(JSON.parse(raw));
-        } catch (e) {
-          // ignore
-        }
+      async function syncNow() {
+        await pullStateFromCloud(true);
+        if (adminUnlocked) await pullAdminOrdersAndFinance(true);
       }
-
-      if (bc) {
-        bc.onmessage = (ev) => {
-          if (ev.data && ev.data.type === 'SYNC_STATE' && ev.data.payload) {
-            applyIncomingSnapshot(ev.data.payload);
-          }
-        };
-      }
-
-      window.addEventListener('storage', (ev) => {
-        if (ev.key === STORAGE_KEY && ev.newValue) {
-          try {
-            applyIncomingSnapshot(JSON.parse(ev.newValue));
-          } catch (e) {
-            // ignore
-          }
-        }
-      });
 
       window.addEventListener('focus', syncNow);
       document.addEventListener('visibilitychange', () => {
@@ -6861,21 +6423,17 @@
           })
           .join('');
 
-        const kirillMgr = state.managers.find((m) => m.id === 'mgr-1') || {
-          name: 'Кирилл Мильто',
-          role: 'Менеджер по технической части',
-          phone: '+7 (991) 990-03-30',
-          tg: '@Millquezz'
-        };
-        const kirillName = (kirillMgr.name || '').trim() || 'Кирилл Мильто';
-        const kirillRole = (kirillMgr.role || '').trim() || 'Менеджер по технической части';
-        const kirillPhone = (kirillMgr.phone || '').trim() || '+7 (991) 990-03-30';
-        const kirillTg = normalizeTg(kirillMgr.tg) || '@Millquezz';
+        const kirillMgr = state.managers.find((m) => m.id === 'mgr-1') || {};
+        const kirillName = (kirillMgr.name || '').trim();
+        const kirillRole = (kirillMgr.role || '').trim();
+        const kirillPhone = (kirillMgr.phone || '').trim();
+        const kirillTg = normalizeTg(kirillMgr.tg);
         const kirillDigits = cleanDigits(kirillPhone);
         const kirillTelHref = kirillDigits ? 'tel:' + encodeURIComponent(kirillDigits) : '#sellBikeSection';
         const kirillTgHandle = kirillTg.replace(/^@/, '');
+        const hasTechContact = !!(kirillName || kirillRole || kirillPhone || kirillTg);
 
-        const sellHtml = `
+        const sellHtml = hasTechContact ? `
           <div class="mgr-item mgr-style-tech">
             <div class="mgr-code-bg mgr-tech-code-bg" aria-hidden="true">
               <span class="mgr-code-line">0x9E tech@pitstop:~$ diag.check({ valves: "0.10mm", brake: "dual" })</span>
@@ -6883,15 +6441,15 @@
               <span class="mgr-code-line">[OK] stunt_spec=ready // torque_check=pass</span>
             </div>
             <div class="mgr-info">
-              <strong>${escapeHtml(kirillName)}<span class="mgr-tech-cursor" aria-hidden="true"></span></strong>
+              <strong>${escapeHtml(kirillName)}</strong>
               <small>${escapeHtml(kirillRole)}${kirillTg ? ' • ' + escapeHtml(kirillTg) : ''}</small>
             </div>
             <div class="mgr-actions">
-              <a class="btn btn-call" style="padding:6px 10px; font-size:12px;" href="${kirillTelHref}">${escapeHtml(kirillPhone)}</a>
+              ${kirillPhone ? `<a class="btn btn-call" style="padding:6px 10px; font-size:12px;" href="${kirillTelHref}">${escapeHtml(kirillPhone)}</a>` : ''}
               ${kirillTgHandle ? `<a class="btn btn-tg" style="padding:6px 10px; font-size:12px;" href="https://t.me/${encodeURIComponent(kirillTgHandle)}" target="_blank" rel="noopener">TG</a>` : ''}
             </div>
           </div>
-        `;
+        ` : '';
 
         const mgrBox = document.getElementById('managersList');
         const sellBox = document.getElementById('sellManagersBox');
@@ -6918,7 +6476,7 @@
           topCall.href = chiefDigits ? 'tel:' + encodeURIComponent(chiefDigits) : '#sellBikeSection';
           topCall.textContent = (chiefMgr.phone || '').trim()
             ? 'Позвонить: ' + chiefMgr.phone.trim()
-            : 'Позвонить: 79522675853';
+            : 'Контакт не указан';
         }
 
         const bonusText = document.getElementById('bonusStatusText');
@@ -6929,7 +6487,7 @@
               ? `Профиль ${state.profile.name} (${state.profile.tg}): однократный 2FA-бонус (${giftLabel}) уже использован.`
               : `Профиль подтверждён по 2FA (${state.profile.name}, ${state.profile.tg}). Бонус к заказу: ${giftLabel} (можно менять до заказа).`;
           } else {
-            bonusText.textContent = 'Подтвердите телефон и Telegram кодом 2FA, чтобы 1 раз получить подарок к заказу.';
+            bonusText.textContent = 'Подтверждение Telegram по настоящему серверному OTP пока не подключено; выдача 2FA-бонуса временно отключена.';
           }
         }
       }
@@ -7108,188 +6666,23 @@
       }
 
       function requireProfileForBooking(bikeId) {
-        expireBookingsIfNeeded(Date.now());
-        const b = state.bikes.find((x) => x.id === bikeId);
-        if (!b) return;
-        if (b.status === 'Продан') {
-          notify('Этот байк уже продан.', 'err');
-          return;
-        }
-        if (b.status === 'Забронирован') {
-          const rem = formatCountdown24h(getBookingRemainingMs(b, Date.now()));
-          notify(`Этот байк уже забронирован (осталось ${rem} из 24ч).`, 'err');
-          return;
-        }
-        if (!state.profile?.verified) {
-          pendingBookingBikeId = b.id;
-          notify('Для оформления заказа/брони необходимо зарегистрировать профиль или войти в него.', 'err');
-          openProfileModal('register');
-          return;
-        }
-        openBookingModal(b.id);
+        // Совместимое имя для старых обработчиков кнопок: бронь доступна без аккаунта.
+        // Контакты пользователь вводит непосредственно в форме бронирования.
+        openBookingModal(bikeId);
       }
 
-      async function registerOrUpdateUniqueProfile({ name, phone, tg, bonus = 'grips', via2fa = false }) {
-        const cleanName = String(name || '').trim();
-        const cPhone = canonicalPhone(phone);
-        const cTg = canonicalTg(tg);
-
-        if (!cleanName) return { ok: false, error: 'Введите имя.' };
-        if (!isValidPhone(phone)) return { ok: false, error: 'Введите корректный номер телефона (от 10 цифр).' };
-        if (!isValidTg(tg)) return { ok: false, error: 'Введите корректный Telegram (@username).' };
-
-        const phoneHash = await sha256Hex('p:' + cPhone);
-        const tgHash = await sha256Hex('t:' + cTg);
-        const idHash = await sha256Hex('u:' + phoneHash + ':' + tgHash);
-        const idxList = Array.isArray(state.profileIndex) ? [...state.profileIndex] : [];
-
-        const byPhone = idxList.find((r) => r.phoneHash === phoneHash);
-        const byTg = idxList.find((r) => r.tgHash === tgHash);
-
-        if (byPhone && byPhone.tgHash !== tgHash) {
-          return {
-            ok: false,
-            error: 'Этот номер телефона уже привязан к другому профилю. На одни данные допускается только 1 профиль.'
-          };
-        }
-        if (byTg && byTg.phoneHash !== phoneHash) {
-          return {
-            ok: false,
-            error: 'Этот Telegram (@username) уже привязан к другому профилю. На одни данные допускается только 1 профиль.'
-          };
-        }
-
-        const existingRec = byPhone && byTg ? byPhone : null;
-        if (existingRec) {
-          const isSameSession = state.profile?.verified && state.profile.phoneHash === phoneHash && state.profile.tgHash === tgHash;
-          if (via2fa) {
-            if (existingRec.bonusUsed || state.profile?.bonusUsed) {
-              return {
-                ok: false,
-                error: '2FA-бонус уже был применён в заказе — получить или изменить его повторно нельзя.'
-              };
-            }
-            const validGift = BONUS_GIFT_LABELS[bonus] ? bonus : 'grips';
-            existingRec.bonusClaimed = true;
-            existingRec.bonusGift = validGift;
-            state.profileIndex = idxList;
-            state.profile = {
-              id: existingRec.id || ('prof-' + idHash.slice(0, 10)),
-              idHash,
-              phoneHash,
-              tgHash,
-              verified: true,
-              code2fa: '',
-              name: cleanName,
-              phone: String(phone).trim(),
-              tg: normalizeTg(tg),
-              bonus: validGift,
-              bonusClaimed: true,
-              bonusUsed: false,
-              bonusUsedAt: 0,
-              bonusUsedOrderId: '',
-              createdAt: existingRec.createdAt || Date.now()
-            };
-            const savedLocals = Array.isArray(state.savedProfilesLocal) ? state.savedProfilesLocal : [];
-            state.savedProfilesLocal = [state.profile, ...savedLocals.filter((x) => x.idHash !== idHash)].slice(0, 10);
-            persistState(true);
-            return { ok: true, mode: 'bonus_updated' };
-          }
-          if (isSameSession) {
-            state.profile.name = cleanName;
-            saveLocalOnlyState();
-            return { ok: true, mode: 'updated' };
-          }
-          return {
-            ok: false,
-            error: 'Профиль с этими телефоном и Telegram уже зарегистрирован. Перейдите во вкладку «Вход в профиль».'
-          };
-        }
-
-        const profId = 'prof-' + idHash.slice(0, 10);
-        const nowMs = Date.now();
-        const validGift = BONUS_GIFT_LABELS[bonus] ? bonus : 'grips';
-        const newRec = {
-          id: profId,
-          phoneHash,
-          tgHash,
-          bonusClaimed: !!via2fa,
-          bonusGift: validGift,
-          bonusUsed: false,
-          bonusUsedAt: 0,
-          createdAt: nowMs
+      async function registerOrUpdateUniqueProfile() {
+        return {
+          ok: false,
+          error: 'Регистрация профилей временно отключена: для проверки владения телефоном и Telegram требуется настоящий серверный OTP-провайдер.'
         };
-        state.profileIndex = [...idxList, newRec];
-        const nextProfile = {
-          id: profId,
-          idHash,
-          phoneHash,
-          tgHash,
-          verified: true,
-          code2fa: '',
-          name: cleanName,
-          phone: String(phone).trim(),
-          tg: normalizeTg(tg),
-          bonus: validGift,
-          bonusClaimed: !!via2fa,
-          bonusUsed: false,
-          bonusUsedAt: 0,
-          bonusUsedOrderId: '',
-          createdAt: nowMs
-        };
-        state.profile = nextProfile;
-
-        const savedLocals = Array.isArray(state.savedProfilesLocal) ? state.savedProfilesLocal : [];
-        state.savedProfilesLocal = [nextProfile, ...savedLocals.filter((x) => x.idHash !== idHash)].slice(0, 10);
-
-        persistState(true);
-        return { ok: true, mode: 'created' };
       }
 
-      async function loginExistingProfile({ name, phone, tg }) {
-        const cPhone = canonicalPhone(phone);
-        const cTg = canonicalTg(tg);
-        if (!isValidPhone(phone)) return { ok: false, error: 'Введите корректный номер телефона.' };
-        if (!isValidTg(tg)) return { ok: false, error: 'Введите корректный Telegram (@username).' };
-
-        const phoneHash = await sha256Hex('p:' + cPhone);
-        const tgHash = await sha256Hex('t:' + cTg);
-        const idHash = await sha256Hex('u:' + phoneHash + ':' + tgHash);
-        const idxList = Array.isArray(state.profileIndex) ? state.profileIndex : [];
-        const found = idxList.find((r) => r.phoneHash === phoneHash && r.tgHash === tgHash);
-
-        if (!found) {
-          const phoneOnly = idxList.some((r) => r.phoneHash === phoneHash);
-          const tgOnly = idxList.some((r) => r.tgHash === tgHash);
-          if (phoneOnly || tgOnly) {
-            return { ok: false, error: 'Телефон и Telegram не совпадают с единой связкой зарегистрированного профиля.' };
-          }
-          return { ok: false, error: 'Профиль с такими данными ещё не зарегистрирован. Перейдите во вкладку «Регистрация профиля».' };
-        }
-
-        const localMatch = (Array.isArray(state.savedProfilesLocal) ? state.savedProfilesLocal : [])
-          .find((p) => p.phoneHash === phoneHash && p.tgHash === tgHash);
-
-        const cleanName = String(name || '').trim() || localMatch?.name || normalizeTg(tg);
-        state.profile = {
-          id: found.id || localMatch?.id || ('prof-' + idHash.slice(0, 10)),
-          idHash,
-          phoneHash,
-          tgHash,
-          verified: true,
-          code2fa: '',
-          name: cleanName,
-          phone: String(phone).trim(),
-          tg: normalizeTg(tg),
-          bonus: found.bonusGift || localMatch?.bonus || 'grips',
-          bonusClaimed: !!found.bonusClaimed || !!localMatch?.bonusClaimed,
-          bonusUsed: !!found.bonusUsed || !!localMatch?.bonusUsed,
-          bonusUsedAt: Math.max(Number(found.bonusUsedAt) || 0, Number(localMatch?.bonusUsedAt) || 0),
-          bonusUsedOrderId: localMatch?.bonusUsedOrderId || '',
-          createdAt: found.createdAt || localMatch?.createdAt || Date.now()
+      async function loginExistingProfile() {
+        return {
+          ok: false,
+          error: 'Вход по телефону и Telegram отключён до подключения настоящего SMS/Telegram OTP.'
         };
-        saveLocalOnlyState();
-        return { ok: true };
       }
 
       function switchProfileAuthTab(tabName) {
@@ -7877,16 +7270,13 @@
         if (notesEl) notesEl.textContent = b.serviceNotes || '';
 
         renderDetailSummary(b);
+        syncTelegramQuickButtons(b);
         recordBikeView(b.id);
         openModal('detailModal');
       }
 
       function openBookingModal(bikeId) {
         expireBookingsIfNeeded(Date.now());
-        if (!state.profile?.verified) {
-          requireProfileForBooking(bikeId);
-          return;
-        }
         const b = state.bikes.find((x) => x.id === bikeId);
         if (!b) return;
         if (b.status === 'Продан') {
@@ -7934,7 +7324,7 @@
         try {
           const u = new URL(safe);
           const host = u.hostname.toLowerCase();
-          if (host.includes('youtube.com') || host.includes('youtu.be')) {
+          if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtu.be') {
             let vidId = '';
             if (host.includes('youtu.be')) vidId = u.pathname.replace(/^\/+/, '').split('/')[0];
             else if (u.pathname.startsWith('/shorts/')) vidId = u.pathname.split('/')[2] || '';
@@ -7944,13 +7334,13 @@
               return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(vidId)}` };
             }
           }
-          if (host.includes('rutube.ru')) {
+          if (host === 'rutube.ru' || host.endsWith('.rutube.ru')) {
             const m = u.pathname.match(/\/video\/([a-zA-Z0-9]+)/);
             if (m && m[1]) {
               return { kind: 'iframe', src: `https://rutube.ru/play/embed/${encodeURIComponent(m[1])}` };
             }
           }
-          if (host.includes('vk.com') || host.includes('vkvideo.ru')) {
+          if (host === 'vk.com' || host.endsWith('.vk.com') || host === 'vkvideo.ru' || host.endsWith('.vkvideo.ru')) {
             if (u.pathname.includes('video_ext.php')) {
               return { kind: 'iframe', src: safe };
             }
@@ -8097,7 +7487,7 @@
         openBonusModal();
       });
 
-      document.getElementById('profSaveBonusChoiceBtn')?.addEventListener('click', () => {
+      document.getElementById('profSaveBonusChoiceBtn')?.addEventListener('click', async () => {
         if (!state.profile?.verified) return;
         const rec = findProfileIndexRecord(state.profile.phoneHash, state.profile.tgHash);
         if (state.profile.bonusUsed || rec?.bonusUsed) {
@@ -8108,13 +7498,19 @@
         const chosen = document.getElementById('profActiveGiftSelect')?.value || 'grips';
         if (!BONUS_GIFT_LABELS[chosen]) return;
         state.profile.bonus = chosen;
-        if (rec) rec.bonusGift = chosen;
+        if (rec) {
+          rec.bonusGift = chosen;
+          const saved = await persistProfileIndexRecord(rec);
+          if (!saved) {
+            notify('Не удалось сохранить бонус на сервере. Повторите попытку.', 'err');
+            return;
+          }
+        }
         if (Array.isArray(state.savedProfilesLocal)) {
           state.savedProfilesLocal = state.savedProfilesLocal.map((lp) =>
             lp.idHash === state.profile.idHash ? { ...lp, bonus: chosen } : lp
           );
         }
-        persistState(true);
         renderStatsAndManagers();
         renderProfileModalContent();
         notify(`Выбор бонуса обновлён: ${BONUS_GIFT_LABELS[chosen]}`, 'ok');
@@ -8328,14 +7724,16 @@
           const chief = getChiefManagerContact();
           const infoEl = $('tiReqMgrInfo');
           if (infoEl) {
-            infoEl.textContent = `Менеджер по трейд-ин: ${chief.name} (${chief.tg})`;
+            infoEl.textContent = chief.name || chief.tg
+              ? `Менеджер по трейд-ин: ${chief.name || 'Контакт'} (${chief.tg || 'Telegram не указан'})`
+              : 'Контакт менеджера не настроен. Заявка сохранится в общей базе.';
           }
 
           const condSel = $('tiReqCond');
           const condLabel = condSel && condSel.selectedIndex >= 0 ? condSel.options[condSel.selectedIndex].text : '';
           const tgBtn = $('tiReqDirectTgBtn');
           if (tgBtn) {
-            tgBtn.href = buildTradeInTgUrl({
+            const targetUrl = buildTradeInTgUrl({
               userModel: ($('tiReqUserModel')?.value || '').trim(),
               userPrice: res.base,
               condLabel,
@@ -8348,6 +7746,9 @@
               tg: normalizeTg($('tiReqTg')?.value || ''),
               comment: ($('tiReqComment')?.value || '').trim()
             });
+            tgBtn.href = targetUrl || '#';
+            tgBtn.hidden = !targetUrl;
+            tgBtn.setAttribute('aria-disabled', targetUrl ? 'false' : 'true');
           }
         }
 
@@ -8441,7 +7842,7 @@
 
           const nowMs = Date.now();
           const orderObj = {
-            id: 'tradein-' + nowMs,
+            id: generateUniqueId('tradein'),
             type: 'tradein',
             ownerHash: state.profile?.idHash || '',
             bikeId: res.bike?.id || '',
@@ -8464,15 +7865,13 @@
             createdAt: new Date(nowMs).toLocaleString('ru-RU')
           };
 
-          state.orders.unshift(orderObj);
-          saveLocalOnlyState();
-          submitOrderToCloud(orderObj);
-          if (adminUnlocked) renderAdmin();
+          const saved = await submitOrderFromForm(e.currentTarget, orderObj);
+          if (!saved) return;
           closeModal('tradeInRequestModal');
           const chief = getChiefManagerContact();
-          notify(`Заявка на трейд-ин сохранена. Открываю Telegram (${chief.tg})...`, 'ok');
+          notify(chief.handle ? `Заявка на трейд-ин сохранена. Открываю Telegram (${chief.tg})...` : 'Заявка на трейд-ин сохранена на сервере. Контакт Telegram ещё не настроен.', 'ok');
           try {
-            window.open(tgUrl, '_blank', 'noopener');
+            if (tgUrl) window.open(tgUrl, '_blank', 'noopener');
           } catch (err) {
             // ignore popup block
           }
@@ -8583,13 +7982,13 @@
         window.fillBowAdmin = function () {
           if (!$('bowMode')) return;
           const cfg = getCfg();
-          $('bowBike').innerHTML = state.bikes
+          $('bowBike').innerHTML = '<option value="">— Не выбран —</option>' + state.bikes
             .filter((b) => b.status !== 'Продан')
             .map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.title) + ' — ' + formatRub(b.price) + ' (' + escapeHtml(b.status) + ')</option>')
             .join('');
           $('bowMode').value = cfg.mode;
           if (cfg.bikeId) $('bowBike').value = cfg.bikeId;
-          $('bowPercent').value = cfg.percent;
+          $('bowPercent').value = cfg.updatedAt ? String(cfg.percent || '') : '';
           $('bowEnds').value = cfg.endsAt ? toLocal(cfg.endsAt) : '';
           $('bowStatus').textContent = 'Сейчас: ' + ({ auto: 'автоматический выбор', manual: 'ручной выбор', off: 'акция выключена' }[cfg.mode]) + '.';
           syncVisibility();
@@ -8614,7 +8013,7 @@
           shownKey = null;
           tick();
           window.fillBowAdmin();
-          notify('Настройки «Байка недели» сохранены и синхронизированы.', 'ok');
+          notify('Настройки «Байка недели» отправлены на сервер.', 'info');
         });
 
         $('bowReset')?.addEventListener('click', () => {
@@ -8858,15 +8257,9 @@
       document.getElementById('historyModalBody')?.addEventListener('click', handleFavOrHistAction);
 
       // Подтверждение брони
-      document.getElementById('bookingForm')?.addEventListener('submit', (e) => {
+      document.getElementById('bookingForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         expireBookingsIfNeeded(Date.now());
-        if (!state.profile?.verified) {
-          const bikeId = currentBookingBikeId;
-          closeModal('bookingModal');
-          requireProfileForBooking(bikeId);
-          return;
-        }
         const bike = state.bikes.find((x) => x.id === currentBookingBikeId);
         if (!bike) return;
         if (bike.status === 'Продан') {
@@ -8879,17 +8272,29 @@
           return;
         }
 
-        const name = (document.getElementById('bookName')?.value || '').trim() || state.profile.name;
-        const phone = state.profile.phone;
-        const tg = normalizeTg(state.profile.tg);
+        const name = (document.getElementById('bookName')?.value || '').trim();
+        const phone = (document.getElementById('bookPhone')?.value || '').trim();
+        const tg = normalizeTg(document.getElementById('bookTg')?.value || '');
         const payment = document.getElementById('bookPayment')?.value || 'Наличными при осмотре и оформлении ДКП';
         const delivery = document.getElementById('bookDelivery')?.value || 'Самовывоз / осмотр на месте (без доставки)';
 
         if (!name || !isValidPhone(phone) || !isValidTg(tg)) {
-          notify('Проверьте корректность данных в вашем профиле.', 'err');
+          notify('Введите имя, корректный номер телефона и Telegram (@username).', 'err');
           return;
         }
 
+        const previousBooking = {
+          status: bike.status,
+          statusUpdatedAt: bike.statusUpdatedAt,
+          bookedUntil: bike.bookedUntil,
+          bookedOwnerHash: bike.bookedOwnerHash,
+          bookedBy: bike.bookedBy
+        };
+        const previousBonus = {
+          bonusUsed: !!state.profile.bonusUsed,
+          bonusUsedAt: Number(state.profile.bonusUsedAt) || 0,
+          bonusUsedOrderId: state.profile.bonusUsedOrderId || ''
+        };
         const nowMs = Date.now();
         const expiresAt = nowMs + BOOKING_DURATION_MS;
         const ownerHash = state.profile.idHash || '';
@@ -8911,7 +8316,7 @@
           expiresAt
         };
 
-        const orderId = 'ord-' + nowMs;
+        const orderId = generateUniqueId('ord');
         let appliedGift = '';
         if (canApplyOneTime2faBonus()) {
           appliedGift = getSelected2faGiftLabel();
@@ -8936,6 +8341,8 @@
           id: orderId,
           type: 'booking',
           ownerHash,
+          profilePhoneHash: state.profile.phoneHash || '',
+          profileTgHash: state.profile.tgHash || '',
           bikeId: bike.id,
           bikeTitle: bike.title,
           price: effectivePrice,
@@ -8953,11 +8360,21 @@
           createdAt: new Date(nowMs).toLocaleString('ru-RU')
         };
 
-        state.orders.unshift(orderObj);
-        persistState(true);
-        submitOrderToCloud(orderObj);
+        const saved = await submitOrderFromForm(e.currentTarget, orderObj);
+        if (!saved) {
+          Object.assign(bike, previousBooking);
+          state.profile.bonusUsed = previousBonus.bonusUsed;
+          state.profile.bonusUsedAt = previousBonus.bonusUsedAt;
+          state.profile.bonusUsedOrderId = previousBonus.bonusUsedOrderId;
+          const profileRecord = findProfileIndexRecord(state.profile.phoneHash, state.profile.tgHash);
+          if (profileRecord) {
+            profileRecord.bonusUsed = previousBonus.bonusUsed;
+            profileRecord.bonusUsedAt = previousBonus.bonusUsedAt;
+          }
+          renderAll();
+          return;
+        }
         renderAll();
-        if (adminUnlocked) renderAdmin();
         closeModal('bookingModal');
         notify(
           appliedGift
@@ -8973,18 +8390,23 @@
       document.getElementById('closeBuyoutBtn')?.addEventListener('click', () => closeModal('buyoutModal'));
       document.getElementById('cancelBuyoutBtn')?.addEventListener('click', () => closeModal('buyoutModal'));
 
-      ['buyoutModel', 'buyoutPhone', 'buyoutComment'].forEach((id) => {
+      ['buyoutModel', 'buyoutName', 'buyoutPhone', 'buyoutComment'].forEach((id) => {
         document.getElementById(id)?.addEventListener('input', syncBuyoutModalTg);
       });
 
-      document.getElementById('buyoutForm')?.addEventListener('submit', (e) => {
+      document.getElementById('buyoutForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const model = (document.getElementById('buyoutModel')?.value || '').trim();
+        const name = (document.getElementById('buyoutName')?.value || '').trim();
         const phone = (document.getElementById('buyoutPhone')?.value || '').trim();
         const comment = (document.getElementById('buyoutComment')?.value || '').trim();
 
         if (!model) {
           notify('Укажите модель техники для выкупа.', 'err');
+          return;
+        }
+        if (!name || name.length > 120) {
+          notify('Укажите имя (до 120 символов).', 'err');
           return;
         }
         if (!isValidPhone(phone)) {
@@ -8993,19 +8415,19 @@
         }
 
         const tech = getTechManagerContact();
-        const tgUrl = buildBuyoutTgUrl({ model, phone, comment });
+        const tgUrl = buildBuyoutTgUrl({ model, name, phone, comment });
         const nowMs = Date.now();
 
         const orderObj = {
-          id: 'buyout-' + nowMs,
+          id: generateUniqueId('buyout'),
           type: 'buyout',
           ownerHash: state.profile?.idHash || '',
           bikeId: '',
           bikeTitle: model,
           price: 0,
-          name: state.profile?.name || 'Владелец техники',
+          name,
           phone,
-          tg: state.profile?.tg || '',
+          tg: normalizeTg(state.profile?.tg || ''),
           payment: 'Оценка и выкуп (ДКП)',
           delivery: comment || 'Заявка на выкуп отправлена тех. менеджеру',
           bonusGift: '',
@@ -9016,14 +8438,12 @@
           createdAt: new Date(nowMs).toLocaleString('ru-RU')
         };
 
-        state.orders.unshift(orderObj);
-        saveLocalOnlyState();
-        submitOrderToCloud(orderObj);
-        if (adminUnlocked) renderAdmin();
+        const saved = await submitOrderFromForm(e.currentTarget, orderObj);
+        if (!saved) return;
         closeModal('buyoutModal');
-        notify(`Заявка на выкуп «${model}» сохранена. Открываю Telegram (${tech.tg})...`, 'ok');
+        notify(tech.handle ? `Заявка на выкуп «${model}» сохранена. Открываю Telegram (${tech.tg})...` : `Заявка на выкуп «${model}» сохранена на сервере. Контакт Telegram ещё не настроен.`, 'ok');
         try {
-          window.open(tgUrl, '_blank', 'noopener');
+          if (tgUrl) window.open(tgUrl, '_blank', 'noopener');
         } catch (err) {
           // ignore popup block
         }
@@ -9106,113 +8526,21 @@
       document.getElementById('closeBonusBtn')?.addEventListener('click', () => closeModal('bonusModal'));
 
       document.getElementById('send2faBtn')?.addEventListener('click', () => {
-        const phone = (document.getElementById('regPhone')?.value || '').trim();
-        const tg = normalizeTg(document.getElementById('regTg')?.value || '');
-        if (!isValidPhone(phone)) {
-          notify('Сначала введите корректный номер телефона.', 'err');
-          return;
-        }
-        if (!isValidTg(tg)) {
-          notify('Сначала введите корректный Telegram (@username).', 'err');
-          return;
-        }
-        generated2faCode = randomSixDigitCode();
-        pending2faTg = canonicalTg(tg);
-        savePending2fa({ code: generated2faCode, tg: pending2faTg, ts: Date.now() });
-        const codeInput = document.getElementById('reg2faInput');
-        if (codeInput) {
-          codeInput.value = generated2faCode;
-          codeInput.focus();
-        }
-        const hint = document.getElementById('twoFaHint');
-        if (hint) {
-          hint.textContent = `Код 2FA (${generated2faCode}) сформирован для ${tg} и подставлен в поле ввода — нажмите кнопку сохранения ниже.`;
-        }
-        notify(`Код 2FA (${generated2faCode}) для ${tg} готов к подтверждению.`, 'ok');
+        notify(
+          'Реальная отправка кода в Telegram не настроена. Старый код генерировался и автоматически подставлялся в этом же браузере, поэтому не обеспечивал проверку. Выдача 2FA-бонусов отключена до подключения серверного OTP.',
+          'err'
+        );
       });
 
-      document.getElementById('bonusForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const savedPending = readPending2fa();
-        if ((!generated2faCode || !pending2faTg) && savedPending && savedPending.code) {
-          generated2faCode = String(savedPending.code);
-          pending2faTg = String(savedPending.tg || '');
-        }
-        const name = (document.getElementById('regName')?.value || '').trim();
-        const phone = (document.getElementById('regPhone')?.value || '').trim();
-        const tg = normalizeTg(document.getElementById('regTg')?.value || '');
-        const codeInput = (document.getElementById('reg2faInput')?.value || '').trim();
-        const bonus = document.querySelector('input[name="bonusGift"]:checked')?.value || 'grips';
-
-        if (!name) {
-          notify('Введите имя.', 'err');
-          return;
-        }
-        if (!isValidPhone(phone)) {
-          notify('Введите корректный номер телефона.', 'err');
-          return;
-        }
-        if (!isValidTg(tg)) {
-          notify('Введите корректный Telegram (@username).', 'err');
-          return;
-        }
-
-        const tgKey = canonicalTg(tg);
-        if (!generated2faCode) {
-          notify('Сначала нажмите «Получить код в TG» для получения кода 2FA.', 'err');
-          return;
-        }
-        if (pending2faTg && pending2faTg !== tgKey) {
-          notify(`Код 2FA был запрошен для ${pending2faTg}. Запросите новый код для ${tg}.`, 'err');
-          return;
-        }
-        if (codeInput !== generated2faCode) {
-          notify('Неверный код 2FA. Проверьте 6-значный код.', 'err');
-          return;
-        }
-
-        const res = await registerOrUpdateUniqueProfile({ name, phone, tg, bonus, via2fa: true });
-        if (!res.ok) {
-          notify(res.error, 'err');
-          return;
-        }
-
-        state.profile.code2fa = generated2faCode;
-        generated2faCode = '';
-        pending2faTg = '';
-        savePending2fa(null);
-        persistState(true);
-        renderStatsAndManagers();
-        const b = state.bikes.find((x) => x.id === currentBookingBikeId);
-        if (b) syncTelegramQuickButtons(b);
-        closeModal('bonusModal');
-        notify(`2FA-бонус сохранён для ${tg} (применится 1 раз при заказе).`, 'ok');
-
-        if (pendingBookingBikeId) {
-          const nextId = pendingBookingBikeId;
-          pendingBookingBikeId = null;
-          openBookingModal(nextId);
-        }
+      document.getElementById('bonusForm')?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        notify(
+          'Бонус временно недоступен: для безопасной проверки нужен серверный SMS/Telegram OTP-провайдер. Браузерный код не принимается.',
+          'err'
+        );
       });
 
       // Админ-панель
-      function getPinLockState() {
-        try {
-          const raw = localStorage.getItem(PIN_LOCK_KEY);
-          return raw ? JSON.parse(raw) : { fails: 0, lockedUntil: 0 };
-        } catch (e) {
-          return { fails: 0, lockedUntil: 0 };
-        }
-      }
-
-      function savePinLockState(obj) {
-        try {
-          localStorage.setItem(PIN_LOCK_KEY, JSON.stringify(obj));
-        } catch (e) {
-          // ignore
-        }
-      }
-
       document.getElementById('openAdminBtn')?.addEventListener('click', () => {
         if (adminUnlocked) {
           renderAdmin();
@@ -9220,76 +8548,54 @@
           pullAdminOrdersAndFinance(true);
           return;
         }
-        const pinInp = document.getElementById('pinInput');
-        const tokInp = document.getElementById('adminCloudTokenInput');
-        const lockMsg = document.getElementById('pinLockoutMsg');
-        if (pinInp) pinInp.value = '';
-        if (tokInp) tokInp.value = getSessionAdminSecret();
-        if (lockMsg) lockMsg.style.display = 'none';
+        const emailInput = document.getElementById('adminSupabaseEmailInput');
+        const passwordInput = document.getElementById('adminSupabasePassInput');
+        const message = document.getElementById('pinLockoutMsg');
+        if (emailInput) emailInput.value = '';
+        if (passwordInput) passwordInput.value = '';
+        if (message) {
+          message.textContent = '';
+          message.style.display = 'none';
+        }
         openModal('pinModal');
-        setTimeout(() => pinInp?.focus(), 60);
+        setTimeout(() => emailInput?.focus(), 60);
       });
 
       document.getElementById('closePinBtn')?.addEventListener('click', () => closeModal('pinModal'));
       document.getElementById('cancelPinBtn')?.addEventListener('click', () => closeModal('pinModal'));
 
-      document.getElementById('pinForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const lockMsg = document.getElementById('pinLockoutMsg');
-        const lockState = getPinLockState();
-        const now = Date.now();
-        if (lockState.lockedUntil && now < lockState.lockedUntil) {
-          const sec = Math.ceil((lockState.lockedUntil - now) / 1000);
-          const text = `Слишком много неверных попыток. Повторите через ${sec} сек.`;
-          if (lockMsg) {
-            lockMsg.textContent = text;
-            lockMsg.style.display = 'block';
+      document.getElementById('pinForm')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = (document.getElementById('adminSupabaseEmailInput')?.value || '').trim();
+        const password = document.getElementById('adminSupabasePassInput')?.value || '';
+        const message = document.getElementById('pinLockoutMsg');
+        const submitButton = event.currentTarget?.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
+        if (message) {
+          message.textContent = '';
+          message.style.display = 'none';
+        }
+        const result = await signInSupabaseAdmin(email, password);
+        const passwordInput = document.getElementById('adminSupabasePassInput');
+        if (passwordInput) passwordInput.value = '';
+        if (submitButton) submitButton.disabled = false;
+        if (!result.ok) {
+          if (message) {
+            message.textContent = result.error;
+            message.style.display = 'block';
           }
-          notify(text, 'err');
+          notify(result.error, 'err');
           return;
         }
-
-        const val = (document.getElementById('pinInput')?.value || '').trim();
-        if (!verifyLocalAdminPin(val)) {
-          const nextFails = (lockState.fails || 0) + 1;
-          const lockedUntil = nextFails >= 5 ? now + 60000 : 0;
-          savePinLockState({ fails: nextFails >= 5 ? 0 : nextFails, lockedUntil });
-          const msg = lockedUntil
-            ? 'Превышено 5 попыток ввода. Вход заблокирован на 60 секунд.'
-            : `Неверный PIN-код (осталось попыток: ${5 - nextFails}).`;
-          if (lockMsg) {
-            lockMsg.textContent = msg;
-            lockMsg.style.display = 'block';
-          }
-          notify(msg, 'err');
-          return;
-        }
-
-        savePinLockState({ fails: 0, lockedUntil: 0 });
-        const tokVal = (document.getElementById('adminCloudTokenInput')?.value || '').trim();
-        setSessionAdminSecret(tokVal);
-
-        const sbEmail = (document.getElementById('adminSupabaseEmailInput')?.value || '').trim();
-        const sbPass = (document.getElementById('adminSupabasePassInput')?.value || '');
-        if (sbEmail && sbPass && cloudConfig.provider === 'supabase') {
-          const authRes = await signInSupabaseAdmin(sbEmail, sbPass);
-          if (!authRes.ok) {
-            notify(`Ошибка входа Supabase Admin: ${authRes.error}`, 'err');
-          } else {
-            notify('Supabase Auth сессия администратора подтверждена.', 'ok');
-          }
-        } else if (tokVal.startsWith('sb_secret_') && cloudConfig.provider === 'supabase') {
-          notify('Внимание: Supabase блокирует прямой вызов sb_secret_ из браузера (401). Используйте Supabase Admin Email/Пароль или Cloudflare Worker.', 'err');
-        }
-
         adminUnlocked = true;
         closeModal('pinModal');
         renderAdmin();
         openModal('adminModal');
-        pullAdminOrdersAndFinance(true);
-        notify('Доступ в панель управления открыт.', 'ok');
+        await pullAdminOrdersAndFinance(false);
+        notify('Доступ подтверждён Supabase Auth и ролью администратора в базе.', 'ok');
       });
 
+      document.getElementById('adminLogoutBtn')?.addEventListener('click', logoutSupabaseAdmin);
       document.getElementById('closeAdminBtn')?.addEventListener('click', () => closeModal('adminModal'));
 
       function switchAdminTab(tabName) {
@@ -10048,16 +9354,7 @@
           orderSel.value = prevOrderId;
         }
 
-        const dateInp = document.getElementById('dkpHandoverDate');
-        if (dateInp && !dateInp.value) {
-          dateInp.value = new Date().toISOString().slice(0, 10);
-        }
-
-        const priceInp = document.getElementById('dkpDealPrice');
-        const selectedBike = state.bikes.find((b) => b.id === bikeSel.value) || state.bikes[0];
-        if (priceInp && (!priceInp.value || Number(priceInp.value) === 0) && selectedBike) {
-          priceInp.value = String(Number(selectedBike.price) || 0);
-        }
+        // Покупатель, дата и цена не подставляются автоматически: поля ввода пустые.
 
         const nameInp = document.getElementById('dkpBuyerName');
         const phoneInp = document.getElementById('dkpBuyerPhone');
@@ -10115,25 +9412,25 @@
           document.getElementById('edBrand').value = '';
           document.getElementById('edCategory').value = 'gas';
           document.getElementById('edStatus').value = 'В наличии';
-          document.getElementById('edPrice').value = '90000';
+          document.getElementById('edPrice').value = '';
           document.getElementById('edOldPrice').value = '';
-          document.getElementById('edPurchasePrice').value = '55000';
-          document.getElementById('edRepairCost').value = '6000';
-          document.getElementById('edBikeType').value = 'Питбайк';
-          document.getElementById('edYear').value = String(new Date().getFullYear());
+          document.getElementById('edPurchasePrice').value = '';
+          document.getElementById('edRepairCost').value = '';
+          document.getElementById('edBikeType').value = '';
+          document.getElementById('edYear').value = '';
           document.getElementById('edEngine').value = '';
           document.getElementById('edPower').value = '';
-          document.getElementById('edFuelSystem').value = 'Карбюратор';
-          document.getElementById('edStrokes').value = '4-тактный';
-          document.getElementById('edGears').value = '4 передачи';
-          document.getElementById('edCooling').value = 'Масляное';
+          document.getElementById('edFuelSystem').value = '';
+          document.getElementById('edStrokes').value = '';
+          document.getElementById('edGears').value = '';
+          document.getElementById('edCooling').value = '';
           document.getElementById('edWheels').value = '';
           document.getElementById('edMileage').value = '';
           document.getElementById('edDryWeight').value = '';
-          document.getElementById('edPtsOwners').value = 'Без ПТС (спортинвентарь)';
+          document.getElementById('edPtsOwners').value = '';
           document.getElementById('edExtraOptions').value = '';
-          document.getElementById('edCondition').value = 'Глубокая ревизия выполнена, составляется ДКП.';
-          document.getElementById('edServiceNotes').value = 'Грипсы в комплекте, резинка для держателя телефона на сидушку, составляется ДКП.';
+          document.getElementById('edCondition').value = '';
+          document.getElementById('edServiceNotes').value = '';
           fillChecklistEditor(null, 'gas');
           editingPhotos = [];
           renderEditorPhotos();
@@ -10293,26 +9590,23 @@
         const m2 = state.managers[2] || {};
         if (document.getElementById('mgr0Name')) {
           document.getElementById('mgr0Name').value = m0.name || '';
-          document.getElementById('mgr0Role').value = m0.role || 'Главный менеджер';
+          document.getElementById('mgr0Role').value = m0.role || '';
           document.getElementById('mgr0Phone').value = m0.phone || '';
           document.getElementById('mgr0Tg').value = m0.tg || '';
 
           document.getElementById('mgr1Name').value = m1.name || '';
-          document.getElementById('mgr1Role').value = m1.role || 'Менеджер по технической части';
+          document.getElementById('mgr1Role').value = m1.role || '';
           document.getElementById('mgr1Phone').value = m1.phone || '';
           document.getElementById('mgr1Tg').value = m1.tg || '';
 
-          document.getElementById('mgr2Name').value = m2.name || 'Александр Муркин';
-          document.getElementById('mgr2Role').value = m2.role || 'Главный программист';
-          document.getElementById('mgr2Phone').value = m2.phone || '+7 950 220 4730';
+          document.getElementById('mgr2Name').value = m2.name || '';
+          document.getElementById('mgr2Role').value = m2.role || '';
+          document.getElementById('mgr2Phone').value = m2.phone || '';
           document.getElementById('mgr2Tg').value = m2.tg || '';
         }
 
-        if (!editingBikeId && state.bikes.length) {
-          fillBikeEditor(state.bikes[0]);
-        } else {
-          updateEditorFinancePreview();
-        }
+        if (!editingBikeId) fillBikeEditor(null);
+        else updateEditorFinancePreview();
         renderOverviewTab();
         renderDkpGenerator();
         renderAdminVideoList();
@@ -10346,7 +9640,7 @@
         persistState(true);
         renderDemoVideoPlayer();
         renderAdminVideoList();
-        notify('Видео добавлено в плеер и синхронизировано.', 'ok');
+        notify('Видео отправлено на сервер.', 'info');
       });
 
       document.getElementById('admVideoFileInput')?.addEventListener('change', (e) => {
@@ -10385,7 +9679,7 @@
           persistState(true);
           renderDemoVideoPlayer();
           renderAdminVideoList();
-          notify('Видео загружено в плеер и синхронизировано.', 'ok');
+          notify('Видео отправлено на сервер.', 'info');
         };
         reader.readAsDataURL(file);
         e.target.value = '';
@@ -10431,7 +9725,7 @@
         pullAdminOrdersAndFinance(false);
       });
 
-      document.getElementById('ordersList')?.addEventListener('change', (e) => {
+      document.getElementById('ordersList')?.addEventListener('change', async (e) => {
         const target = e.target;
         if (!(target instanceof Element)) return;
         const sel = target.closest('[data-order-status-select]');
@@ -10440,12 +9734,15 @@
         const nextStatus = sel.value;
         const ord = state.orders.find((x) => x.id === orderId);
         if (!ord) return;
+        const previousStatus = ord.orderStatus;
         ord.orderStatus = ORDER_STATUSES.includes(nextStatus) ? nextStatus : 'Новая';
         ord.orderUpdatedAt = Date.now();
-        saveLocalOnlyState();
-        pushOrderUpdateToCloud(ord);
-        renderAdmin();
-        notify(`Статус заявки изменён на «${ord.orderStatus}».`, 'ok');
+        const saved = await pushOrderUpdateToCloud(ord);
+        if (saved) notify(`Статус заявки изменён на «${ord.orderStatus}» и синхронизирован.`, 'ok');
+        else {
+          ord.orderStatus = previousStatus;
+          renderAdmin();
+        }
       });
 
       let orderCommentTimer = null;
@@ -10566,7 +9863,7 @@
               persistState(true);
               renderAll();
               renderAdmin();
-              notify(`Статус «${bike.title}» изменён на «${st}».`, 'ok');
+              notify(`Изменение статуса «${bike.title}» отправлено на сервер.`, 'info');
             }
           }
         });
@@ -10821,7 +10118,7 @@
         notify(
           brokenRemoved > 0
             ? 'Позиция сохранена (нерабочие фото были исключены).'
-            : 'Позиция сохранена и синхронизирована.',
+            : 'Позиция отправлена на сервер.',
           'ok'
         );
       });
@@ -10841,7 +10138,7 @@
         persistState(true);
         renderAll();
         renderAdmin();
-        notify(`Позиция «${removed.title}» удалена.`, 'ok');
+        notify(`Удаление «${removed.title}» отправлено на сервер.`, 'info');
       });
 
       document.getElementById('managersSettingsForm')?.addEventListener('submit', (e) => {
@@ -10850,17 +10147,17 @@
         state.managers = [
           {
             id: 'mgr-0',
-            name: (document.getElementById('mgr0Name')?.value || '').trim() || 'Денис Дровосеков',
-            role: (document.getElementById('mgr0Role')?.value || '').trim() || 'Главный менеджер',
-            phone: (document.getElementById('mgr0Phone')?.value || '').trim() || '79522675853',
-            tg: normalizeTg(document.getElementById('mgr0Tg')?.value || '') || '@denis_whitee'
+            name: (document.getElementById('mgr0Name')?.value || '').trim(),
+            role: (document.getElementById('mgr0Role')?.value || '').trim(),
+            phone: (document.getElementById('mgr0Phone')?.value || '').trim(),
+            tg: normalizeTg(document.getElementById('mgr0Tg')?.value || '')
           },
           {
             id: 'mgr-1',
-            name: (document.getElementById('mgr1Name')?.value || '').trim() || 'Кирилл Мильто',
-            role: (document.getElementById('mgr1Role')?.value || '').trim() || 'Менеджер по технической части',
-            phone: (document.getElementById('mgr1Phone')?.value || '').trim() || '+7 (991) 990-03-30',
-            tg: normalizeTg(document.getElementById('mgr1Tg')?.value || '') || '@Millquezz'
+            name: (document.getElementById('mgr1Name')?.value || '').trim(),
+            role: (document.getElementById('mgr1Role')?.value || '').trim(),
+            phone: (document.getElementById('mgr1Phone')?.value || '').trim(),
+            tg: normalizeTg(document.getElementById('mgr1Tg')?.value || '')
           },
           {
             id: 'mgr-2',
@@ -10869,67 +10166,23 @@
             phone: (document.getElementById('mgr2Phone')?.value || '').trim(),
             tg: normalizeTg(document.getElementById('mgr2Tg')?.value || '')
           }
-        ];
+        ].filter((manager) => [manager.name, manager.role, manager.phone, manager.tg].some(Boolean));
         persistState(true);
         renderAll();
         renderAdmin();
-        notify('Контакты команды сохранены.', 'ok');
-      });
-
-      document.getElementById('cloudBackendForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nextCfg = {
-          provider: document.getElementById('cloudProviderSelect')?.value || 'none',
-          endpointUrl: document.getElementById('cloudEndpointUrlInput')?.value || '',
-          apiKey: document.getElementById('cloudApiKeyInput')?.value || '',
-          tableDoc: document.getElementById('cloudTableDocInput')?.value || 'pitstop_state/main',
-          ordersEndpoint: document.getElementById('cloudOrdersEndpointInput')?.value || 'pitstop_orders',
-          adminTableDoc: document.getElementById('cloudAdminTableDocInput')?.value || 'pitstop_admin/main',
-          pollSec: Number(document.getElementById('cloudPollSecInput')?.value) || 6
-        };
-        if (nextCfg.provider === 'supabase' && nextCfg.apiKey.startsWith('sb_secret_')) {
-          notify('Ошибка: в поле Public API Key нельзя вставлять sb_secret_! Вставьте sb_publishable_ или anon key.', 'err');
-          return;
-        }
-        saveCloudConfig(nextCfg);
-        setupCloudConnection();
-        if (cloudConfig.provider !== 'none' && cloudConfig.endpointUrl) {
-          const pulled = await pullStateFromCloud(true);
-          if (!pulled) {
-            await pushStateToCloud(false);
-          }
-          await pullAdminOrdersAndFinance(true);
-        } else {
-          notify('Облачный бэкенд отключён. Используется локальное хранилище.', 'info');
-        }
+        notify('Контакты команды отправляются на сервер…', 'info');
       });
 
       document.getElementById('cloudPullNowBtn')?.addEventListener('click', async () => {
-        const nextCfg = {
-          provider: document.getElementById('cloudProviderSelect')?.value || cloudConfig.provider,
-          endpointUrl: document.getElementById('cloudEndpointUrlInput')?.value || cloudConfig.endpointUrl,
-          apiKey: document.getElementById('cloudApiKeyInput')?.value || cloudConfig.apiKey,
-          tableDoc: document.getElementById('cloudTableDocInput')?.value || cloudConfig.tableDoc,
-          ordersEndpoint: document.getElementById('cloudOrdersEndpointInput')?.value || cloudConfig.ordersEndpoint,
-          adminTableDoc: document.getElementById('cloudAdminTableDocInput')?.value || cloudConfig.adminTableDoc,
-          pollSec: Number(document.getElementById('cloudPollSecInput')?.value) || cloudConfig.pollSec
-        };
-        saveCloudConfig(nextCfg);
-        await pullStateFromCloud(false);
-        await pullAdminOrdersAndFinance(true);
+        await pullStateFromCloud(false, true);
+        if (adminUnlocked) await pullAdminOrdersAndFinance(false);
       });
 
       document.getElementById('cloudPushNowBtn')?.addEventListener('click', async () => {
-        const nextCfg = {
-          provider: document.getElementById('cloudProviderSelect')?.value || cloudConfig.provider,
-          endpointUrl: document.getElementById('cloudEndpointUrlInput')?.value || cloudConfig.endpointUrl,
-          apiKey: document.getElementById('cloudApiKeyInput')?.value || cloudConfig.apiKey,
-          tableDoc: document.getElementById('cloudTableDocInput')?.value || cloudConfig.tableDoc,
-          ordersEndpoint: document.getElementById('cloudOrdersEndpointInput')?.value || cloudConfig.ordersEndpoint,
-          adminTableDoc: document.getElementById('cloudAdminTableDocInput')?.value || cloudConfig.adminTableDoc,
-          pollSec: Number(document.getElementById('cloudPollSecInput')?.value) || cloudConfig.pollSec
-        };
-        saveCloudConfig(nextCfg);
+        if (!adminUnlocked) {
+          notify('Сначала войдите в Supabase как администратор.', 'err');
+          return;
+        }
         await pushStateToCloud(false);
       });
 
@@ -10949,8 +10202,12 @@
       // Полный сброс базы в абсолютный ноль (пустой каталог, заявки, история, избранное, видео)
       let resetConfirmArmed = false;
       let resetConfirmTimer = null;
-      document.getElementById('resetDemoStateBtn')?.addEventListener('click', () => {
+      document.getElementById('resetDemoStateBtn')?.addEventListener('click', async () => {
         const btn = document.getElementById('resetDemoStateBtn');
+        if (!adminUnlocked) {
+          notify('Полный сброс доступен только авторизованному администратору.', 'err');
+          return;
+        }
         if (!resetConfirmArmed) {
           resetConfirmArmed = true;
           if (btn) btn.textContent = 'Нажмите ещё раз для полного обнуления!';
@@ -10963,27 +10220,41 @@
         }
         resetConfirmArmed = false;
         clearTimeout(resetConfirmTimer);
-        if (btn) btn.textContent = 'Сбросить базу в ноль';
-
-        const nowMs = Date.now();
-        const prevIds = (state.bikes || []).map((b) => String(b.id));
-        state.deletedBikeIds = Array.from(new Set([...(state.deletedBikeIds || []), ...prevIds])).slice(-200);
-        state.bikes = [];
-        state.orders = [];
-        state.favorites = [];
-        state.viewedHistory = [];
-        state.demoVideos = [];
-        state.videosUpdatedAt = nowMs;
-        state.catalogClearedAt = nowMs;
-        state.bikeOfWeek = { ...defaultBikeOfWeek(), updatedAt: nowMs };
-        compareIds = [];
-        Object.keys(slideIdxMap).forEach((k) => delete slideIdxMap[k]);
-        editingBikeId = null;
-        fillBikeEditor(null);
-        persistState(true);
-        renderAll();
-        renderAdmin();
-        notify('База полностью сброшена в ноль — каталог очищен до пустоты.', 'ok');
+        if (btn) btn.disabled = true;
+        try {
+          const result = await supabaseRequest('/rest/v1/rpc/reset_pitstop_database', {
+            method: 'POST',
+            admin: true,
+            body: {}
+          });
+          if (result?.ok !== true) throw new Error(result?.error || 'Сервер не подтвердил сброс.');
+          cloudDirty = false;
+          stateRevision = Number(result.revision) || stateRevision;
+          await pullStateFromCloud(true, true);
+          const adminLoaded = await pullAdminOrdersAndFinance(true);
+          if (!adminLoaded) throw new Error('Сброс выполнен, но контрольное чтение заявок/финансов не удалось.');
+          // Удаляем и текущие временные данные посетителя после серверного сброса.
+          state.profile = defaultProfile();
+          state.favorites = [];
+          state.viewedHistory = [];
+          state.savedProfilesLocal = [];
+          state.profileIndex = [];
+          state.orders = [];
+          compareIds = [];
+          Object.keys(slideIdxMap).forEach((key) => delete slideIdxMap[key]);
+          editingBikeId = null;
+          fillBikeEditor(null);
+          renderAll();
+          renderAdmin();
+          notify('Серверная база атомарно обнулена для всех пользователей и администраторов.', 'ok');
+        } catch (err) {
+          notify(`Не удалось сбросить серверную базу: ${err?.message || 'ошибка'}`, 'err');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Сбросить базу в ноль';
+          }
+        }
       });
 
       const brandBtn = document.getElementById('brandHomeBtn');
@@ -11267,8 +10538,6 @@
         requestAnimationFrame(step);
       }
 
-      expireBookingsIfNeeded(Date.now());
-      saveLocalOnlyState();
       renderAll();
       initSnowfall();
       setupCloudConnection();
@@ -11287,9 +10556,6 @@
         tickBookingTimers();
       });
 
-      setInterval(() => {
-        if (!document.hidden) syncNow();
-      }, 3000);
     })();
   </script>
 </body>
