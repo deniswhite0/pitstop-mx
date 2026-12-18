@@ -4652,28 +4652,98 @@
         return data.session;
       }
 
+      function getAdminTotpFactors(factorData) {
+        // Supabase returns both `all` and type-specific arrays. Use both so that
+        // an existing verified factor is never mistaken for a missing factor.
+        const typed = Array.isArray(factorData?.totp) ? factorData.totp : [];
+        const all = Array.isArray(factorData?.all) ? factorData.all : [];
+        const combined = [...all, ...typed].filter((factor) =>
+          factor && factor.id && (factor.factor_type === 'totp' || typed.some((item) => item?.id === factor.id))
+        );
+        return [...new Map(combined.map((factor) => [factor.id, factor])).values()];
+      }
+
+      function isAdminFactorNameConflict(error) {
+        const code = String(error?.code || error?.error_code || '').toLowerCase();
+        const message = String(error?.message || error || '').toLowerCase();
+        return code === 'mfa_factor_name_conflict' ||
+          (message.includes('friendly name') && (message.includes('already exists') || message.includes('already used')));
+      }
+
+      function uniqueAdminMfaFactorName(existingFactors = []) {
+        const base = 'PITSTOP MX Admin';
+        const names = new Set(existingFactors.map((factor) => String(factor?.friendly_name || '').trim().toLowerCase()));
+        if (!names.has(base.toLowerCase())) return base;
+        const suffix = (window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`).slice(0, 18);
+        return `${base} (${suffix})`;
+      }
+
       async function prepareAdminMfaStep() {
         const session = await setAdminSdkSession(adminSession);
         const assurance = await adminSdk.auth.mfa.getAuthenticatorAssuranceLevel();
         if (assurance.data?.currentLevel === 'aal2') return { ok: true, aal2: true };
-        const { data, error } = await adminSdk.auth.mfa.listFactors();
+
+        let { data, error } = await adminSdk.auth.mfa.listFactors();
         if (error) throw error;
-        const verified = (data?.totp || []).find((factor) => factor.status === 'verified');
+        let factors = getAdminTotpFactors(data);
+        let verified = factors.find((factor) => factor.status === 'verified');
         if (verified) {
           adminMfaFactorId = verified.id;
           adminMfaEnrollment = null;
           showAdminMfaStep({ mode: 'challenge' });
           return { ok: true, aal2: false, mode: 'challenge' };
         }
-        const unverified = (data?.totp || []).filter((factor) => factor.status === 'unverified');
+
+        // A previous interrupted setup can leave an unverified factor behind.
+        // Try to remove it, but never silently assume that deletion succeeded.
+        const unverified = factors.filter((factor) => factor.status === 'unverified');
+        const cleanupErrors = [];
         for (const factor of unverified) {
-          await adminSdk.auth.mfa.unenroll({ factorId: factor.id }).catch(() => {});
+          const { error: cleanupError } = await adminSdk.auth.mfa.unenroll({ factorId: factor.id });
+          if (cleanupError) cleanupErrors.push(cleanupError);
         }
-        const { data: enrolled, error: enrollError } = await adminSdk.auth.mfa.enroll({
-          factorType: 'totp',
-          friendlyName: 'PITSTOP MX Admin'
-        });
-        if (enrollError) throw enrollError;
+
+        // Refresh the list after cleanup; another tab may have completed MFA meanwhile.
+        const refreshed = await adminSdk.auth.mfa.listFactors();
+        if (refreshed.error) throw refreshed.error;
+        factors = getAdminTotpFactors(refreshed.data);
+        verified = factors.find((factor) => factor.status === 'verified');
+        if (verified) {
+          adminMfaFactorId = verified.id;
+          adminMfaEnrollment = null;
+          showAdminMfaStep({ mode: 'challenge' });
+          return { ok: true, aal2: false, mode: 'challenge' };
+        }
+
+        // Never re-use a friendly name that may still belong to a dangling factor.
+        // Supabase enforces friendly_name uniqueness per user.
+        let friendlyName = uniqueAdminMfaFactorName(factors);
+        let enrollment = await adminSdk.auth.mfa.enroll({ factorType: 'totp', friendlyName });
+
+        // Handle a concurrent enrollment race: re-read factors and try one unique name.
+        if (enrollment.error && isAdminFactorNameConflict(enrollment.error)) {
+          const latest = await adminSdk.auth.mfa.listFactors();
+          if (latest.error) throw latest.error;
+          const latestFactors = getAdminTotpFactors(latest.data);
+          const latestVerified = latestFactors.find((factor) => factor.status === 'verified');
+          if (latestVerified) {
+            adminMfaFactorId = latestVerified.id;
+            adminMfaEnrollment = null;
+            showAdminMfaStep({ mode: 'challenge' });
+            return { ok: true, aal2: false, mode: 'challenge' };
+          }
+          friendlyName = uniqueAdminMfaFactorName(latestFactors.concat([{ friendly_name: friendlyName }]));
+          enrollment = await adminSdk.auth.mfa.enroll({ factorType: 'totp', friendlyName });
+        }
+
+        if (enrollment.error) {
+          const cleanupHint = cleanupErrors.length
+            ? ' Также Supabase не разрешил удалить незавершённый фактор; проверьте список MFA факторов пользователя в Supabase Auth.'
+            : '';
+          throw new Error(`${enrollment.error.message || 'Не удалось создать фактор 2FA.'}${cleanupHint}`);
+        }
+
+        const enrolled = enrollment.data;
         adminMfaEnrollment = enrolled;
         adminMfaFactorId = enrolled.id;
         showAdminMfaStep({ qr: enrolled.totp?.qr_code || '', secret: enrolled.totp?.secret || '', mode: 'enroll' });
