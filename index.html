@@ -7256,7 +7256,18 @@
             setTelegramLoginStatus('Telegram подтверждён и привязан к текущему профилю.');
           } else {
             if (!result.email || !result.token_hash) throw new Error('Сервер не вернул одноразовый токен Supabase Auth.');
-            const { error } = await profileSdk.auth.verifyOtp({ email: result.email, token_hash: result.token_hash, type: 'email' });
+            const { data: authData, error } = await profileSdk.auth.verifyOtp({
+  token_hash: result.token_hash,
+  type: 'magiclink'
+});
+
+if (error) throw error;
+
+if (!authData?.session || !authData?.user) {
+  throw new Error('Supabase не создал пользовательскую сессию.');
+}
+
+await restoreProfileSession();
             if (error) throw error;
             await restoreProfileSession();
             setTelegramLoginStatus('Вход через Telegram выполнен.');
