@@ -2914,7 +2914,7 @@
 
     /* Overlay watermark discourages casual reposting; original media URLs remain accessible. */
     .slider, .history-thumb, .demo-player, .review-photo-wrap { position:relative; }
-    .slider::after, .history-thumb::after, .demo-player::after, .review-photo-wrap::after {
+    .slider::after, .history-thumb::after, .review-photo-wrap::after {
       content:"PITSTOP MX • ORIGINAL";
       position:absolute; z-index:4; left:-12%; top:48%; width:124%; text-align:center;
       transform:rotate(-18deg); pointer-events:none; user-select:none;
@@ -2922,7 +2922,7 @@
       letter-spacing:.16em; text-shadow:0 1px 5px rgba(0,0,0,.8);
       white-space:nowrap; mix-blend-mode:screen;
     }
-    .slider::before, .history-thumb::before, .demo-player::before, .review-photo-wrap::before {
+    .slider::before, .history-thumb::before, .review-photo-wrap::before {
       content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
       background:repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,255,255,.018) 83px 84px);
     }
@@ -3515,6 +3515,107 @@
     .image-lightbox-arrow:hover { transform:translateY(-50%) scale(1.035) !important; }
     .image-lightbox-close:hover { transform:translateY(-1px) scale(1.035) !important; }
 
+
+
+    /* ===== Final accessibility and fit-and-finish ===== */
+    /* Watermarks are real overlay elements so they remain visible when the media wrapper enters fullscreen. */
+    .image-lightbox-media {
+      position:relative; display:grid; place-items:center; max-width:100%; max-height:calc(100% - 32px);
+      min-width:0; min-height:0; overflow:visible;
+    }
+    .image-lightbox-media img { max-width:100%; max-height:calc(100vh - 150px); width:auto; height:auto; }
+    .media-watermark-overlay {
+      position:absolute; z-index:8; left:-14%; top:49%; width:128%; display:block;
+      transform:rotate(-18deg); pointer-events:none; user-select:none; text-align:center;
+      color:rgba(255,255,255,.62); font-size:clamp(12px,1.8vw,22px); font-weight:950;
+      letter-spacing:.18em; line-height:1.2; white-space:nowrap;
+      text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.82);
+      mix-blend-mode:screen; opacity:.9;
+    }
+    .image-watermark { z-index:2; font-size:clamp(13px,1.65vw,22px); color:rgba(255,255,255,.56); }
+    .image-lightbox-media img { position:relative; z-index:1; }
+
+    .demo-player { isolation:isolate; }
+    .demo-player > video, .demo-player > iframe { position:relative; z-index:1; }
+    .demo-player .video-watermark { z-index:6; font-size:clamp(14px,2vw,24px); opacity:.82; }
+    .media-fullscreen-btn {
+      position:absolute !important; z-index:9 !important; top:12px; right:12px;
+      width:42px !important; min-width:42px !important; height:42px !important; min-height:42px !important;
+      padding:0 !important; border-radius:11px !important; display:inline-flex !important;
+      align-items:center !important; justify-content:center !important; text-align:center !important;
+      color:#fff !important; font-size:22px !important; line-height:1 !important;
+      background:rgba(12,16,25,.82) !important; border:1px solid rgba(255,255,255,.38) !important;
+      box-shadow:0 7px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28) !important;
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    }
+    .demo-player:fullscreen, .demo-player:-webkit-full-screen {
+      width:100vw !important; height:100vh !important; height:100dvh !important; max-width:none !important;
+      max-height:none !important; aspect-ratio:auto !important; border:0 !important; border-radius:0 !important;
+      background:#05070b !important; display:flex; align-items:center; justify-content:center;
+    }
+    .demo-player:fullscreen > video, .demo-player:fullscreen > iframe,
+    .demo-player:-webkit-full-screen > video, .demo-player:-webkit-full-screen > iframe {
+      width:100% !important; height:100% !important; max-width:100% !important; max-height:100% !important;
+      object-fit:contain;
+    }
+    .demo-player:fullscreen .video-watermark, .demo-player:-webkit-full-screen .video-watermark {
+      font-size:clamp(18px,2.4vw,34px); color:rgba(255,255,255,.72); opacity:.92;
+    }
+    .demo-player:fullscreen .media-fullscreen-btn, .demo-player:-webkit-full-screen .media-fullscreen-btn { top:18px; right:20px; }
+
+    /* Card disclosures and checklist copy remain compact, but are readable on phones too. */
+    .bike-card .rev-box { font-size:11.8px !important; line-height:1.4; }
+    .bike-card .rev-title { font-size:11px; line-height:1.25; }
+    .bike-card .work-checklist { align-items:stretch; }
+    .bike-card .work-check-item {
+      align-items:center !important; min-height:31px; padding:5px 7px;
+      font-size:11px !important; line-height:1.28 !important; gap:7px;
+    }
+    .bike-card .work-check-mark { align-self:center !important; margin:0; width:16px; height:16px; flex:0 0 16px; }
+    .bike-card .bike-defects-inline { font-size:12px !important; line-height:1.42; padding:7px 9px; }
+    .bike-card .bike-defects-inline strong { display:inline; }
+    @media (max-width:900px) {
+      .bike-card .rev-box { font-size:11.6px !important; }
+      .bike-card .work-check-item { font-size:10.8px !important; }
+      .bike-card .bike-defects-inline { font-size:11.8px !important; }
+    }
+
+    /* Profile dialog: clear hierarchy, aligned actions, and a responsive two-column contact area. */
+    .modal-card.sm.profile-active-wide { width:min(760px,100%); }
+    #profileActiveView { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-items:start; }
+    #profileActiveView > .prof-card-banner, #profileActiveView > #profileWelcomeBonusCard,
+    #profileActiveView > .profile-telegram-panel, #profileActiveView > .profile-orders-panel,
+    #profileActiveView > .profile-actions-row { width:100%; min-width:0; margin:0 !important; }
+    .profile-settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; min-width:0; }
+    .profile-settings-grid > .rev-box { display:flex; flex-direction:column; gap:9px; min-width:0; margin:0 !important; padding:14px; }
+    .profile-settings-grid .rev-title { margin:0; font-size:11px; line-height:1.35; }
+    .profile-settings-grid .field { margin:0; }
+    .profile-settings-grid .field label { display:block; margin-bottom:5px; }
+    .profile-settings-grid .field input { min-height:42px; }
+    .profile-settings-grid .btn { width:100%; min-height:40px !important; height:auto; margin:0 !important; margin-top:auto !important; }
+    .profile-setting-hint { color:var(--muted); font-size:11px; line-height:1.45; }
+    .profile-telegram-panel { display:grid; gap:8px; padding:14px; }
+    .profile-telegram-panel .rev-title { margin:0; }
+    .profile-telegram-panel > a.btn-tg { width:100%; min-height:42px; margin:0 !important; }
+    .profile-telegram-panel #telegramLinkContainer { min-height:0 !important; margin:0 !important; }
+    .profile-telegram-panel #telegramLinkStatus { margin:0; }
+    .profile-orders-panel { padding:14px; }
+    .profile-orders-panel .rev-title { margin-bottom:8px; }
+    .profile-orders-panel .prof-orders-list { max-height:280px; margin-top:0; }
+    .profile-actions-row { display:flex; justify-content:flex-end; padding-top:2px; }
+    .profile-actions-row .btn { min-width:170px; min-height:38px; color:#fca5a5; border-color:rgba(248,113,113,.35); background:rgba(127,29,29,.12); }
+    #profileSummaryCard { margin:0; }
+    #profileSummaryCard .profile-summary-meta { row-gap:6px; }
+    #profileWelcomeBonusCard { padding:13px 14px; }
+    @media (max-width:680px) {
+      .profile-settings-grid { grid-template-columns:minmax(0,1fr); }
+      .profile-actions-row .btn { width:100%; }
+      .image-lightbox-media { max-height:calc(100dvh - 135px); }
+      .image-lightbox-media img { max-height:calc(100dvh - 145px); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .history-card, .history-thumb img, .demo-player .media-fullscreen-btn { transition:none !important; }
+    }
 </style>
 </head>
 <body>
@@ -3573,7 +3674,10 @@
     <button class="image-lightbox-close" id="imageLightboxClose" type="button" aria-label="Закрыть просмотр">×</button>
     <button class="image-lightbox-arrow image-lightbox-prev" id="imageLightboxPrev" type="button" aria-label="Предыдущее фото">‹</button>
     <figure class="image-lightbox-figure">
-      <img id="imageLightboxImg" alt="Фотография байка" />
+      <div class="image-lightbox-media">
+        <img id="imageLightboxImg" alt="Фотография байка" />
+        <span class="media-watermark-overlay image-watermark" aria-hidden="true">PITSTOP MX • ORIGINAL</span>
+      </div>
       <figcaption id="imageLightboxCaption"></figcaption>
     </figure>
     <button class="image-lightbox-arrow image-lightbox-next" id="imageLightboxNext" type="button" aria-label="Следующее фото">›</button>
@@ -3625,10 +3729,10 @@
         <button class="nav-btn cat-electric" data-sec="electric" type="button">Электрички</button>
         <button class="nav-btn cat-stunt" data-sec="stunt" type="button">Стант</button>
         <a class="nav-btn nav-video-link" href="#demoSection" id="demoNavBtn">▶ Видео заездов</a>
-        <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
         <button class="nav-btn" id="openFavoritesNavBtn" type="button" style="color:#fde68a; border-color:rgba(251, 191, 36, 0.45); background:rgba(251, 191, 36, 0.14);">
           Избранное: <span id="navFavCount">0</span>
         </button>
+        <button class="nav-btn cat-profile" id="openProfileNavBtn" type="button">Профиль</button>
         <a class="btn btn-call btn-compact" id="topCallBtn" href="#sellBikeSection">Контакт не указан</a>
         <button class="btn btn-compact" id="openAdminBtn" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none">Админ</button>
       </div>
@@ -3926,32 +4030,37 @@
 
       <div id="profileActiveView" style="display:none;">
         <div class="prof-card-banner" id="profileSummaryCard"></div>
-        <div class="rev-box" id="profileWelcomeBonusCard" style="margin-top:10px;"></div>
-        <div class="rev-box" id="profileEmailSettings" style="margin-top:10px;">
-          <div class="rev-title">Email для подтверждения и поздравлений</div>
-          <div class="field"><label for="profileEmailEdit">Ваш email</label><input id="profileEmailEdit" type="email" autocomplete="email" placeholder="name@example.com" /></div>
-          <button class="btn btn-primary" id="profileEmailVerifyBtn" type="button" style="margin-top:8px;">Отправить письмо подтверждения</button>
-          <div class="ti-hint" id="profileEmailStatus" role="status" aria-live="polite" style="margin-top:7px;">Подтвердите адрес, чтобы получать письма Supabase Auth (подтверждение и восстановление доступа), а также поздравление с PDF после покупки.</div>
-        </div>
-        <div class="rev-box" style="margin-top:10px;">
-          <div class="rev-title">Контакт для заявок</div>
-          <div class="field">
-            <label for="profilePhoneEdit">Номер телефона (необязательно)</label>
-            <input id="profilePhoneEdit" type="tel" autocomplete="tel" placeholder="Добавьте один раз — будет подставляться в заявки" />
+        <div class="rev-box" id="profileWelcomeBonusCard"></div>
+        <div class="profile-settings-grid">
+          <div class="rev-box" id="profileEmailSettings">
+            <div class="rev-title">Email для подтверждения и поздравлений</div>
+            <div class="field"><label for="profileEmailEdit">Ваш email</label><input id="profileEmailEdit" type="email" autocomplete="email" placeholder="name@example.com" /></div>
+            <button class="btn btn-primary" id="profileEmailVerifyBtn" type="button">Отправить письмо подтверждения</button>
+            <div class="ti-hint" id="profileEmailStatus" role="status" aria-live="polite">Подтвердите адрес, чтобы получать письма о восстановлении доступа и поздравление с PDF после покупки.</div>
           </div>
-          <button class="btn btn-primary" id="profileSavePhoneBtn" type="button" style="margin-top:8px;">Сохранить контакт</button>
-          <div style="font-size:11px;color:var(--muted);margin-top:6px;">Telegram передаёт номер только если вы отдельно разрешили это при входе. Если вы отказались, номер можно добавить здесь вручную. Сохранённый контакт будет подставляться в формы после входа в профиль.</div>
+          <div class="rev-box" id="profilePhoneSettings">
+            <div class="rev-title">Контакт для заявок</div>
+            <div class="field">
+              <label for="profilePhoneEdit">Номер телефона (необязательно)</label>
+              <input id="profilePhoneEdit" type="tel" autocomplete="tel" placeholder="Добавьте номер для заявок" />
+            </div>
+            <button class="btn btn-primary" id="profileSavePhoneBtn" type="button">Сохранить контакт</button>
+            <div class="profile-setting-hint">Сохранённый телефон будет автоматически подставляться в формы заявок. Telegram передаёт номер только с вашего разрешения.</div>
+          </div>
         </div>
-        <div id="telegramLinkContainer" style="display:flex;justify-content:center;min-height:42px;margin:10px 0;"></div>
-        <div id="telegramLinkStatus" class="ti-hint" role="status" aria-live="polite"></div>
-        <a class="btn btn-tg" href="https://t.me/pitstop_mx_bot?start=site" target="_blank" rel="noopener noreferrer" style="width:100%;margin-top:8px;">Включить уведомления в Telegram</a>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:5px;">Чтобы получать статусы заявок и поздравления в Telegram, один раз откройте бота и нажмите Start.</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
-          <button class="btn" id="profLogoutBtn" type="button" style="color:#fca5a5;">Выйти из профиля</button>
+        <div class="rev-box profile-telegram-panel" id="profileTelegramNotifications">
+          <div class="rev-title">Уведомления в Telegram</div>
+          <div id="telegramLinkContainer" style="display:flex;justify-content:center;min-height:42px;margin:4px 0;"></div>
+          <div id="telegramLinkStatus" class="ti-hint" role="status" aria-live="polite"></div>
+          <a class="btn btn-tg" href="https://t.me/pitstop_mx_bot?start=site" target="_blank" rel="noopener noreferrer">Открыть Telegram-бота</a>
+          <div class="profile-setting-hint">Чтобы получать статусы заявок и поздравления, один раз откройте бота и нажмите Start. Повторно подтверждать уже привязанный Telegram не нужно.</div>
         </div>
-        <div class="rev-box">
+        <div class="rev-box profile-orders-panel">
           <div class="rev-title">Мои брони и заявки</div>
           <div class="prof-orders-list" id="profileOrdersList"></div>
+        </div>
+        <div class="profile-actions-row">
+          <button class="btn" id="profLogoutBtn" type="button">Выйти из профиля</button>
         </div>
       </div>
     </div>
@@ -4165,9 +4274,9 @@
             <div id="detCondition"></div>
             <div class="work-checklist" id="detChecklist"></div>
           </div>
-          <div class="rev-box" style="border-color:rgba(248,113,113,.34);">
+          <div class="rev-box" id="detDefectsBox" hidden style="border-color:rgba(248,113,113,.34);">
             <div class="rev-title" style="color:#fca5a5;">Недостатки байка</div>
-            <div id="detKnownDefects">Не указано</div>
+            <div id="detKnownDefects"></div>
           </div>
           <div class="rev-box">
             <div class="rev-title">Комплект и документы</div>
@@ -7680,6 +7789,21 @@
 
       }
 
+      function getVisibleKnownDefects(value) {
+        const text = String(value ?? '').replace(/\s+/g, ' ').trim();
+        if (!text) return '';
+        const normalized = text.toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/[.!,:;]+$/g, '').trim();
+        const emptyPatterns = [
+          /^(?:нет|нет недостатков|нет дефектов|нет известных недостатков|нет известных дефектов|недостатков нет|дефектов нет|без недостатков|без дефектов)\.?$/i,
+          /^(?:отсутствуют|отсутствуют недостатки|недостатки отсутствуют|дефекты отсутствуют)\.?$/i,
+          /^(?:не выявлено|не выявлены|не обнаружено|не обнаружены)(?:\s+(?:дефектов|недостатков))?\.?$/i,
+          /^(?:недостатков|дефектов) не (?:выявлено|обнаружено)\.?$/i,
+          /^(?:не указано|не указаны|не указано продавцом|не заявлено|не заявлены|не заявлены продавцом)(?:\s|[;,.!?—-]|$)/i,
+          /^(?:—|-|n\/a)$/i
+        ];
+        return emptyPatterns.some((pattern) => pattern.test(normalized)) ? '' : text;
+      }
+
       function renderCatalog() {
         if (typeof refreshReviewBikeOptions === 'function') refreshReviewBikeOptions();
         const grid = document.getElementById('catalogGrid');
@@ -7763,6 +7887,7 @@
             const soldClass = isSold ? ' is-sold' : '';
             const bookDisabled = isSold || isBooked;
             const bookLabel = isBooked ? `Бронь: ${remFormatted}` : 'Забронировать';
+            const visibleDefects = getVisibleKnownDefects(b.knownDefects);
             const safeId = escapeHtml(b.id);
             const weekDeal = window.getActiveBikeOfWeekDeal ? window.getActiveBikeOfWeekDeal(b.id) : null;
             const displayPrice = weekDeal && !isSold ? weekDeal.dealPrice : (Number(b.price) || 0);
@@ -7851,7 +7976,7 @@
                   <div class="rev-title">Ревизия и состояние</div>
                   <div>${escapeHtml(b.condition || 'Не указано')}</div>
                   <div class="work-checklist">${renderWorkChecklistHtml(b.checklist, b.category)}</div>
-                  <div class="bike-defects-inline"><strong>Недостатки байка:</strong> ${escapeHtml(b.knownDefects || 'Не заявлены продавцом. Это не подтверждает отсутствие скрытых дефектов.')}</div>
+                  ${visibleDefects ? `<div class="bike-defects-inline"><strong>Недостатки байка:</strong> ${escapeHtml(visibleDefects)}</div>` : ''}
                 </div>
 
                 <div class="price-row">
@@ -7933,11 +8058,14 @@
         const guestView = document.getElementById('profileGuestView');
         const activeView = document.getElementById('profileActiveView');
         if (!guestView || !activeView) return;
+        const profileModalCard = document.querySelector('#profileModal .modal-card');
         if (!state.profile?.verified) {
+          profileModalCard?.classList.remove('profile-active-wide');
           guestView.style.display = '';
           activeView.style.display = 'none';
           return;
         }
+        profileModalCard?.classList.add('profile-active-wide');
         guestView.style.display = 'none';
         activeView.style.display = '';
         const p = state.profile;
@@ -7953,7 +8081,7 @@
             <div class="profile-summary-meta"><span>Телефон: ${escapeHtml(p.phone || 'не указан')}</span><span>Telegram: ${escapeHtml(p.tg || 'подтверждённый аккаунт')}</span></div>
           `;
         }
-        const telegramLink = document.querySelector('#profileActiveView > a.btn-tg');
+        const telegramLink = document.querySelector('#profileTelegramNotifications > a.btn-tg');
         const telegramLinkHint = telegramLink?.nextElementSibling;
         if (telegramLink && p.telegramVerified) {
           telegramLink.textContent = 'Включить уведомления в Telegram';
@@ -8923,7 +9051,10 @@ await restoreProfileSession();
         if (condEl) condEl.textContent = b.condition || '';
         if (chkEl) chkEl.innerHTML = renderWorkChecklistHtml(b.checklist, b.category);
         if (notesEl) notesEl.textContent = b.serviceNotes || '';
-        if (defectsEl) defectsEl.textContent = b.knownDefects || 'Не заявлены продавцом. Это не подтверждает отсутствие скрытых дефектов.';
+        const visibleDefects = getVisibleKnownDefects(b.knownDefects);
+        const defectsBox = document.getElementById('detDefectsBox');
+        if (defectsEl) defectsEl.textContent = visibleDefects;
+        if (defectsBox) defectsBox.hidden = !visibleDefects;
 
         renderDetailSummary(b);
         syncTelegramQuickButtons(b);
@@ -9002,7 +9133,7 @@ await restoreProfileSession();
             else if (u.pathname.startsWith('/embed/')) vidId = u.pathname.split('/')[2] || '';
             else vidId = u.searchParams.get('v') || '';
             if (vidId && /^[a-zA-Z0-9_-]{6,20}$/.test(vidId)) {
-              return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(vidId)}` };
+              return { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(vidId)}?fs=0&rel=0` };
             }
           }
           if (host === 'rutube.ru' || host.endsWith('.rutube.ru')) {
@@ -9061,13 +9192,51 @@ await restoreProfileSession();
         renderedDemoVideoKey = playerKey;
         const parsed = parseEmbedVideo(current.url);
 
-        if (parsed.kind === 'iframe') {
-          stage.innerHTML = `<iframe src="${escapeHtml(parsed.src)}" title="${escapeHtml(current.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-        } else {
-          stage.innerHTML = `<video src="${escapeHtml(parsed.src)}" controls playsinline preload="metadata"></video>`;
-        }
+        const mediaHtml = parsed.kind === 'iframe'
+          ? `<iframe src="${escapeHtml(parsed.src)}" title="${escapeHtml(current.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+          : `<video src="${escapeHtml(parsed.src)}" controls controlslist="nofullscreen" playsinline preload="metadata"></video>`;
+        stage.innerHTML = `${mediaHtml}
+          <span class="media-watermark-overlay video-watermark" aria-hidden="true">PITSTOP MX • ORIGINAL</span>
+          <button class="media-fullscreen-btn" type="button" data-demo-fullscreen aria-label="Развернуть видео на весь экран" title="На весь экран">⛶</button>`;
 
       }
+
+      document.getElementById('demoPlayerStage')?.addEventListener('click', async (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const button = target?.closest('[data-demo-fullscreen]');
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const stage = document.getElementById('demoPlayerStage');
+        if (!stage) return;
+        try {
+          const fullscreenElement = document.fullscreenElement || document.webkitFullscreenElement || null;
+          if (fullscreenElement === stage) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else if (stage.requestFullscreen) {
+            await stage.requestFullscreen();
+          } else if (stage.webkitRequestFullscreen) {
+            stage.webkitRequestFullscreen();
+          } else {
+            notify('Полноэкранный режим не поддерживается этим браузером.', 'info');
+          }
+        } catch (error) {
+          notify(`Не удалось открыть видео на весь экран: ${error?.message || 'браузер отклонил запрос'}`, 'err');
+        }
+      });
+
+      function updateDemoFullscreenButton() {
+        const stage = document.getElementById('demoPlayerStage');
+        const button = stage?.querySelector('[data-demo-fullscreen]');
+        if (!button) return;
+        const active = (document.fullscreenElement || document.webkitFullscreenElement) === stage;
+        button.textContent = active ? '⤢' : '⛶';
+        button.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Развернуть видео на весь экран');
+        button.title = active ? 'Свернуть видео' : 'На весь экран';
+      }
+      document.addEventListener('fullscreenchange', updateDemoFullscreenButton);
+      document.addEventListener('webkitfullscreenchange', updateDemoFullscreenButton);
 
       document.getElementById('demoPlaylist')?.addEventListener('click', (e) => {
         const target = e.target;
@@ -9128,7 +9297,7 @@ await restoreProfileSession();
           ['Мощность', bike.power], ['Трансмиссия', bike.gears], ['Колёса', bike.wheels], ['Пробег', bike.mileage],
           ['Вес', bike.dryWeight], ['Документы', bike.ptsOwners || bike.documents], ['Серийный номер', bike.serialNumber],
           ['Дата поступления', bike.arrivalDate], ['Комплектность', bike.equipment || bike.serviceNotes], ['Документы / учёт', bike.documents],
-          ['Известные недостатки', bike.knownDefects]
+          ['Известные недостатки', getVisibleKnownDefects(bike.knownDefects)]
         ].filter(([,v]) => v !== null && v !== undefined && String(v).trim() !== '');
         const video = sanitizeVideoUrl(bike.videoUrl || '');
         content.innerHTML = `
